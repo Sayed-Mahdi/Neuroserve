@@ -50,13 +50,29 @@ fi
 # shellcheck disable=SC1091
 source .venv/bin/activate
 [ "${PIP[0]}" = "uv" ] || python -m pip install -q --upgrade pip >>"$OUT/install.log" 2>&1
-log "installing .[gpu,dev] (vllm==0.35.0, aiperf==0.14.0); this takes several minutes; log in $OUT/install.log"
-if "${PIP[@]}" -e '.[gpu,dev]' >>"$OUT/install.log" 2>&1; then
-  log "[ok]   install"
+# vLLM and AIPerf have conflicting dependencies (huggingface-hub), so AIPerf gets
+# its own environment, .venv-aiperf. The runner finds both.
+log "installing capdrift + vllm==0.35.0 into .venv; this takes several minutes; log in $OUT/install.log"
+if "${PIP[@]}" -e '.[vllm,dev]' >>"$OUT/install.log" 2>&1; then
+  log "[ok]   install .venv (capdrift, vLLM)"
 else
-  log "[FAIL] install. Last lines of $OUT/install.log:"
+  log "[FAIL] install .venv. Last lines of $OUT/install.log:"
   tail -15 "$OUT/install.log" | tee -a "$REPORT"
   log "Stopping: the remaining checks need the packages."
+  exit 1
+fi
+if command -v uv >/dev/null 2>&1; then
+  [ -d .venv-aiperf ] || uv venv --python 3.12 .venv-aiperf >>"$OUT/install.log" 2>&1
+  AIPERF_INSTALL=(uv pip install --python .venv-aiperf/bin/python aiperf==0.14.0)
+else
+  [ -d .venv-aiperf ] || python3 -m venv .venv-aiperf >>"$OUT/install.log" 2>&1
+  AIPERF_INSTALL=(.venv-aiperf/bin/python -m pip install aiperf==0.14.0)
+fi
+if "${AIPERF_INSTALL[@]}" >>"$OUT/install.log" 2>&1; then
+  log "[ok]   install .venv-aiperf (AIPerf)"
+else
+  log "[FAIL] install .venv-aiperf. Last lines of $OUT/install.log:"
+  tail -15 "$OUT/install.log" | tee -a "$REPORT"
   exit 1
 fi
 
@@ -64,7 +80,7 @@ section "CUDA, PyTorch, vLLM, AIPerf"
 check "torch+cuda" python -c "import torch;assert torch.cuda.is_available();p=torch.cuda.get_device_properties(0);print(torch.__version__,'cuda',torch.version.cuda,p.name,'sm_%d%d'%(p.major,p.minor),round(p.total_memory/2**30,1),'GiB')"
 check "vllm" python -c "import vllm;print(vllm.__version__)"
 check "vllm step-log plugin registered" python -c "from importlib.metadata import entry_points as e;n=[x.name for x in e(group='vllm.stat_logger_plugins')];assert 'capdrift_steplog' in n,n;print(n)"
-check "aiperf" aiperf --version
+check "aiperf (.venv-aiperf)" .venv-aiperf/bin/aiperf --version
 
 section "NVML telemetry (15 s idle, then 15 s under a matmul load)"
 capdrift-telemetry --out "$OUT/telemetry_idle.jsonl" --interval-ms 50 --duration-s 15 2>>"$OUT/telemetry.log"

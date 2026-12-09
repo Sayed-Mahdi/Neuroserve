@@ -26,7 +26,7 @@ measurements yet.
 | `capdrift-telemetry` | 50 ms NVML sampler (clocks, power, temperature, throttle reasons) |
 | `capdrift-disturb` | Predictable (fixed schedule) or unpredictable (random) GPU contention |
 
-Pinned: vLLM 0.35.0, AIPerf 0.14.0. Step timing comes from vLLM's own CUDA-event
+Pinned: vLLM 0.35.0 (in `.venv`) and AIPerf 0.14.0 (in `.venv-aiperf`; their dependencies conflict, and AIPerf only talks to vLLM over HTTP). Step timing comes from vLLM's own CUDA-event
 iteration records through a stat-logger plugin; vLLM's scheduler is not modified.
 
 ## Quick start (WSL2 or Linux with an NVIDIA GPU)

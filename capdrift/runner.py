@@ -31,6 +31,27 @@ from typing import Any
 import yaml
 
 REQUIRED_CONDITIONS = ("power_source", "power_mode", "ambient_note")
+REPO = Path(__file__).resolve().parents[1]
+
+
+def tool(name: str) -> str:
+    """Path of the `vllm` or `aiperf` executable.
+
+    They live in different virtual environments (their dependencies conflict):
+    vLLM next to this Python (.venv), AIPerf in .venv-aiperf. Override with
+    CAPDRIFT_VLLM_BIN / CAPDRIFT_AIPERF_BIN.
+    """
+    override = os.environ.get(f"CAPDRIFT_{name.upper()}_BIN")
+    candidates = [
+        override,
+        str(Path(sys.executable).parent / name),
+        str(REPO / f".venv-{name}" / "bin" / name),
+        shutil.which(name),
+    ]
+    for c in candidates:
+        if c and Path(c).exists():
+            return c
+    return name
 
 
 def _sh(cmd: list[str]) -> str:
@@ -63,13 +84,16 @@ def capture_environment(run_dir: Path, repo: Path) -> dict[str, Any]:
         if Path("/proc/cpuinfo").exists()
         else None,
     }
-    for pkg in ("vllm", "aiperf", "torch"):
+    for pkg in ("vllm", "torch", "pandas", "nvidia-ml-py"):
         try:
             from importlib.metadata import version
 
             env[f"{pkg}_version"] = version(pkg)
         except Exception:  # noqa: BLE001
             env[f"{pkg}_version"] = None
+    env["vllm_bin"] = tool("vllm")
+    env["aiperf_bin"] = tool("aiperf")
+    env["aiperf_version"] = _sh([tool("aiperf"), "--version"]).strip()[-200:] or None
     return env
 
 
@@ -136,7 +160,7 @@ def run(
     run_dir = runs_root / f"{stamp}_{cfg['name']}_r{repeat}"
     run_dir.mkdir(parents=True)
     (run_dir / "config.yaml").write_text(text)  # as run, placeholders filled
-    repo = Path(__file__).resolve().parents[1]
+    repo = REPO
     manifest: dict[str, Any] = {
         "name": cfg["name"],
         "repeat": repeat,
@@ -158,7 +182,7 @@ def run(
                     *map(str, cfg["vllm"].get("args", []))]  # fmt: skip
     else:
         vllm_cmd = [
-            "vllm", "serve", cfg["model"]["name"],
+            tool("vllm"), "serve", cfg["model"]["name"],
             "--port", str(port),
             "--seed", str(seed),
             "--enable-logging-iteration-details",
@@ -172,7 +196,7 @@ def run(
     for i, ph in enumerate(phases):
         out = run_dir / "aiperf" if len(phases) == 1 else run_dir / "aiperf" / f"{i:02d}_{ph['name']}"
         aiperf_cmds.append([
-            "aiperf", "profile",
+            tool("aiperf"), "profile",
             "--model", cfg["model"]["name"],
             "--url", f"http://127.0.0.1:{port}",
             "--artifact-dir", str(out),

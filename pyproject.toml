@@ -14,7 +14,11 @@ dependencies = [
 
 [project.optional-dependencies]
 # Pinned for the whole study: vLLM's scheduler and stats interfaces are not stable.
-gpu = ["vllm==0.35.0", "aiperf==0.14.0"]
+# vLLM and AIPerf cannot share an environment (vLLM 0.35 needs huggingface-hub>=2,
+# AIPerf 0.14 needs <2), so they are installed in separate virtual environments:
+# .venv (capdrift + vLLM) and .venv-aiperf (AIPerf only). AIPerf talks to vLLM over HTTP.
+vllm = ["vllm==0.35.0"]
+aiperf = ["aiperf==0.14.0"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.entry-points."vllm.stat_logger_plugins"]

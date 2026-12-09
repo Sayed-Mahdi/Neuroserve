@@ -83,5 +83,21 @@ installed.
 **Fix:** script falls back to `python3 -m venv` + pip when uv is missing and stops
 with a clear message if the environment cannot be created or installed.
 
-### L008 · pending · run
-Phase 0, second attempt.
+### L008 · 2026-12-09 · run (failed: dependency conflict) → deviation
+Phase 0, second attempt, with uv 0.13.13. Install failed: vLLM 0.35.0 requires
+huggingface-hub>=2.0, AIPerf 0.14.0 requires <2.0. They cannot share an
+environment.
+**Fix (deviation from protocol v1, which assumed one environment):** vLLM and
+capdrift in `.venv`, AIPerf alone in `.venv-aiperf`. The runner finds both
+(override with `CAPDRIFT_VLLM_BIN` / `CAPDRIFT_AIPERF_BIN`) and records both
+versions in each manifest. This has no effect on measurements: AIPerf only
+sends HTTP requests.
+**Checked before retry:** both environments resolve for Linux x86_64 / Python
+3.12 (vLLM env: torch 2.14.0, pandas 3.1.2, numpy 2.3.5, huggingface-hub 2.6.0;
+AIPerf env: huggingface-hub 1.33.0). All 14 tests pass on pandas 3.1.2 / numpy
+2.3.5 (previously only tested on pandas 2.3). Fake pipeline (calibration + drift
+run) passes with AIPerf in its own environment; planted 1.5× and 3 s lead
+recovered.
+
+### L009 · pending · run
+Phase 0, third attempt.
