@@ -153,7 +153,8 @@ def design_matrix(steps: pd.DataFrame, names: list[str] | None = None):
     return X, cols
 
 
-def power_stability(tel: pd.DataFrame, run: Path | None = None, tol_w: float = 0.5) -> dict[str, Any]:
+def power_stability(tel: pd.DataFrame, run: Path | None = None, tol_w: float = 0.5,
+                    reference: dict | None = None) -> dict[str, Any]:  # fmt: skip
     """Was the enforced power limit (and the measured host power state) constant during the run?
 
     On the laptop the enforced limit has been seen at 35, 70 and 120 W, and once
@@ -183,6 +184,13 @@ def power_stability(tel: pd.DataFrame, run: Path | None = None, tol_w: float = 0
         out["host_note"] = "host power state not measured for this run"
         host_ok = True
     out["stable"] = changes == 0 and host_ok
+    # A run analysed against a calibration taken at another enforced limit compares two machines.
+    ref_lims = ((reference or {}).get("power_stability") or {}).get("limit_values_w")
+    if ref_lims is not None:
+        out["reference_limit_values_w"] = ref_lims
+        out["same_limit_as_reference"] = ref_lims == out["limit_values_w"]
+        if not out["same_limit_as_reference"]:
+            out["warning"] = "enforced power limit differs from the calibration reference"
     return out
 
 
@@ -551,7 +559,7 @@ def analyze(
         "lead_lag": lead_lag(df) if not tel.empty else {"note": "no telemetry"},
         "predictive_value": predictive_value(df),
         "clock_elasticity": clock_elasticity(steps, tel),
-        "power_stability": power_stability(tel, run),
+        "power_stability": power_stability(tel, run, reference=ref),
         "versions": versions(),
         "slo_impact": slo_summary,
     }

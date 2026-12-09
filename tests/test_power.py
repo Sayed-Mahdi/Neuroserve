@@ -136,3 +136,15 @@ def test_protocol_analysis_measures_host_to_limit_lag(tmp_path):
     assert b["host_reached_target_utc"] and abs(b["lag_host_to_limit_s"] - 7.0) < 0.1
     assert b["limit_changes_in_step"][0]["s_after_prompt"] == 17.0
     assert rep["load_limit_by_verified_target_w"]["('ac', 'balanced')"] == [120.0]
+
+
+def test_power_stability_flags_a_different_limit_than_the_reference():
+    t = np.arange(0, 10, 0.05)
+    tel = pd.DataFrame({"t_wall": T0 + t, "power_limit_w": 35.0})
+    ref = {"power_stability": {"limit_values_w": [120.0]}}
+    s = power_stability(tel, reference=ref)
+    assert s["stable"] is True and s["same_limit_as_reference"] is False and "warning" in s
+
+
+def test_battery_fraction_is_reported_as_percent():
+    assert hoststate.derive({"battery_percent": 0.55})["battery_percent"] == 55.0

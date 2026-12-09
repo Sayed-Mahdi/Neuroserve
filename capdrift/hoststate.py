@@ -121,6 +121,9 @@ def derive(raw: dict[str, Any]) -> dict[str, Any]:
     stored = raw.get("overlay_dc") if source == "battery" else raw.get("overlay_ac")
     guid = raw.get("overlay_effective") or stored
     out = dict(raw)
+    pct = raw.get("battery_percent")
+    if isinstance(pct, (int, float)) and 0 <= pct <= 1:  # .NET reports a fraction (0.55 = 55 %)
+        out["battery_percent"] = round(100 * pct, 1)
     out["power_source"] = source
     out["power_mode"] = overlay_name(guid)
     out["power_mode_from"] = "effective" if raw.get("overlay_effective") else "registry"

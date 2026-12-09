@@ -257,3 +257,51 @@ In response to L012:
   (calibration noise floor).
 Tests: 24 pass (8 new for power/host state, 1 for request accounting). None of
 these tools has yet run on the laptop.
+
+### L015 · 2026-12-09 · observation (hardware characterisation): the 35 → 120 W transition, from raw traces
+Raw traces now in the repository (`power_probe/20261209T22*`, `phase0/`, commit
+c66621d); analysis `capdrift-power` → `power_probe/report/` (run on the laptop).
+**Host, measured** (`capdrift-hoststate`, taken *after* the probes, at the start
+of the repro protocol): Alienware 18 Area-51 (AA18250); RTX 5090 Laptop + Intel
+iGPU (hybrid graphics); AC, charging, 55 %; effective Windows power-mode overlay
+`00000000-…` (balanced; the registry AC/DC overlay values are empty on this
+machine, so only the effective-overlay API reports the mode); services include
+Alienware Client Management Service, Dell TechHub, SupportAssist; device
+"NVIDIA Platform Controllers and Framework" present and OK (Dynamic Boost
+platform). The three probes themselves have **no** host-state record; their
+labels remain unverified.
+
+**The transition** (trace `20261209T224403Z_ac_balanced`, 50 ms sampling):
+- 35 → 55 W at **22:46:01.397Z**, 55 → 95 W at 22:46:01.548Z, 95 → 120 W at
+  22:46:01.648Z: a three-step staircase completed in **≈ 0.25 s** (each step
+  bracketed to ±0.05 s), 116.4 s after the trace started and **96.5 s after the
+  load started**. The trace started 10.4 s after the previous probe ended; the
+  user reports switching the mode in between, so if the mode switch caused it,
+  the lag was ≳ 2 minutes. That is not established.
+- **No precursor** at 50 ms resolution in the 10 s before: power pinned at the
+  35 W cap (85 % of samples ≥ 95 % of the limit), SM 517 MHz, memory 810 MHz,
+  temperature steady at 41 °C, utilisation 95 %, P5, no throttle-reason change.
+  The first change of any other signal (P5 → P4, memory 810 → 9001 MHz) is in
+  the **same sample** as the first limit step. Nothing measured on the GPU side
+  anticipates it; it looks commanded from outside the GPU.
+- Response: SM clock reached 90 % of its new level 0.35 s after the last step
+  (1890 MHz median in the next 10 s), power 0.05 s; temperature rose 41 → 50 °C
+  in 10 s and 53–55 °C by the end.
+
+**The 35 W state is not just a lower power cap.** In it the GPU stayed in
+**P5 with memory at 810 MHz** (of 14001) under load, versus P4/P2 and 9001 MHz at
+120 W. Memory bandwidth, which bounds LLM decode, is therefore also capped in
+that state — likely far more than the SM clock ratio suggests. To be measured
+directly; not assumed.
+
+**Other facts from the raw files:** the Phase 0 trace (22:26:44Z) held 70 W
+throughout; nvidia-smi reports the limit under "GPU Ceiling Power Limit ·
+Current Power Limit" with "Requested Power Limit: N/A" in every snapshot, i.e.
+nothing requested a limit through the NVIDIA tools; the "SW Power Capping" and
+"SW Thermal Slowdown" event counters are identical in every snapshot, which looks
+like a driver reporting artefact and is not read as thermal throttling.
+So on one evening: 70 W (22:26) → 35 W (22:41–22:46:01) → 120 W (22:46:01 onward).
+
+**Analysis change:** `power_stability` now also compares a run's enforced limit
+with its calibration reference's and warns if they differ; `battery_percent` is
+reported in percent (.NET returns a fraction).
