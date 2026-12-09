@@ -99,5 +99,21 @@ AIPerf env: huggingface-hub 1.33.0). All 14 tests pass on pandas 3.1.2 / numpy
 run) passes with AIPerf in its own environment; planted 1.5× and 3 s lead
 recovered.
 
-### L009 · pending · run
-Phase 0, third attempt.
+### L009 · 2026-12-09 · run (Phase 0 attempt 3; smoke run result pending)
+`phase0/20261209T222418Z/` on the laptop (AC, Windows best performance, desk ~22 °C).
+**Passed:** both environments installed; torch 2.14.0+cu130, CUDA 13.0, device
+sm_120, 23.9 GiB; vLLM 0.35.0; step-log plugin registered; AIPerf 0.14.0 in
+`.venv-aiperf`; Nsight Systems and Nsight Compute present; 14 unit tests pass.
+**NVML under WSL2:** all fields supported; achieved interval median 50.0 ms,
+max 63.4 ms (meets the ≤ 60 ms median criterion).
+**Unexpected and relevant to H1 (one 15 s sample, not yet a result):**
+- default power limit 95 W, allowed range 5–175 W, but the **enforced limit was
+  70 W** at idle and under load;
+- under a matmul load the GPU sat at the power cap (69.8 W median, 74.4 W max),
+  throttle reason `sw_power_cap`, SM clock median 1425 MHz (max 1687 MHz)
+  against a 3090 MHz maximum; temperature only 34 → 41 °C.
+So on this machine, in this mode, the limiting factor appeared to be the power
+cap, not temperature. Open questions: does the enforced limit change with
+Windows power mode, AC/battery or over time (Dynamic Boost)? Does vLLM decode,
+which is memory-bound, hit the same cap?
+**Pending:** the vLLM smoke run (output not yet received).
