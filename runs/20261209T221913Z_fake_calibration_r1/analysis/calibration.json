@@ -1,0 +1,32 @@
+{
+  "beta_ms": {
+    "intercept": 8.00000000000003,
+    "prefill_tokens": 0.01999999999999997,
+    "decode_reqs": 0.24999999999999925
+  },
+  "residual_cv": 1.4186329730557346e-15,
+  "steps": 5084,
+  "ranges": {
+    "prefill_tokens": [
+      0.0,
+      2048.0
+    ],
+    "decode_reqs": [
+      1.0,
+      60.0
+    ],
+    "sum_decode_kv_tokens": [
+      0.0,
+      0.0
+    ],
+    "sum_prefill_kv_tokens": [
+      0.0,
+      0.0
+    ]
+  },
+  "sm_clock_cv": 0.0,
+  "sm_clock_p5_p95": [
+    2500.0,
+    2500.0
+  ]
+}

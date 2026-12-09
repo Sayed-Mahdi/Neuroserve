@@ -1,0 +1,206 @@
+{
+  "name": "fake_calibration",
+  "repeat": 1,
+  "config_path": "configs/e0/fake_calibration.yaml",
+  "variables": {
+    "TOKENIZER_DIR": "/tmp/claude-0/s/632841794419/scratchpad/tiny-tokenizer"
+  },
+  "conditions": {
+    "power_source": "n/a",
+    "power_mode": "n/a",
+    "ambient_note": "fake engine",
+    "no GPU": null
+  },
+  "env": {
+    "git_sha": "84bf5980eb9a2ab2a4bf0292355b0ba3621472eb",
+    "git_dirty": true,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "kernel": "Linux version 6.18.44-fc-v1422 (builder@sandboxing) (gcc (GCC) 16.2.0, GNU ld (GNU Binutils) 2.46) #1 SMP PREEMPT_DYNAMIC @0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "vllm_version": null,
+    "torch_version": null,
+    "pandas_version": "3.1.2",
+    "nvidia-ml-py_version": "13.615.71",
+    "vllm_bin": "vllm",
+    "aiperf_bin": "/tmp/claude-0/s/632841794419/scratchpad/venv-aip/bin/aiperf",
+    "aiperf_version": "0.14.0"
+  },
+  "events": [
+    {
+      "event": "vllm_started",
+      "t_wall": 1796854753.6129012
+    },
+    {
+      "event": "vllm_healthy",
+      "t_wall": 1796854755.6372316
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796854755.637416,
+      "phase": 0
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796854786.584315,
+      "phase": 0,
+      "returncode": 0
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796854786.5843232,
+      "phase": 1
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796854817.91294,
+      "phase": 1,
+      "returncode": 0
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796854817.9129457,
+      "phase": 2
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796854849.2487762,
+      "phase": 2,
+      "returncode": 0
+    },
+    {
+      "event": "run_end",
+      "t_wall": 1796854849.513145
+    }
+  ],
+  "commands": {
+    "vllm": [
+      "/tmp/claude-0/s/632841794419/scratchpad/venv-p3/bin/python",
+      "-m",
+      "capdrift.fake_engine",
+      "--port",
+      "8012",
+      "--slow-factor",
+      "1.0"
+    ],
+    "aiperf": [
+      [
+        "/tmp/claude-0/s/632841794419/scratchpad/venv-aip/bin/aiperf",
+        "profile",
+        "--model",
+        "fake",
+        "--url",
+        "http://127.0.0.1:8012",
+        "--artifact-dir",
+        "/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T221913Z_fake_calibration_r1/aiperf/00_light_short",
+        "--random-seed",
+        "2001",
+        "--ui-type",
+        "simple",
+        "--no-gpu-telemetry",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--tokenizer",
+        "/tmp/claude-0/s/632841794419/scratchpad/tiny-tokenizer",
+        "--output-tokens-mean",
+        "64",
+        "--arrival-pattern",
+        "poisson",
+        "--benchmark-duration",
+        "25",
+        "--benchmark-grace-period",
+        "10",
+        "--export-level",
+        "records",
+        "--request-rate",
+        "5",
+        "--synthetic-input-tokens-mean",
+        "100"
+      ],
+      [
+        "/tmp/claude-0/s/632841794419/scratchpad/venv-aip/bin/aiperf",
+        "profile",
+        "--model",
+        "fake",
+        "--url",
+        "http://127.0.0.1:8012",
+        "--artifact-dir",
+        "/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T221913Z_fake_calibration_r1/aiperf/01_heavy_short",
+        "--random-seed",
+        "2001",
+        "--ui-type",
+        "simple",
+        "--no-gpu-telemetry",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--tokenizer",
+        "/tmp/claude-0/s/632841794419/scratchpad/tiny-tokenizer",
+        "--output-tokens-mean",
+        "64",
+        "--arrival-pattern",
+        "poisson",
+        "--benchmark-duration",
+        "25",
+        "--benchmark-grace-period",
+        "10",
+        "--export-level",
+        "records",
+        "--request-rate",
+        "30",
+        "--synthetic-input-tokens-mean",
+        "100"
+      ],
+      [
+        "/tmp/claude-0/s/632841794419/scratchpad/venv-aip/bin/aiperf",
+        "profile",
+        "--model",
+        "fake",
+        "--url",
+        "http://127.0.0.1:8012",
+        "--artifact-dir",
+        "/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T221913Z_fake_calibration_r1/aiperf/02_medium_long",
+        "--random-seed",
+        "2001",
+        "--ui-type",
+        "simple",
+        "--no-gpu-telemetry",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--tokenizer",
+        "/tmp/claude-0/s/632841794419/scratchpad/tiny-tokenizer",
+        "--output-tokens-mean",
+        "64",
+        "--arrival-pattern",
+        "poisson",
+        "--benchmark-duration",
+        "25",
+        "--benchmark-grace-period",
+        "10",
+        "--export-level",
+        "records",
+        "--request-rate",
+        "12",
+        "--synthetic-input-tokens-mean",
+        "1200"
+      ]
+    ],
+    "telemetry": [
+      "/tmp/claude-0/s/632841794419/scratchpad/venv-p3/bin/python",
+      "-m",
+      "capdrift.telemetry",
+      "--out",
+      "/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T221913Z_fake_calibration_r1/telemetry.jsonl",
+      "--interval-ms",
+      "50"
+    ]
+  },
+  "exit": {
+    "disturbance": null,
+    "vllm": 0,
+    "telemetry": null
+  },
+  "status": "ok"
+}

@@ -1,0 +1,9 @@
+# AIPerf Server Metrics Export (CSV)
+# aiperf_version: 0.14.0
+# schema_version: 1.0
+# benchmark_id: c9d137ba4cf7
+# Note: Same benchmark_id and version appear in JSON and Parquet exports
+#
+Endpoint,Type,Metric,Unit,avg,min,max,std,p1,p5,p10,p25,p50,p75,p90,p95,p99,Description
+127.0.0.1:8011,unknown,vllm:num_requests_running,requests,29.3908,0.0000,64.0000,14.2702,0.0000,11.0000,15.0000,19.0000,26.0000,40.0000,49.0000,57.5000,64.0000,
+127.0.0.1:8011,unknown,vllm:num_requests_waiting,requests,0.2453,0.0000,7.0000,0.6466,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,1.0000,1.0000,2.3000,

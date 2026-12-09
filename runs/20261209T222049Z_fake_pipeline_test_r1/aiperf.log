@@ -1,0 +1,198 @@
+22:20:53.159 INFO     Starting AIPerf System (_single_run.py:82)
+22:20:53.164 INFO     [OK] Tokenizer /tmp/claude-0/s/632841794419/scratchpad/tiny-tokenizer detected (tokenizer_display.py:297)
+22:20:53.164 INFO     1 tokenizer validated | 0.0s (tokenizer_display.py:306)
+22:20:53.164 INFO     HF offline mode already set, skipping cache warming (tokenizer_validator.py:306)
+22:20:53.273 WARNING  Using --osl without ignore_eos or min_tokens in --extra-inputs. Output sequence length cannot be guaranteed unless the server honors these parameters. Consider: --extra-inputs ignore_eos:true (generate until max_tokens) or --extra-inputs min_tokens:<value> (set minimum output length). (cli_utils.py:173)
+22:20:53.493 INFO     GPU telemetry disabled via --no-gpu-telemetry (system_controller.py:570)
+22:20:53.520 INFO     Registered: Worker_Manager ('worker_manager') [0/0] (service_registry.py:196)
+22:20:53.521 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller_dispatch.py:145)
+22:20:53.522 INFO     Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable) (otel_metrics_results_processor.py:127)
+22:20:53.523 INFO     Record metrics export enabled: /tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T222049Z_fake_pipeline_test_r1/aiperf/profile_export.jsonl (record_export_jsonl_writer.py:70)
+22:20:53.531 INFO     Registered: Dataset_Manager ('dataset_manager') [0/0] (service_registry.py:196)
+22:20:53.531 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller_dispatch.py:145)
+22:20:53.531 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller_dispatch.py:145)
+22:20:53.561 INFO     Registered: Records_Manager ('records_manager') [0/0] (service_registry.py:196)
+22:20:53.561 INFO     Registered Records Manager (id: 'records_manager') (system_controller_dispatch.py:145)
+22:20:53.564 INFO     Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8011/metrics'] (manager.py:213)
+22:20:53.581 INFO     Registered: Server_Metrics_Manager ('server_metrics_manager') [0/0] (service_registry.py:196)
+22:20:53.581 INFO     Registered Server Metrics Manager (id: 'server_metrics_manager') (system_controller_dispatch.py:145)
+22:20:53.581 INFO     Registered Server Metrics Manager (id: 'server_metrics_manager') (system_controller_dispatch.py:145)
+22:20:53.616 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller_dispatch.py:145)
+22:20:53.648 INFO     Registered Records Manager (id: 'records_manager') (system_controller_dispatch.py:145)
+22:20:53.652 INFO     Registered: Record_Processor ('record_processor_255c33e7') [0/0] (service_registry.py:196)
+22:20:53.652 INFO     Registered Record Processor (id: 'record_processor_255c33e7') (system_controller_dispatch.py:145)
+22:20:53.751 INFO     Registered Record Processor (id: 'record_processor_255c33e7') (system_controller_dispatch.py:145)
+22:20:53.836 INFO     Registered: Timing_Manager ('timing_manager') [0/0] (service_registry.py:196)
+22:20:53.836 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller_dispatch.py:145)
+22:20:53.836 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller_dispatch.py:145)
+22:20:53.889 INFO     Registered: Worker ('worker_59d91a4a') [0/0] (service_registry.py:196)
+22:20:53.890 INFO     Registered Worker (id: 'worker_59d91a4a') (system_controller_dispatch.py:145)
+22:20:53.941 INFO     Registered: Worker ('worker_679b0e36') [0/0] (service_registry.py:196)
+22:20:53.941 INFO     Registered Worker (id: 'worker_679b0e36') (system_controller_dispatch.py:145)
+22:20:53.941 INFO     Registered Worker (id: 'worker_679b0e36') (system_controller_dispatch.py:145)
+22:20:53.989 INFO     Registered Worker (id: 'worker_59d91a4a') (system_controller_dispatch.py:145)
+22:20:53.998 INFO     System state: initializing -> configuring (system_controller.py:772)
+22:20:53.998 INFO     AIPerf System is CONFIGURING (system_controller.py:601)
+22:20:53.998 INFO     Configuring all services to start profiling (system_controller.py:785)
+22:20:53.999 INFO     Configuring tokenizers for inference result parser (resolve_alias: True) (inference_result_parser.py:120)
+22:20:54.000 INFO     Configuring tokenizer(s) for dataset manager (dataset_manager.py:272)
+22:20:54.006 INFO     Server Metrics: Capturing baseline metrics... (manager.py:358)
+22:20:54.008 INFO     Waiting for dataset to be configured before configuring timing (manager.py:182)
+22:20:54.017 INFO     Server metrics enabled - 1/1 endpoint(s) reachable. (system_controller.py:1275)
+22:20:54.564 INFO     Tokenizer(s) configured in 0.56 seconds (dataset_manager.py:276)
+22:20:54.564 INFO     Configuring dataset for dataset_manager (dataset_manager.py:282)
+22:20:54.581 INFO     Initialized tokenizers: {'fake': {'class': 'TokenizersBackend', 'name_or_path': '/tmp/claude-0/s/632841794419/scratchpad/tiny-tokenizer'}} in 0.58 seconds (inference_result_parser.py:146)
+22:20:54.883 INFO     Memory-mapped backing store initialized (streaming to /tmp/aiperf_mmap_c9d137ba4cf7/dataset.dat) (memory_map_utils.py:166)
+22:20:54.885 INFO     Data file finalized: 100 conversations, 0.20 MB (memory_map_utils.py:337)
+22:20:54.885 INFO     Index file created: /tmp/aiperf_mmap_c9d137ba4cf7/index.dat (memory_map_utils.py:344)
+22:20:54.886 INFO     Backing store finalized: client_type=DatasetClientStoreType.MEMORY_MAP format=MemoryMapFormat.CONVERSATION data_file_path=PosixPath('/tmp/aiperf_mmap_c9d137ba4cf7/dataset.dat') index_file_path=PosixPath('/tmp/aiperf_mmap_c9d137ba4cf7/index.dat') conversation_count=100 total_size_bytes=208500 compressed=False compressed_data_file_path=None compressed_index_file_path=None compressed_size_bytes=0 (dataset_manager.py:1079)
+22:20:54.887 INFO     sampling strategy: sequential, unique conversations: 100, unique turn count: 100 (dataset_manager.py:1097)
+22:20:54.887 INFO     Generating inputs.json file at /tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T222049Z_fake_pipeline_test_r1/aiperf/inputs.json (dataset_manager.py:528)
+22:20:54.890 INFO     Initialized 1 phase(s): ['Profiling'] (phase_orchestrator.py:358)
+22:20:54.897 INFO     inputs.json file generated in 0.01 seconds (dataset_manager.py:551)
+22:20:55.143 INFO     Dataset client initialized and freed 100 conversations from memory (dataset_manager.py:365)
+22:20:55.144 INFO     Dataset configured in 0.58 seconds (dataset_manager.py:295)
+22:20:55.144 INFO     All services configured in 1.15 seconds (system_controller.py:794)
+22:20:55.145 INFO     System state: configuring -> ready (system_controller.py:772)
+22:20:55.145 INFO     AIPerf System is CONFIGURED (system_controller.py:605)
+22:20:55.147 INFO     Server Metrics: Started 1 collector(s) successfully (manager.py:512)
+22:20:55.149 INFO     All services started profiling successfully (system_controller.py:814)
+22:20:55.149 INFO     System state: ready -> profiling (system_controller.py:772)
+22:20:55.149 INFO     AIPerf System is PROFILING (system_controller.py:615)
+22:20:55.149 INFO     Waiting for result domains: profile, server_metrics (system_controller.py:1913)
+22:20:55.150 INFO     Creating interval generator: pattern=poisson, rate=20.0, smoothness=None (request_rate.py:117)
+22:20:55.150 NOTICE   Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 120.0s duration (runner.py:772)
+22:20:55.150 INFO     Waiting for event 'profiling phase sending' with timeout of 119.999580272s (runner.py:1538)
+22:20:55.151 INFO     Credit phase start: profiling (records_manager.py:1635)
+22:20:55.151 INFO     Rate loop pacing via timerfd (kernel hrtimer) (request_rate.py:147)
+Profiling:   0% |[32m          [0m| [00:00<?]Profiling:   0% |[32m          [0m| [00:00<?]                                      22:20:55.912 WARNING  Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default). (records_manager.py:1235)
+22:20:55.912 WARNING  Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default). (accumulator.py:258)
+Profiling:   2% |[32m▏         [0m| [00:01<01:57]Profiling:   2% |[32m▏         [0m| [00:01<01:57]Profiling:   3% |[32m▎         [0m| [00:03<01:55]Profiling:   3% |[32m▎         [0m| [00:03<01:55]Profiling:   5% |[32m▌         [0m| [00:05<01:53]Profiling:   5% |[32m▌         [0m| [00:05<01:53]Profiling:   7% |[32m▋         [0m| [00:07<01:51]Profiling:   7% |[32m▋         [0m| [00:07<01:51]Profiling:   8% |[32m▊         [0m| [00:10<01:49]Profiling:   8% |[32m▊         [0m| [00:10<01:49]Profiling:  10% |[32m█         [0m| [00:11<01:47]Profiling:  10% |[32m█         [0m| [00:12<01:47]Profiling:  12% |[32m█▏        [0m| [00:13<01:45]Profiling:  12% |[32m█▏        [0m| [00:14<01:45]Profiling:  13% |[32m█▎        [0m| [00:16<01:43]Profiling:  13% |[32m█▎        [0m| [00:16<01:43]Profiling:  15% |[32m█▌        [0m| [00:18<01:41]Profiling:  15% |[32m█▌        [0m| [00:18<01:41]Profiling:  17% |[32m█▋        [0m| [00:20<01:39]Profiling:  17% |[32m█▋        [0m| [00:20<01:39]Profiling:  18% |[32m█▊        [0m| [00:22<01:37]Profiling:  18% |[32m█▊        [0m| [00:22<01:37]Profiling:  20% |[32m██        [0m| [00:24<01:35]Profiling:  20% |[32m██        [0m| [00:24<01:35]Profiling:  22% |[32m██▏       [0m| [00:26<01:33]Profiling:  22% |[32m██▏       [0m| [00:26<01:33]Profiling:  23% |[32m██▎       [0m| [00:28<01:31]Profiling:  23% |[32m██▎       [0m| [00:28<01:31]Profiling:  25% |[32m██▌       [0m| [00:30<01:29]Profiling:  25% |[32m██▌       [0m| [00:30<01:29]Profiling:  27% |[32m██▋       [0m| [00:32<01:27]Profiling:  27% |[32m██▋       [0m| [00:32<01:27]Profiling:  28% |[32m██▊       [0m| [00:34<01:25]Profiling:  28% |[32m██▊       [0m| [00:34<01:25]Profiling:  30% |[32m███       [0m| [00:36<01:23]Profiling:  30% |[32m███       [0m| [00:36<01:23]Profiling:  32% |[32m███▏      [0m| [00:38<01:21]Profiling:  32% |[32m███▏      [0m| [00:38<01:21]Profiling:  33% |[32m███▎      [0m| [00:40<01:19]Profiling:  33% |[32m███▎      [0m| [00:40<01:19]Profiling:  35% |[32m███▌      [0m| [00:42<01:17]Profiling:  35% |[32m███▌      [0m| [00:42<01:17]Profiling:  37% |[32m███▋      [0m| [00:44<01:15]Profiling:  37% |[32m███▋      [0m| [00:44<01:15]Profiling:  38% |[32m███▊      [0m| [00:46<01:13]Profiling:  38% |[32m███▊      [0m| [00:46<01:13]Profiling:  40% |[32m████      [0m| [00:48<01:11]Profiling:  40% |[32m████      [0m| [00:48<01:11]Profiling:  42% |[32m████▏     [0m| [00:50<01:09]Profiling:  42% |[32m████▏     [0m| [00:50<01:09]Profiling:  43% |[32m████▎     [0m| [00:52<01:07]Profiling:  43% |[32m████▎     [0m| [00:52<01:07]Profiling:  45% |[32m████▌     [0m| [00:54<01:05]Profiling:  45% |[32m████▌     [0m| [00:54<01:05]Profiling:  47% |[32m████▋     [0m| [00:56<01:03]Profiling:  47% |[32m████▋     [0m| [00:56<01:03]Profiling:  48% |[32m████▊     [0m| [00:58<01:01]Profiling:  48% |[32m████▊     [0m| [00:58<01:01]Profiling:  50% |[32m█████     [0m| [01:00<00:59]Profiling:  50% |[32m█████     [0m| [01:00<00:59]Profiling:  52% |[32m█████▏    [0m| [01:02<00:57]Profiling:  52% |[32m█████▏    [0m| [01:02<00:57]Profiling:  53% |[32m█████▎    [0m| [01:04<00:55]Profiling:  53% |[32m█████▎    [0m| [01:04<00:55]Profiling:  55% |[32m█████▌    [0m| [01:06<00:53]Profiling:  55% |[32m█████▌    [0m| [01:06<00:53]Profiling:  57% |[32m█████▋    [0m| [01:08<00:51]Profiling:  57% |[32m█████▋    [0m| [01:08<00:51]Profiling:  58% |[32m█████▊    [0m| [01:10<00:49]Profiling:  58% |[32m█████▊    [0m| [01:10<00:49]Profiling:  60% |[32m██████    [0m| [01:12<00:47]Profiling:  60% |[32m██████    [0m| [01:12<00:47]Profiling:  62% |[32m██████▏   [0m| [01:14<00:45]Profiling:  62% |[32m██████▏   [0m| [01:14<00:45]Profiling:  63% |[32m██████▎   [0m| [01:16<00:43]Profiling:  63% |[32m██████▎   [0m| [01:16<00:43]Profiling:  65% |[32m██████▌   [0m| [01:18<00:41]Profiling:  65% |[32m██████▌   [0m| [01:18<00:41]Profiling:  67% |[32m██████▋   [0m| [01:20<00:39]Profiling:  67% |[32m██████▋   [0m| [01:20<00:39]Profiling:  68% |[32m██████▊   [0m| [01:22<00:37]Profiling:  68% |[32m██████▊   [0m| [01:22<00:37]Profiling:  70% |[32m███████   [0m| [01:24<00:35]Profiling:  70% |[32m███████   [0m| [01:24<00:35]Profiling:  72% |[32m███████▏  [0m| [01:26<00:33]Profiling:  72% |[32m███████▏  [0m| [01:26<00:33]Profiling:  73% |[32m███████▎  [0m| [01:28<00:31]Profiling:  73% |[32m███████▎  [0m| [01:28<00:31]Profiling:  75% |[32m███████▌  [0m| [01:30<00:29]Profiling:  75% |[32m███████▌  [0m| [01:30<00:29]Profiling:  77% |[32m███████▋  [0m| [01:32<00:27]Profiling:  77% |[32m███████▋  [0m| [01:32<00:27]Profiling:  78% |[32m███████▊  [0m| [01:34<00:25]Profiling:  78% |[32m███████▊  [0m| [01:34<00:25]Profiling:  80% |[32m████████  [0m| [01:36<00:23]Profiling:  80% |[32m████████  [0m| [01:36<00:23]Profiling:  82% |[32m████████▏ [0m| [01:38<00:21]Profiling:  82% |[32m████████▏ [0m| [01:38<00:21]Profiling:  83% |[32m████████▎ [0m| [01:40<00:19]Profiling:  83% |[32m████████▎ [0m| [01:40<00:19]Profiling:  85% |[32m████████▌ [0m| [01:42<00:17]Profiling:  85% |[32m████████▌ [0m| [01:42<00:17]Profiling:  87% |[32m████████▋ [0m| [01:44<00:15]Profiling:  87% |[32m████████▋ [0m| [01:44<00:15]Profiling:  88% |[32m████████▊ [0m| [01:46<00:13]Profiling:  88% |[32m████████▊ [0m| [01:46<00:13]Profiling:  90% |[32m█████████ [0m| [01:48<00:11]Profiling:  90% |[32m█████████ [0m| [01:48<00:11]Profiling:  92% |[32m█████████▏[0m| [01:50<00:09]Profiling:  92% |[32m█████████▏[0m| [01:50<00:09]Profiling:  93% |[32m█████████▎[0m| [01:52<00:07]Profiling:  93% |[32m█████████▎[0m| [01:52<00:07]Profiling:  95% |[32m█████████▌[0m| [01:54<00:05]Profiling:  95% |[32m█████████▌[0m| [01:54<00:05]Profiling:  97% |[32m█████████▋[0m| [01:56<00:03]Profiling:  97% |[32m█████████▋[0m| [01:56<00:03]Profiling:  98% |[32m█████████▊[0m| [01:58<00:01]Profiling:  98% |[32m█████████▊[0m| [01:58<00:01]22:22:55.151 INFO     Timeout of 119.999580272s elapsed for event 'profiling phase sending' (runner.py:1526)
+22:22:55.151 NOTICE   Phase profiling (profiling) sending complete | sent=2,509, completed=2,482, in_flight=27 | sessions: sent=2,509, completed=2,482 | timeout_triggered=True (runner.py:1231)
+22:22:55.151 INFO     Waiting for event 'profiling phase credits returned' with timeout of 29.998472156000005s (runner.py:1538)
+22:22:55.153 INFO     Sent 2,509 requests. Waiting for all to complete... (records_manager.py:1667)
+Profiling Grace Period: 0/2,509 |[35m          [0m|   0% [00:00<?]Profiling Grace Period: 2,482/2,509 |[35m█████████▉[0m|  99% [00:00<00:00]22:22:55.955 NOTICE   Phase profiling (profiling) complete | completed=2,509, cancelled=0, errors=0 | sessions: completed=2,509, cancelled=0 | elapsed=120.80s (runner.py:1357)
+22:22:55.955 NOTICE   All credits completed (phase_orchestrator.py:375)
+22:22:55.956 INFO     Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1796854855150384428, sent_end_ns=1796854975151523174, requests_end_ns=1796854975955126871, baseline_start_ns=1796854855150358088, baseline_end_ns=1796854975955150098, total_expected_requests=None, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=2509, final_requests_cancelled=0, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=True, grace_period_timeout_triggered=False, was_cancelled=False, sessions_ended_on_truncation=0, turns_skipped_on_truncation=0, records_end_ns=None, success_records=2508, error_records=0) (records_manager.py:1696)
+22:22:55.956 NOTICE   All requests have completed, please wait for the results to be processed (currently 2,508 of 2,509 records processed)... (records_manager.py:1707)
+Profiling Grace Period: 2,509/2,509 |[35m██████████[0m| 100% [00:00<00:00]Profiling Grace Period: 2,509/2,509 |[35m██████████[0m| 100% [00:00<00:00]22:22:55.957 INFO     All credits complete, please wait for the results to be processed... (records_manager.py:1752)
+22:22:55.957 INFO     Received credits complete from 'timing_manager' (system_controller.py:901)
+22:22:55.957 INFO     System state: profiling -> processing (system_controller.py:772)
+Processing Records: 0/2,509 |[34m          [0m|   0% [00:00<?]22:22:55.959 INFO     Processed 2509 valid requests and 0 errors (2509 total). (records_manager.py:1431)
+22:22:55.959 INFO     Received all records, processing now... (records_manager.py:1437)
+Processing Records: 2,509/2,509 |[34m██████████[0m| 100% [00:00<00:00]22:22:55.960 INFO     Waiting 2.0s for server metrics flush period (profiling complete)... (manager.py:802)
+22:22:57.955 INFO     Server Metrics: Profiling complete, capturing final metrics... (manager.py:828)
+22:22:57.969 INFO     Processing records results... (records_manager.py:2746)
+22:22:57.970 INFO     Waiting for result domains: profile (system_controller.py:1913)
+22:22:58.313 INFO     _finalize_and_process_results completed (records_manager.py:1586)
+22:22:58.316 INFO     System state: processing -> stopping (system_controller.py:772)
+22:22:58.317 INFO     All results received, initiating shutdown (system_controller.py:1908)
+22:22:58.317 INFO     System state: stopping -> shutdown (system_controller.py:772)
+22:22:58.921 INFO     Exporting all records (exporter_manager.py:97)
+22:22:59.030 INFO     Exporting console data (exporter_manager.py:527)
+
+
+                                          NVIDIA AIPerf | LLM Metrics: Effective                                           
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓
+┃                                    Metric ┃      avg ┃    min ┃       max ┃       p99 ┃       p90 ┃      p50 ┃      std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━┩
+│          Effective Concurrency (requests) │    30.43 │   0.00 │     73.00 │     66.00 │     50.00 │    27.00 │    13.86 │
+│  Effective Decode Throughput (tokens/sec) │ 1,308.45 │   0.00 │  2,665.90 │  2,276.00 │  1,727.27 │ 1,296.66 │   339.60 │
+│ Effective Prefill Throughput (tokens/sec) │ 4,153.81 │   0.00 │ 29,695.16 │ 17,948.75 │ 10,400.11 │ 3,314.89 │ 4,709.82 │
+│   Effective Decode Concurrency (requests) │    29.54 │   0.00 │     64.00 │     63.00 │     48.00 │    26.00 │    13.45 │
+│  Effective Prefill Concurrency (requests) │     0.89 │   0.00 │     10.00 │      5.00 │      2.00 │     1.00 │     1.10 │
+│   Effective Total Throughput (tokens/sec) │ 5,462.26 │   0.00 │ 30,581.20 │ 19,221.47 │ 11,692.83 │ 4,609.95 │ 4,707.50 │
+│      Effective Decode Throughput Per User │    51.44 │   0.00 │    136.36 │     93.68 │     77.49 │    51.96 │    19.42 │
+│                         (tokens/sec/user) │          │        │           │           │           │          │          │
+│     Effective Prefill Throughput Per User │ 2,826.29 │   0.00 │ 12,351.78 │  9,783.48 │  7,224.56 │ 2,775.77 │ 3,013.83 │
+│                         (tokens/sec/user) │          │        │           │           │           │          │          │
+│                 Tokens In Flight (tokens) │ 7,027.83 │   0.00 │ 16,744.00 │ 15,138.00 │ 11,488.00 │ 6,172.00 │ 3,202.47 │
+│         Effective Latency (CO-aware) (ms) │ 1,466.18 │ 724.36 │  2,698.22 │  2,664.43 │  2,271.93 │ 1,153.29 │   555.42 │
+└───────────────────────────────────────────┴──────────┴────────┴───────────┴───────────┴───────────┴──────────┴──────────┘
+                                           NVIDIA AIPerf | LLM Metrics: Active                                            
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓
+┃                                 Metric ┃      avg ┃      min ┃       max ┃       p99 ┃       p90 ┃      p50 ┃      std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━┩
+│  Active Decode Throughput (tokens/sec) │ 1,309.07 │     0.00 │  2,665.90 │  2,276.00 │  1,727.85 │ 1,297.13 │   338.48 │
+│ Active Prefill Throughput (tokens/sec) │ 7,668.17 │ 1,623.53 │ 29,695.16 │ 19,824.91 │ 12,983.43 │ 6,959.30 │ 3,741.82 │
+│      Active Decode Throughput Per User │    51.47 │     0.00 │    136.36 │     93.71 │     77.49 │    51.96 │    19.39 │
+│                      (tokens/sec/user) │          │          │           │           │           │          │          │
+│     Active Prefill Throughput Per User │ 5,217.50 │   606.44 │ 12,351.78 │ 10,137.55 │  8,058.78 │ 5,028.97 │ 2,071.69 │
+│                      (tokens/sec/user) │          │          │           │           │           │          │          │
+│   Active Total Throughput (tokens/sec) │ 5,463.54 │    76.31 │ 30,581.20 │ 19,221.47 │ 11,692.83 │ 4,609.95 │ 4,707.31 │
+└────────────────────────────────────────┴──────────┴──────────┴───────────┴───────────┴───────────┴──────────┴──────────┘
+                                    NVIDIA AIPerf | LLM Metrics: Usage                                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━┓
+┃                                 Metric ┃        avg ┃    min ┃    max ┃    p99 ┃    p90 ┃    p50 ┃  std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━┩
+│           Usage Prompt Tokens (tokens) │     200.00 │ 200.00 │ 200.00 │ 200.00 │ 200.00 │ 200.00 │ 0.00 │
+│       Usage Completion Tokens (tokens) │      64.00 │  64.00 │  64.00 │  64.00 │  64.00 │  64.00 │ 0.00 │
+│            Usage Total Tokens (tokens) │     264.00 │ 264.00 │ 264.00 │ 264.00 │ 264.00 │ 264.00 │ 0.00 │
+│     Total Usage Prompt Tokens (tokens) │ 501,800.00 │    N/A │    N/A │    N/A │    N/A │    N/A │  N/A │
+│ Total Usage Completion Tokens (tokens) │ 160,576.00 │    N/A │    N/A │    N/A │    N/A │    N/A │  N/A │
+│      Total Usage Total Tokens (tokens) │ 662,376.00 │    N/A │    N/A │    N/A │    N/A │    N/A │  N/A │
+└────────────────────────────────────────┴────────────┴────────┴────────┴────────┴────────┴────────┴──────┘
+                                                NVIDIA AIPerf | LLM Metrics                                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃                                         Metric ┃      avg ┃    min ┃      max ┃      p99 ┃      p90 ┃      p50 ┃    std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│                       Time to First Token (ms) │    42.76 │  16.19 │   353.12 │   129.86 │    67.72 │    35.74 │  25.77 │
+│                      Time to Second Token (ms) │    23.24 │   9.38 │    62.24 │    49.55 │    37.79 │    19.96 │   9.82 │
+│                Time to First Output Token (ms) │    42.76 │  16.19 │   353.12 │   129.86 │    67.72 │    35.74 │  25.77 │
+│                           Request Latency (ms) │ 1,465.11 │ 722.41 │ 2,696.98 │ 2,663.22 │ 2,271.06 │ 1,152.38 │ 555.40 │
+│                           Decode Duration (ms) │ 1,422.35 │ 698.44 │ 2,614.67 │ 2,595.89 │ 2,208.55 │ 1,117.17 │ 540.62 │
+│                      Full Decode Duration (ms) │ 1,422.46 │ 698.70 │ 2,614.79 │ 2,595.95 │ 2,208.74 │ 1,117.22 │ 540.62 │
+│                       Inter Token Latency (ms) │    22.58 │  11.09 │    41.50 │    41.20 │    35.06 │    17.73 │   8.58 │
+│              Full-Response Inter Token Latency │    22.58 │  11.09 │    41.50 │    41.21 │    35.06 │    17.73 │   8.58 │
+│                                           (ms) │          │        │          │          │          │          │        │
+│               Output Token Throughput Per User │    50.41 │  24.09 │    90.20 │    80.88 │    69.92 │    56.39 │  16.58 │
+│                              (tokens/sec/user) │          │        │          │          │          │          │        │
+│  E2E Output Token Throughput (tokens/sec/user) │    49.70 │  23.73 │    88.59 │    79.65 │    68.96 │    55.54 │  16.36 │
+│ Full-Response Output Token Throughput Per User │    50.40 │  24.09 │    90.17 │    80.88 │    69.92 │    56.39 │  16.58 │
+│                              (tokens/sec/user) │          │        │          │          │          │          │        │
+│                Output Sequence Length (tokens) │    64.00 │  64.00 │    64.00 │    64.00 │    64.00 │    64.00 │   0.00 │
+│                 Input Sequence Length (tokens) │   200.00 │ 200.00 │   200.00 │   200.00 │   200.00 │   200.00 │   0.00 │
+│           Output Token Throughput (tokens/sec) │ 1,329.22 │    N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│            Input Token Throughput (tokens/sec) │ 4,153.81 │    N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│              Request Throughput (requests/sec) │    20.77 │    N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│                         Goodput (requests/sec) │    19.97 │    N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│           Completed Requests (Success + Error) │ 2,509.00 │    N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│                                     (requests) │          │        │          │          │          │          │        │
+│                         Request Error Rate (%) │     0.00 │    N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+│                       Request Count (requests) │ 2,509.00 │    N/A │      N/A │      N/A │      N/A │      N/A │    N/A │
+└────────────────────────────────────────────────┴──────────┴────────┴──────────┴──────────┴──────────┴──────────┴────────┘
+
+Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses 
+prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang 
+--enable-cache-report (TRT-LLM reports it by default).
+
+CLI Command: aiperf profile --model 'fake' --url 'http://127.0.0.1:8011' --artifact-dir 
+'/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T222049Z_fake_pipeline_test_r1/aiperf' 
+--random-seed 1001 --ui-type 'simple' --no-gpu-telemetry --endpoint-type 'chat' --streaming 
+--tokenizer '/tmp/claude-0/s/632841794419/scratchpad/tiny-tokenizer' --synthetic-input-tokens-mean 
+200 --output-tokens-mean 64 --request-rate 20 --arrival-pattern 'poisson' --benchmark-duration 120 
+--benchmark-grace-period 30 --goodput 'time_to_first_token:200 inter_token_latency:40' 
+--slice-duration 5 --export-level 'records'
+Benchmark Duration: 120.78 sec
+CSV Export: 
+/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T222049Z_fake_pipeline_test_r1/aiperf/profile_
+export_aiperf.csv
+JSON Export: 
+/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T222049Z_fake_pipeline_test_r1/aiperf/profile_
+export_aiperf.json
+Server Metrics CSV Export: 
+/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T222049Z_fake_pipeline_test_r1/aiperf/server_m
+etrics_export.csv
+Server Metrics JSON Export: 
+/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T222049Z_fake_pipeline_test_r1/aiperf/server_m
+etrics_export.json
+Timeslice CSV Export: 
+/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T222049Z_fake_pipeline_test_r1/aiperf/profile_
+export_aiperf_timeslices.csv
+Timeslice JSON Export: 
+/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T222049Z_fake_pipeline_test_r1/aiperf/profile_
+export_aiperf_timeslices.json
+Log File: 
+/tmp/claude-0/s/632841794419/scratchpad/runs2/20261209T222049Z_fake_pipeline_test_r1/aiperf/logs/aip
+erf.log
+
