@@ -1,0 +1,28 @@
+# Find the load at which SLO attainment collapses (the "knee"), on a cool GPU.
+# Open-loop Poisson arrivals, short phases. The near-saturation experiments use
+# 70%, 85% and 95% of the knee rate. SLO: MLPerf Inference server constraints
+# for Llama-3.1-8B (TTFT <= 2 s, TPOT <= 100 ms); interactive (0.5 s / 30 ms)
+# is evaluated in the analysis too.
+name: e0_saturation_sweep
+conditions: {power_source: "${POWER_SOURCE}", power_mode: "${POWER_MODE}", ambient_note: "${AMBIENT}"}
+model: {name: "${MODEL}"}
+seed_base: 200
+vllm:
+  args: [--max-model-len, 8192, --gpu-memory-utilization, 0.80, --max-num-seqs, 128]
+telemetry: {interval_ms: 50}
+aiperf:
+  common_args: [--endpoint-type, chat, --streaming, --arrival-pattern, poisson,
+                --synthetic-input-tokens-mean, 1024, --synthetic-input-tokens-stddev, 512,
+                --output-tokens-mean, 256, --output-tokens-stddev, 128,
+                --benchmark-duration, 90, --benchmark-grace-period, 60,
+                --goodput, "time_to_first_token:2000 inter_token_latency:100",
+                --slice-duration, 10, --export-level, records]
+  phases:
+    - {name: rate_1,  args: [--request-rate, 1]}
+    - {name: rate_2,  args: [--request-rate, 2]}
+    - {name: rate_3,  args: [--request-rate, 3]}
+    - {name: rate_4,  args: [--request-rate, 4]}
+    - {name: rate_6,  args: [--request-rate, 6]}
+    - {name: rate_8,  args: [--request-rate, 8]}
+    - {name: rate_10, args: [--request-rate, 10]}
+    - {name: rate_12, args: [--request-rate, 12]}

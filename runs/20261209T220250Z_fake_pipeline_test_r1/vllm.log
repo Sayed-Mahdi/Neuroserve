@@ -1,0 +1,7 @@
+/home/user/neuroserve/capdrift/fake_engine.py:149: DeprecationWarning: 
+        on_event is deprecated, use lifespan dependencies instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+        
+  @app.on_event("startup")

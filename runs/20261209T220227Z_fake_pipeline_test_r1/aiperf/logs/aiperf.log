@@ -1,0 +1,42 @@
+2026-12-09 22:02:31.201 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-12-09 22:02:31.497 - aiperf - WARNING - Using --osl without ignore_eos or min_tokens in --extra-inputs. Output sequence length cannot be guaranteed unless the server honors these parameters. Consider: --extra-inputs ignore_eos:true (generate until max_tokens) or --extra-inputs min_tokens:<value> (set minimum output length).
+2026-12-09 22:02:31.649 - system_controller - INFO - GPU telemetry disabled via --no-gpu-telemetry
+2026-12-09 22:02:31.783 - _ServiceRegistry - INFO - Registered: Worker_Manager ('worker_manager') [0/0]
+2026-12-09 22:02:31.784 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-12-09 22:02:31.829 - _ServiceRegistry - INFO - Registered: Dataset_Manager ('dataset_manager') [0/0]
+2026-12-09 22:02:31.830 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-12-09 22:02:31.871 - OTelMetricsResultsProcessor_0c9c1d1e - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-12-09 22:02:31.872 - RecordExportJSONLWriter_0d0c3b55 - INFO - Record metrics export enabled: /tmp/claude-0/s/632841794419/scratchpad/runs/20261209T220227Z_fake_pipeline_test_r1/aiperf/profile_export.jsonl
+2026-12-09 22:02:31.882 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-12-09 22:02:31.912 - _ServiceRegistry - INFO - Registered: Records_Manager ('records_manager') [0/0]
+2026-12-09 22:02:31.912 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-12-09 22:02:31.917 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-12-09 22:02:31.996 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-12-09 22:02:32.001 - server_metrics_manager - INFO - Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8011/metrics']
+2026-12-09 22:02:32.026 - _ServiceRegistry - INFO - Registered: Server_Metrics_Manager ('server_metrics_manager') [0/0]
+2026-12-09 22:02:32.026 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-12-09 22:02:32.086 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_ac8a6543') [0/0]
+2026-12-09 22:02:32.086 - system_controller - INFO - Registered Record Processor (id: 'record_processor_ac8a6543')
+2026-12-09 22:02:32.126 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-12-09 22:02:32.128 - _ServiceRegistry - INFO - Registered: Timing_Manager ('timing_manager') [0/0]
+2026-12-09 22:02:32.128 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-12-09 22:02:32.128 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-12-09 22:02:32.153 - system_controller - INFO - System state: initializing -> configuring
+2026-12-09 22:02:32.154 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-12-09 22:02:32.154 - system_controller - INFO - Configuring all services to start profiling
+2026-12-09 22:02:32.155 - InferenceResultParser_c9a5f861 - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-12-09 22:02:32.156 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-12-09 22:02:32.156 - dataset_manager - INFO - Configuring tokenizer(s) for dataset manager
+2026-12-09 22:02:32.167 - server_metrics_manager - INFO - Server Metrics: Capturing baseline metrics...
+2026-12-09 22:02:32.177 - system_controller - INFO - Server metrics enabled - 1/1 endpoint(s) reachable.
+2026-12-09 22:02:32.193 - system_controller - INFO - Registered Record Processor (id: 'record_processor_ac8a6543')
+2026-12-09 22:02:32.343 - _ServiceRegistry - INFO - Registered: Worker ('worker_28d3c74c') [0/0]
+2026-12-09 22:02:32.343 - system_controller - INFO - Registered Worker (id: 'worker_28d3c74c')
+2026-12-09 22:02:32.343 - system_controller - INFO - Registered Worker (id: 'worker_28d3c74c')
+2026-12-09 22:02:32.344 - _ServiceRegistry - INFO - Registered: Worker ('worker_98aa58eb') [0/0]
+2026-12-09 22:02:32.344 - system_controller - INFO - Registered Worker (id: 'worker_98aa58eb')
+2026-12-09 22:02:32.444 - system_controller - INFO - Registered Worker (id: 'worker_98aa58eb')
+2026-12-09 22:02:32.524 - record_processor_ac8a6543 - ERROR - Failed to handle command profile_configure: HTTPSConnectionPool(host='openaipublic.blob.core.windows.net', port=443): Max retries exceeded with url: /encodings/o200k_base.tiktoken (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+2026-12-09 22:02:32.529 - system_controller - ERROR - Error running Hook(func=<bound method SystemController._start_services of <SystemController system_controller (state=starting)>>, params=None) hook for SystemController: Failed to perform operation 'Configure Profiling'
+2026-12-09 22:02:32.529 - system_controller - ERROR - Failed for SystemController (id=system_controller): SystemController._start_services: Failed to perform operation 'Configure Profiling'
+2026-12-09 22:02:32.530 - system_controller - INFO - System state: configuring -> shutdown

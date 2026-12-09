@@ -1,0 +1,17 @@
+# E0c: SLO impact of natural drift near saturation. Open loop at RATE, set from
+# the saturation sweep (run at 70%, 85% and 95% of the knee). 30 minutes, so the
+# GPU heats up during the run; compare early and late attainment at equal load.
+name: e0c_near_saturation_${LOAD_LABEL}
+conditions: {power_source: "${POWER_SOURCE}", power_mode: "${POWER_MODE}", ambient_note: "${AMBIENT}"}
+model: {name: "${MODEL}"}
+seed_base: 500
+vllm:
+  args: [--max-model-len, 8192, --gpu-memory-utilization, 0.80, --max-num-seqs, 128]
+telemetry: {interval_ms: 50}
+aiperf:
+  args: [--endpoint-type, chat, --streaming, --arrival-pattern, poisson, --request-rate, "${RATE}",
+         --synthetic-input-tokens-mean, 1024, --synthetic-input-tokens-stddev, 512,
+         --output-tokens-mean, 256, --output-tokens-stddev, 128,
+         --benchmark-duration, 1800, --benchmark-grace-period, 60,
+         --goodput, "time_to_first_token:2000 inter_token_latency:100",
+         --slice-duration, 10, --export-level, records]

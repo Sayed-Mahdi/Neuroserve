@@ -1,0 +1,18 @@
+# E0e: UNPREDICTABLE capacity changes. Same as E0d, but on/off times are random
+# (exponential, mean 30 s on / 90 s off, seeded per repeat). The schedule is
+# logged for analysis but cannot be known in advance by a scheduler.
+name: e0e_unpredictable_${LOAD_LABEL}
+conditions: {power_source: "${POWER_SOURCE}", power_mode: "${POWER_MODE}", ambient_note: "${AMBIENT}"}
+model: {name: "${MODEL}"}
+seed_base: 700
+vllm:
+  args: [--max-model-len, 8192, --gpu-memory-utilization, 0.75, --max-num-seqs, 128]
+telemetry: {interval_ms: 50}
+disturbance: {mode: random, duration_s: 1200, mean_on_s: 30, mean_off_s: 90, size: 4096, duty: 0.5}
+aiperf:
+  args: [--endpoint-type, chat, --streaming, --arrival-pattern, poisson, --request-rate, "${RATE}",
+         --synthetic-input-tokens-mean, 1024, --synthetic-input-tokens-stddev, 512,
+         --output-tokens-mean, 256, --output-tokens-stddev, 128,
+         --benchmark-duration, 1200, --benchmark-grace-period, 60,
+         --goodput, "time_to_first_token:2000 inter_token_latency:100",
+         --slice-duration, 10, --export-level, records]

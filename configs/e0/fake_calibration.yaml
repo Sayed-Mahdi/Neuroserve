@@ -1,0 +1,18 @@
+# Calibration on the fake engine: constant capacity, a sweep of loads so the
+# cost model sees small and large batches and short and long prefills.
+name: fake_calibration
+engine: fake
+conditions: {power_source: n/a, power_mode: n/a, ambient_note: fake engine, no GPU}
+model: {name: fake}
+seed_base: 2000
+vllm:
+  port: 8012
+  args: [--slow-factor, 1.0]
+aiperf:
+  common_args: [--endpoint-type, chat, --streaming, --tokenizer, ${TOKENIZER_DIR},
+                --output-tokens-mean, 64, --arrival-pattern, poisson,
+                --benchmark-duration, 25, --benchmark-grace-period, 10, --export-level, records]
+  phases:
+    - {name: light_short, args: [--request-rate, 5, --synthetic-input-tokens-mean, 100]}
+    - {name: heavy_short, args: [--request-rate, 30, --synthetic-input-tokens-mean, 100]}
+    - {name: medium_long, args: [--request-rate, 12, --synthetic-input-tokens-mean, 1200]}

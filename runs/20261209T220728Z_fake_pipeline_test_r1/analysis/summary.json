@@ -1,0 +1,144 @@
+{
+  "run": "20261209T220728Z_fake_pipeline_test_r1",
+  "steps": 6536,
+  "duration_s": 120.69978976249695,
+  "cost_model": {
+    "method": "reference",
+    "beta_ms": {
+      "intercept": 8.00000000000006,
+      "prefill_tokens": 0.019999999999999987,
+      "decode_reqs": 0.24999999999999875
+    },
+    "within_bin_residual_cv": 0.013518083002440154,
+    "bin_s": 1.0,
+    "frac_steps_outside_calibration_range": {
+      "prefill_tokens": 0.0,
+      "decode_reqs": 0.006119951040391677,
+      "sum_decode_kv_tokens": 0.0,
+      "sum_prefill_kv_tokens": 0.0
+    },
+    "reference": "/tmp/claude-0/s/632841794419/scratchpad/runs/20261209T221054Z_fake_calibration_r1"
+  },
+  "drift": {
+    "1s": {
+      "cv": 0.20461299786122822,
+      "p5": 0.9999999999999963,
+      "p50": 0.9999999999999982,
+      "p95": 1.5000000000000007,
+      "max_over_min": 1.500000000000009,
+      "frac_time_slower_10pct": 0.371900826446281,
+      "frac_time_slower_25pct": 0.371900826446281
+    },
+    "10s": {
+      "cv": 0.19926891028001376,
+      "p5": 0.9999999999999971,
+      "p50": 0.9999999999999982,
+      "p95": 1.4999999999999998,
+      "max_over_min": 1.500000000000005,
+      "frac_time_slower_10pct": 0.41025641025641024,
+      "frac_time_slower_25pct": 0.36752136752136755
+    },
+    "60s": {
+      "cv": 0.08457333637697717,
+      "p5": 0.999999999999998,
+      "p50": 0.9999999999999986,
+      "p95": 1.2499999999999978,
+      "max_over_min": 1.2500000000000004,
+      "frac_time_slower_10pct": 0.14130434782608695,
+      "frac_time_slower_25pct": 0.0
+    },
+    "autocorr_efold_s": 6
+  },
+  "lead_lag": {
+    "sm_clock_mhz": {
+      "peak_lag_s": 3,
+      "peak_corr": -0.999924775673146,
+      "corr_at_0": -0.6860329699238378
+    },
+    "power_w": {
+      "peak_lag_s": 0,
+      "peak_corr": -0.9999265836753302,
+      "corr_at_0": -0.9999265836753302
+    },
+    "temp_c": {
+      "note": "constant"
+    },
+    "throttled": {
+      "note": "constant"
+    }
+  },
+  "predictive_value": {
+    "telemetry_features": [
+      "sm_clock_mhz",
+      "power_w",
+      "temp_c",
+      "throttled"
+    ],
+    "h1s": {
+      "persistence_mae": 0.021739130434783274,
+      "reactive_mae": 0.06574071619321954,
+      "reactive+telemetry_mae": 0.03134607747102428,
+      "telemetry_gain_pct": 52.3186249159584
+    },
+    "h5s": {
+      "persistence_mae": 0.11111111111111217,
+      "reactive_mae": 0.14014007188549757,
+      "reactive+telemetry_mae": 0.08185246660820576,
+      "telemetry_gain_pct": 41.59239002311638
+    },
+    "h10s": {
+      "persistence_mae": 0.23255813953488513,
+      "reactive_mae": 0.13278216030158116,
+      "reactive+telemetry_mae": 0.1381011280996777,
+      "telemetry_gain_pct": -4.005784953352043
+    },
+    "h30s": {
+      "persistence_mae": 0.2285714285714296,
+      "reactive_mae": 0.11652887930359884,
+      "reactive+telemetry_mae": 0.1055094342182246,
+      "telemetry_gain_pct": 9.456406987888977
+    }
+  },
+  "clock_elasticity": {
+    "decode_only": {
+      "n": 4492,
+      "note": "not enough clock variation"
+    },
+    "prefill_heavy": {
+      "n": 69,
+      "note": "not enough clock variation"
+    },
+    "reading": "-1 = step time scales inversely with SM clock (compute-bound); ~0 = insensitive"
+  },
+  "slo_impact": {
+    "slo": {
+      "ttft_ms": 200.0,
+      "itl_ms": 40.0
+    },
+    "requests": 2509,
+    "errors_counted_as_failures": 0,
+    "attainment": 0.9960143483459546,
+    "attainment_by_capacity_quartile": {
+      "q1_fastest": {
+        "attainment": 1.0,
+        "mean_s": 0.9999999999999968,
+        "n": 627
+      },
+      "q2": {
+        "attainment": 1.0,
+        "mean_s": 0.9999999999999978,
+        "n": 627
+      },
+      "q3": {
+        "attainment": 0.9952153110047847,
+        "mean_s": 1.235247208931418,
+        "n": 627
+      },
+      "q4_slowest": {
+        "attainment": 0.988835725677831,
+        "mean_s": 1.5,
+        "n": 627
+      }
+    }
+  }
+}

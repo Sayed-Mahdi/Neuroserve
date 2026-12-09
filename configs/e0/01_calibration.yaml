@@ -1,0 +1,22 @@
+# Cost-model calibration (E0 reference). Run on a COOL GPU: idle at least 10
+# minutes first, plugged in, same power mode as the experiments it serves.
+# Short phases cover small to large batches and short to long prefills, so the
+# cost model is fitted across the work mix the experiments will see.
+# Afterwards: capdrift-e0 <run> --calibrate   (check sm_clock_cv is small)
+name: e0_calibration
+conditions: {power_source: "${POWER_SOURCE}", power_mode: "${POWER_MODE}", ambient_note: "${AMBIENT}"}
+model: {name: "${MODEL}"}
+seed_base: 100
+vllm:
+  args: [--max-model-len, 8192, --gpu-memory-utilization, 0.80, --max-num-seqs, 128]
+telemetry: {interval_ms: 50}
+aiperf:
+  common_args: [--endpoint-type, chat, --streaming, --benchmark-grace-period, 30,
+                --benchmark-duration, 45, --export-level, records]
+  phases:
+    - {name: decode_c1,   args: [--concurrency, 1,   --synthetic-input-tokens-mean, 128,  --output-tokens-mean, 256]}
+    - {name: decode_c8,   args: [--concurrency, 8,   --synthetic-input-tokens-mean, 128,  --output-tokens-mean, 256]}
+    - {name: decode_c32,  args: [--concurrency, 32,  --synthetic-input-tokens-mean, 128,  --output-tokens-mean, 256]}
+    - {name: decode_c96,  args: [--concurrency, 96,  --synthetic-input-tokens-mean, 512,  --output-tokens-mean, 256]}
+    - {name: prefill_c2,  args: [--concurrency, 2,   --synthetic-input-tokens-mean, 4096, --output-tokens-mean, 8]}
+    - {name: mixed_c24,   args: [--concurrency, 24,  --synthetic-input-tokens-mean, 1500, --synthetic-input-tokens-stddev, 1000, --output-tokens-mean, 200]}

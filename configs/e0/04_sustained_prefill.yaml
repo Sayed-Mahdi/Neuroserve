@@ -1,0 +1,15 @@
+# E0b (H1b): prefill-dominated load, long enough to heat the GPU, so that step
+# time can be compared with SM clock for compute-bound work. Compare its clock
+# elasticity with E0a's decode-only steps. 20 minutes, closed loop.
+name: e0b_sustained_prefill
+conditions: {power_source: "${POWER_SOURCE}", power_mode: "${POWER_MODE}", ambient_note: "${AMBIENT}"}
+model: {name: "${MODEL}"}
+seed_base: 400
+vllm:
+  args: [--max-model-len, 8192, --gpu-memory-utilization, 0.80, --max-num-seqs, 128]
+telemetry: {interval_ms: 50}
+aiperf:
+  args: [--endpoint-type, chat, --streaming,
+         --synthetic-input-tokens-mean, 3072, --output-tokens-mean, 8,
+         --concurrency, 8, --benchmark-duration, 1200, --benchmark-grace-period, 60,
+         --slice-duration, 10, --export-level, records]

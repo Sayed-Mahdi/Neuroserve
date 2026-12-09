@@ -1,0 +1,74 @@
+# Experiment log
+
+Append-only. Newest entries at the bottom. Every run, failure and change of
+plan gets an entry, including hypotheses that turned out wrong.
+
+Format: `ID · date (UTC) · type` then question, setup, outcome, decision.
+Types: `plan`, `tooling`, `run`, `analysis`, `deviation`, `finding`.
+
+---
+
+### L001 · 2026-12-09 · plan
+**Decision:** measurement first. No scheduling algorithm until E0 and E1 show an
+opportunity. Main hypothesis H1 and H1b, fallbacks H2 and H3, as in
+docs/RESEARCH_DIRECTION.md.
+
+### L002 · 2026-12-09 · plan
+**Requirements added:** information oracle as upper bound; impact-based gates
+instead of a fixed 5% variation threshold; AIPerf from day one; check
+compatibility with InferenceX and MLPerf; predictable and unpredictable
+capacity changes evaluated separately; at least one non-laptop GPU; this log.
+**Result:** docs/EXPERIMENT_PROTOCOL.md v1 written.
+
+### L003 · 2026-12-09 · tooling
+**Question:** can step-level GPU timing be captured from stock vLLM without
+changing its scheduler?
+**Finding:** yes. vLLM 0.35.0 times each iteration with CUDA events when started
+with `--enable-logging-iteration-details`, and passes the records to stat-logger
+plugins (`vllm.stat_logger_plugins` entry point). Our plugin
+(`capdrift/vllm_steplog.py`) only writes them out. The interface is marked
+unstable by vLLM, so the version is pinned.
+**Not yet verified on a GPU:** that `elapsed_ms` is populated on the RTX 5090
+under WSL2 (Phase 0 checks it).
+
+### L004 · 2026-12-09 · tooling
+**Question:** what does AIPerf 0.14.0 provide?
+**Finding:** synthetic and trace workloads, Poisson and gamma arrivals, goodput
+with SLOs, time-sliced metrics, per-request records, pynvml GPU telemetry,
+scraping of vLLM's `/metrics`, and an InferenceX AgentX scenario. Per-request
+record format checked against a real AIPerf run (fake engine).
+
+### L005 · 2026-12-09 · finding (failed assumption)
+**Hypothesis:** the cost model and the capacity trace can be fitted from the
+same run.
+**Test:** fake engine with a planted 1.5× slowdown (15 s every 40 s) and a clock
+that drops 3 s before each slowdown; 120 s of Poisson load through AIPerf.
+**Outcome:** refuted. The joint fit recovered 1.29× (correlation 0.82 with the
+planted trace). Cause: batch size grows during slowdowns and is nearly constant
+within each 1 s bin, so slowdown and batch size are confounded.
+**Fix:** a separate calibration run fixes the cost model. Same data: 1.50×,
+correlation 1.00, lead recovered as 3 s. Regression tests added.
+**Decision:** calibration is mandatory for every E0 analysis
+(EXPERIMENT_PROTOCOL.md, Section 3).
+**Runs:** `runs/20261209T220728Z_fake_pipeline_test_r1` (drift run, with planted
+ground truth in `steps.jsonl.gz` field `planted_slowdown`) and
+`runs/20261209T221054Z_fake_calibration_r1` (calibration). The earlier
+`runs/20261209T220250Z_fake_pipeline_test_r1` is the same test before the
+ground-truth field was added.
+
+### L005b · 2026-12-09 · run (failed)
+`runs/20261209T220227Z_fake_pipeline_test_r1`: AIPerf failed at start because
+its built-in tokenizer is downloaded from a host this cloud container cannot
+reach. Fixed for offline tests with a local tokenizer
+(`tests/fixtures/make_tokenizer.py`). Not an issue on the GPU machine, which
+uses the model's own tokenizer.
+
+### L006 · 2026-12-09 · tooling
+**Pipeline test (fake engine, no GPU):** runner → fake engine → AIPerf → step
+log → analysis runs end to end. 14 unit tests pass. Lead/lag and added
+predictive value recover planted answers on synthetic data.
+**Limits:** the fake engine is a test fixture, not a model of vLLM. Nothing
+about real GPU behaviour is known yet.
+
+### L007 · pending · run
+Phase 0 on the RTX 5090 Laptop GPU (WSL2): `bash scripts/phase0_check.sh --smoke`.

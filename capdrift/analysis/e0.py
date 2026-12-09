@@ -1,0 +1,498 @@
+"""E0 analysis: how much does GPU capacity drift, can telemetry see it coming,
+and what does it do to SLO attainment?
+
+    capdrift-e0 runs/<run_dir> [--slo-ttft-ms 2000 --slo-itl-ms 100]
+
+Writes `analysis/summary.json`, `analysis/report.md` and figures into the run
+directory. It does not decide anything: the gates in docs/EXPERIMENT_PROTOCOL.md
+are applied by people, across repeated runs, using these numbers.
+
+Method in brief (details in the protocol):
+
+1. **Step cost model.** Each step's GPU time is modelled as
+   `elapsed = s(t) * (x . beta)`, where `x` describes the step's work (prefill
+   tokens, decode requests, KV tokens read) and `s(t)` is a slowdown factor per
+   1 s bin. `beta` comes from a separate **calibration run** at stable capacity
+   (`--calibrate`, then `--reference`), so `s(t)` is the slowdown relative to that
+   reference: 1.3 means the same work took 30% longer. Fitting `beta` and `s`
+   from the same run is confounded (see `fit_capacity`) and only a fallback.
+2. **Drift.** Spread of `s` at 1 s, 10 s and 60 s scales, and how long a change
+   persists (autocorrelation).
+3. **Lead/lag.** Cross-correlation of `s` with each telemetry signal. A peak at a
+   positive lag means the signal moves *before* step time does.
+4. **Added predictive value.** Predict `s(t+h)` from a reactive baseline (EMAs of
+   past `s`, as an online-corrected predictor would) with and without telemetry,
+   trained on the first 60% of the run and tested on the last 40%.
+5. **Prefill vs decode sensitivity (H1b).** Elasticity of step time to SM clock
+   for decode-only and prefill-heavy steps.
+6. **SLO impact.** Per-request attainment (errors and rejections count as
+   failures) against the capacity at the time the request arrived.
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+TELEMETRY_COLS = ["sm_clock_mhz", "mem_clock_mhz", "power_w", "temp_c", "power_limit_w"]
+STEP_FEATURES = ["prefill_tokens", "decode_reqs", "sum_decode_kv_tokens", "sum_prefill_kv_tokens"]
+
+
+# ---------- loading ----------
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    for p in (path, Path(str(path) + ".gz")):
+        if p.exists():
+            opener = gzip.open if p.suffix == ".gz" else open
+            with opener(p, "rt") as f:
+                return [json.loads(line) for line in f if line.strip()]
+    return []
+
+
+def load_steps(run: Path) -> pd.DataFrame:
+    df = pd.DataFrame([r for r in read_jsonl(run / "steps.jsonl") if "iter" in r])
+    if df.empty:
+        return df
+    df = df[df["elapsed_ms"].notna() & (df["elapsed_ms"] > 0)].copy()
+    for c in STEP_FEATURES:
+        if c not in df:
+            df[c] = 0.0
+        df[c] = df[c].fillna(0.0).astype(float)
+    return df.sort_values("t_wall").reset_index(drop=True)
+
+
+def load_telemetry(run: Path) -> pd.DataFrame:
+    rows = [r for r in read_jsonl(run / "telemetry.jsonl") if r.get("type") == "sample"]
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df
+    df["throttled"] = df.get("throttle", pd.Series([[]] * len(df))).apply(
+        lambda x: int(bool([t for t in (x or []) if t != "gpu_idle"]))
+    )
+    return df.sort_values("t_wall").reset_index(drop=True)
+
+
+def load_requests(run: Path) -> pd.DataFrame:
+    rows = []
+    records = []
+    for f in sorted((run / "aiperf").rglob("profile_export.jsonl*")):
+        records += read_jsonl(Path(str(f).removesuffix(".gz")))
+    for r in records:
+        md, m = r.get("metadata", {}), r.get("metrics") or {}
+        if md.get("benchmark_phase", "profiling") != "profiling":
+            continue
+
+        def val(k, m=m):
+            return (m.get(k) or {}).get("value")
+
+        rows.append(
+            {
+                "t_start": md.get("request_start_ns", 0) / 1e9,
+                "error": bool(r.get("error")) or md.get("was_cancelled", False),
+                "ttft_ms": val("time_to_first_token"),
+                "itl_ms": val("inter_token_latency"),
+                "latency_ms": val("request_latency"),
+                "isl": val("input_sequence_length"),
+                "osl": val("output_sequence_length"),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+# ---------- 1. capacity trace ----------
+
+
+def design_matrix(steps: pd.DataFrame, names: list[str] | None = None):
+    cols = names or ["intercept"] + STEP_FEATURES
+    X = np.column_stack(
+        [np.ones(len(steps)) if c == "intercept" else steps[c].to_numpy() for c in cols]
+    )
+    if names is None:  # drop features that never vary in this data
+        keep = X.std(axis=0) > 0
+        keep[0] = True
+        cols = [c for c, k in zip(cols, keep, strict=False) if k]
+        X = X[:, keep]
+    return X, cols
+
+
+def calibrate(steps: pd.DataFrame, tel: pd.DataFrame | None = None) -> dict[str, Any]:
+    """Fit the step cost model on a calibration run, assuming constant capacity (s = 1).
+
+    The assumption is checked, not trusted: the SM clock spread and the residual
+    spread during calibration are reported, and a calibration with a drifting
+    clock should be rejected and repeated.
+    """
+    X, names = design_matrix(steps)
+    y = steps["elapsed_ms"].to_numpy()
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    resid = y / np.clip(X @ beta, 1e-6, None)
+    out = {
+        "beta_ms": dict(zip(names, beta.tolist(), strict=False)),
+        "residual_cv": float(np.std(resid) / np.mean(resid)),
+        "steps": int(len(steps)),
+        "ranges": {c: [float(steps[c].min()), float(steps[c].max())] for c in STEP_FEATURES},
+    }
+    if tel is not None and not tel.empty and "sm_clock_mhz" in tel:
+        clk = tel["sm_clock_mhz"].dropna()
+        clk = clk[(tel["t_wall"] >= steps["t_wall"].min()) & (tel["t_wall"] <= steps["t_wall"].max())]
+        if len(clk):
+            out["sm_clock_cv"] = float(clk.std() / clk.mean())
+            out["sm_clock_p5_p95"] = [float(clk.quantile(0.05)), float(clk.quantile(0.95))]
+    return out
+
+
+def fit_capacity(
+    steps: pd.DataFrame, bin_s: float = 1.0, iters: int = 50, reference: dict | None = None
+):
+    """Capacity trace s(t): observed step time / step time predicted by the cost model.
+
+    With `reference` (a calibration from a separate run at stable capacity), beta is
+    fixed and s(t) is the slowdown relative to that reference. This is the method
+    for real experiments.
+
+    Without it, beta and s are fitted jointly by alternating least squares. That is
+    only identifiable when the work mix varies *within* each time bin. In a serving
+    run, batch size changes slowly and rises when capacity falls (the queue grows),
+    so the joint fit attributes part of a slowdown to the bigger batches and
+    under-estimates it. The summary flags this case.
+    """
+    t0 = steps["t_wall"].iloc[0]
+    b = ((steps["t_wall"] - t0) // bin_s).astype(int).to_numpy()
+    y = steps["elapsed_ms"].to_numpy()
+    if reference is not None:
+        names = list(reference["beta_ms"])
+        X, _ = design_matrix(steps, names)
+        beta = np.array([reference["beta_ms"][c] for c in names])
+        pred = np.clip(X @ beta, 1e-6, None)
+        s_med = pd.Series(y / pred).groupby(b).median()
+        s_bin = np.full(b.max() + 1, np.nan)
+        s_bin[s_med.index.to_numpy()] = s_med.to_numpy()
+        method = "reference"
+    else:
+        X, names = design_matrix(steps)
+        s_bin = np.ones(b.max() + 1)
+        beta = np.zeros(X.shape[1])
+        for _ in range(iters):
+            beta, *_ = np.linalg.lstsq(X / s_bin[b][:, None], y / s_bin[b], rcond=None)
+            pred = np.clip(X @ beta, 1e-6, None)
+            s_new = pd.Series(y / pred).groupby(b).median()
+            s_bin = np.ones(b.max() + 1)
+            s_bin[s_new.index.to_numpy()] = s_new.to_numpy()
+            s_bin /= np.nanpercentile(s_bin[s_new.index.to_numpy()], 10)
+        pred = np.clip(X @ beta, 1e-6, None)
+        present = np.zeros(b.max() + 1, bool)
+        present[np.unique(b)] = True
+        s_bin = np.where(present, s_bin, np.nan)
+        method = "joint (confounded; use a calibration reference)"
+    resid = y / (pred * np.nan_to_num(s_bin[b], nan=1.0))
+    trace = pd.DataFrame({"t": t0 + np.arange(b.max() + 1) * bin_s, "s": s_bin})
+    fit = {
+        "method": method,
+        "beta_ms": dict(zip(names, beta.tolist(), strict=False)),
+        "within_bin_residual_cv": float(np.std(resid) / np.mean(resid)),
+        "bin_s": bin_s,
+    }
+    if reference is not None:
+        outside = {
+            c: float(((steps[c] < lo) | (steps[c] > hi * 1.1)).mean())
+            for c, (lo, hi) in reference.get("ranges", {}).items()
+            if c in steps
+        }
+        fit["frac_steps_outside_calibration_range"] = outside
+    return trace, fit, steps.assign(step_ratio=y / pred)
+
+
+# ---------- 2. drift ----------
+
+
+def drift_summary(trace: pd.DataFrame) -> dict[str, Any]:
+    s = trace.set_index("t")["s"].interpolate(limit_direction="both")
+    out: dict[str, Any] = {}
+    for w in (1, 10, 60):
+        r = s.rolling(w, min_periods=max(1, w // 2)).median().dropna()
+        if len(r) < 3:
+            continue
+        out[f"{w}s"] = {
+            "cv": float(r.std() / r.mean()),
+            "p5": float(r.quantile(0.05)),
+            "p50": float(r.median()),
+            "p95": float(r.quantile(0.95)),
+            "max_over_min": float(r.max() / r.min()),
+            "frac_time_slower_10pct": float((r > 1.1).mean()),
+            "frac_time_slower_25pct": float((r > 1.25).mean()),
+        }
+    x = s - s.mean()
+    ac = [float((x * x.shift(k)).mean() / x.var()) if x.var() > 0 else np.nan for k in range(1, 301)]
+    below = [k for k, v in enumerate(ac, start=1) if v < 1 / np.e]
+    out["autocorr_efold_s"] = below[0] if below else None
+    return out
+
+
+# ---------- 3. lead/lag ----------
+
+
+def bin_telemetry(tel: pd.DataFrame, trace: pd.DataFrame) -> pd.DataFrame:
+    bin_s = trace["t"].diff().median() if len(trace) > 1 else 1.0
+    t0 = trace["t"].iloc[0]
+    tel = tel[(tel["t_wall"] >= t0) & (tel["t_wall"] < trace["t"].iloc[-1] + bin_s)].copy()
+    tel["bin"] = ((tel["t_wall"] - t0) // bin_s).astype(int)
+    cols = [c for c in TELEMETRY_COLS + ["throttled"] if c in tel and tel[c].notna().any()]
+    g = tel.groupby("bin")[cols].mean()
+    df = trace.copy()
+    df["bin"] = np.arange(len(df))
+    return df.merge(g, left_on="bin", right_index=True, how="left")
+
+
+def lead_lag(df: pd.DataFrame, max_lag: int = 30) -> dict[str, Any]:
+    s = df["s"].interpolate(limit_direction="both")
+    out = {}
+    for c in [c for c in TELEMETRY_COLS + ["throttled"] if c in df]:
+        x = df[c].interpolate(limit_direction="both")
+        if x.std() == 0 or s.std() == 0:
+            out[c] = {"note": "constant"}
+            continue
+        # corr(x(t), s(t + lag)); positive lag = x moves before s
+        cc = {lag: float(x.corr(s.shift(-lag))) for lag in range(-max_lag, max_lag + 1)}
+        best = max(cc, key=lambda k: abs(cc[k]) if not np.isnan(cc[k]) else -1)
+        out[c] = {"peak_lag_s": best, "peak_corr": cc[best], "corr_at_0": cc[0]}
+    return out
+
+
+# ---------- 4. added predictive value ----------
+
+
+def predictive_value(df: pd.DataFrame, horizons=(1, 5, 10, 30)) -> dict[str, Any]:
+    s = df["s"].interpolate(limit_direction="both")
+    base = pd.DataFrame({f"ema_{a}": s.ewm(alpha=a).mean() for a in (0.5, 0.1, 0.02)})
+    tcols = [c for c in TELEMETRY_COLS + ["throttled"] if c in df and df[c].notna().any()]
+    tel = df[tcols].interpolate(limit_direction="both") if tcols else pd.DataFrame(index=df.index)
+    feats = tel.copy()
+    for c in tcols:
+        feats[f"d5_{c}"] = tel[c] - tel[c].shift(5)
+    out = {"telemetry_features": tcols}
+    n = len(df)
+    for h in horizons:
+        y = s.shift(-h)
+        ok = y.notna() & feats.notna().all(axis=1) & base.notna().all(axis=1)
+        idx = np.where(ok)[0]
+        if len(idx) < 50:
+            continue
+        cut = idx[int(0.6 * len(idx))]
+        tr, te = idx[idx < cut], idx[idx >= cut]
+        res = {"persistence_mae": float(np.abs(s.iloc[te] - y.iloc[te]).mean())}
+        for name, F in {"reactive": base, "reactive+telemetry": pd.concat([base, feats], axis=1)}.items():
+            A = np.column_stack([np.ones(n), F.to_numpy()])
+            mu, sd = A[tr].mean(0), A[tr].std(0)
+            sd[sd == 0] = 1
+            mu[0], sd[0] = 0, 1
+            An = (A - mu) / sd
+            lam = 1e-2 * np.eye(An.shape[1])
+            lam[0, 0] = 0
+            w = np.linalg.solve(An[tr].T @ An[tr] + lam, An[tr].T @ y.iloc[tr].to_numpy())
+            res[f"{name}_mae"] = float(np.abs(An[te] @ w - y.iloc[te].to_numpy()).mean())
+        if tcols:
+            res["telemetry_gain_pct"] = float(
+                100 * (1 - res["reactive+telemetry_mae"] / res["reactive_mae"])
+            )
+        out[f"h{h}s"] = res
+    return out
+
+
+# ---------- 5. prefill vs decode sensitivity ----------
+
+
+def clock_elasticity(steps: pd.DataFrame, tel: pd.DataFrame) -> dict[str, Any]:
+    if tel.empty or "sm_clock_mhz" not in tel or tel["sm_clock_mhz"].isna().all():
+        return {"note": "no SM clock telemetry"}
+    m = pd.merge_asof(
+        steps.sort_values("t_wall"),
+        tel[["t_wall", "sm_clock_mhz"]].dropna().sort_values("t_wall"),
+        on="t_wall",
+        direction="nearest",
+        tolerance=0.2,
+    ).dropna(subset=["sm_clock_mhz"])
+    out = {}
+    groups = {
+        "decode_only": m["prefill_tokens"] == 0,
+        "prefill_heavy": m["prefill_tokens"] >= 512,
+    }
+    for name, mask in groups.items():
+        g = m[mask & (m["sm_clock_mhz"] > 0)]
+        if len(g) < 30 or g["sm_clock_mhz"].nunique() < 3:
+            out[name] = {"n": int(len(g)), "note": "not enough clock variation"}
+            continue
+        x, y = np.log(g["sm_clock_mhz"]), np.log(g["step_ratio"])
+        slope, _ = np.polyfit(x, y, 1)
+        out[name] = {"n": int(len(g)), "elasticity": float(slope)}
+    out["reading"] = "-1 = step time scales inversely with SM clock (compute-bound); ~0 = insensitive"
+    return out
+
+
+# ---------- 6. SLO impact ----------
+
+
+def slo_impact(req: pd.DataFrame, trace: pd.DataFrame, ttft_ms: float, itl_ms: float):
+    if req.empty:
+        return {"note": "no AIPerf records"}
+    r = req.copy()
+    r["met"] = (
+        ~r["error"]
+        & r["ttft_ms"].notna()
+        & (r["ttft_ms"] <= ttft_ms)
+        & (r["itl_ms"].fillna(0) <= itl_ms)
+    )
+    tr = trace.dropna().sort_values("t")
+    r = pd.merge_asof(r.sort_values("t_start"), tr, left_on="t_start", right_on="t", direction="backward")
+    out: dict[str, Any] = {
+        "slo": {"ttft_ms": ttft_ms, "itl_ms": itl_ms},
+        "requests": int(len(r)),
+        "errors_counted_as_failures": int(r["error"].sum()),
+        "attainment": float(r["met"].mean()),
+    }
+    r = r.dropna(subset=["s"])
+    if len(r) > 20 and r["s"].nunique() > 1:
+        q = pd.qcut(r["s"].rank(method="first"), 4, labels=["q1_fastest", "q2", "q3", "q4_slowest"])
+        out["attainment_by_capacity_quartile"] = {
+            str(k): {"attainment": float(v["met"].mean()), "mean_s": float(v["s"].mean()), "n": int(len(v))}
+            for k, v in r.groupby(q, observed=True)
+        }
+    return out, r
+
+
+# ---------- report ----------
+
+
+def plot(run: Path, df: pd.DataFrame, steps: pd.DataFrame, req: pd.DataFrame | None) -> list[str]:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    out_dir = run / "analysis"
+    files = []
+    t = df["t"] - df["t"].iloc[0]
+    tcols = [c for c in ("sm_clock_mhz", "power_w", "temp_c") if c in df and df[c].notna().any()]
+    fig, axes = plt.subplots(1 + len(tcols), 1, figsize=(10, 2.2 * (1 + len(tcols))), sharex=True)
+    axes = np.atleast_1d(axes)
+    axes[0].plot(t, df["s"], lw=0.8, color="#2a6f97")
+    axes[0].set_ylabel("slowdown s(t)")
+    for ax, c in zip(axes[1:], tcols, strict=False):
+        ax.plot(t, df[c], lw=0.8, color="#555")
+        ax.set_ylabel(c)
+    axes[-1].set_xlabel("time since start (s)")
+    fig.tight_layout()
+    fig.savefig(out_dir / "capacity_trace.png", dpi=120)
+    plt.close(fig)
+    files.append("capacity_trace.png")
+    if req is not None and len(req) > 20:
+        r = req.copy()
+        r["tb"] = ((r["t_start"] - df["t"].iloc[0]) // 10) * 10
+        g = r.groupby("tb").agg(att=("met", "mean"), s=("s", "mean"))
+        fig, ax = plt.subplots(figsize=(10, 2.6))
+        ax.plot(g.index, g["att"], color="#bc4749", label="SLO attainment (10 s)")
+        ax.set_ylabel("attainment")
+        ax.set_ylim(0, 1.05)
+        ax2 = ax.twinx()
+        ax2.plot(g.index, g["s"], color="#2a6f97", lw=0.8, label="slowdown")
+        ax2.set_ylabel("slowdown")
+        ax.set_xlabel("time since start (s)")
+        fig.tight_layout()
+        fig.savefig(out_dir / "slo_vs_capacity.png", dpi=120)
+        plt.close(fig)
+        files.append("slo_vs_capacity.png")
+    return files
+
+
+def load_reference(path: Path | None) -> dict | None:
+    if path is None:
+        return None
+    p = path / "analysis" / "calibration.json" if path.is_dir() else path
+    return json.loads(p.read_text())
+
+
+def analyze(
+    run: Path, ttft_ms: float, itl_ms: float, bin_s: float = 1.0, reference: Path | None = None
+) -> dict[str, Any]:
+    (run / "analysis").mkdir(exist_ok=True)
+    steps = load_steps(run)
+    if len(steps) < 100:
+        raise SystemExit(f"only {len(steps)} timed steps in {run}; was vLLM started with "
+                         "--enable-logging-iteration-details and the plugin installed?")  # fmt: skip
+    ref = load_reference(reference)
+    trace, fit, steps = fit_capacity(steps, bin_s, reference=ref)
+    if ref is not None:
+        fit["reference"] = str(reference)
+    tel = load_telemetry(run)
+    df = bin_telemetry(tel, trace) if not tel.empty else trace.assign(bin=range(len(trace)))
+    req = load_requests(run)
+    slo = slo_impact(req, trace, ttft_ms, itl_ms)
+    slo_summary, req_joined = slo if isinstance(slo, tuple) else (slo, None)
+    summary = {
+        "run": run.name,
+        "steps": int(len(steps)),
+        "duration_s": float(steps["t_wall"].iloc[-1] - steps["t_wall"].iloc[0]),
+        "cost_model": fit,
+        "drift": drift_summary(trace),
+        "lead_lag": lead_lag(df) if not tel.empty else {"note": "no telemetry"},
+        "predictive_value": predictive_value(df),
+        "clock_elasticity": clock_elasticity(steps, tel),
+        "slo_impact": slo_summary,
+    }
+    figs = plot(run, df, steps, req_joined)
+    (run / "analysis" / "summary.json").write_text(json.dumps(summary, indent=2, default=float))
+    df.to_csv(run / "analysis" / "capacity_trace.csv", index=False)
+    (run / "analysis" / "report.md").write_text(render(summary, figs))
+    return summary
+
+
+def render(s: dict[str, Any], figs: list[str]) -> str:
+    lines = [f"# E0 analysis: {s['run']}", "",
+             f"{s['steps']} timed steps over {s['duration_s']:.0f} s.", "",
+             "## Drift of the capacity trace", "", "| window | CV | p5 | p50 | p95 | max/min | >10% slower | >25% slower |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- |"]  # fmt: skip
+    for w, d in s["drift"].items():
+        if isinstance(d, dict):
+            lines.append(f"| {w} | {d['cv']:.3f} | {d['p5']:.3f} | {d['p50']:.3f} | {d['p95']:.3f} | "
+                         f"{d['max_over_min']:.2f} | {d['frac_time_slower_10pct']:.1%} | "
+                         f"{d['frac_time_slower_25pct']:.1%} |")  # fmt: skip
+    lines += ["", f"Autocorrelation e-folding time: {s['drift'].get('autocorr_efold_s')} s", "",
+              "## Lead/lag (positive lag = signal moves first)", "", "```",
+              json.dumps(s["lead_lag"], indent=2), "```", "",
+              "## Added predictive value of telemetry over a reactive (EMA) predictor", "", "```",
+              json.dumps(s["predictive_value"], indent=2), "```", "",
+              "## Clock elasticity (H1b)", "", "```", json.dumps(s["clock_elasticity"], indent=2), "```", "",
+              "## SLO impact (errors and rejections count as failures)", "", "```",
+              json.dumps(s["slo_impact"], indent=2), "```", ""]  # fmt: skip
+    lines += [f"![{f}]({f})" for f in figs]
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> None:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("run", type=Path)
+    p.add_argument("--slo-ttft-ms", type=float, default=2000.0, help="default: MLPerf server, Llama-3.1-8B")
+    p.add_argument("--slo-itl-ms", type=float, default=100.0)
+    p.add_argument("--bin-s", type=float, default=1.0)
+    p.add_argument("--reference", type=Path, help="calibration run dir or calibration.json")
+    p.add_argument("--calibrate", action="store_true",
+                   help="fit the cost model on this run (assumes stable capacity) and stop")  # fmt: skip
+    a = p.parse_args(argv)
+    if a.calibrate:
+        (a.run / "analysis").mkdir(exist_ok=True)
+        cal = calibrate(load_steps(a.run), load_telemetry(a.run))
+        (a.run / "analysis" / "calibration.json").write_text(json.dumps(cal, indent=2))
+        print(json.dumps(cal, indent=2))
+        return
+    s = analyze(a.run, a.slo_ttft_ms, a.slo_itl_ms, a.bin_s, a.reference)
+    print(json.dumps({k: s[k] for k in ("drift", "predictive_value", "slo_impact")}, indent=2, default=float))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.1",
+  "aiperf_version": "0.14.0",
+  "benchmark_id": "90e2e7cff14c",
+  "summary": {
+    "endpoints_configured": [
+      "http://127.0.0.1:8012/metrics"
+    ],
+    "endpoints_successful": [
+      "http://127.0.0.1:8012/metrics"
+    ],
+    "start_time": "2026-12-09T22:12:03.176620",
+    "end_time": "2026-12-09T22:12:28.873254",
+    "endpoint_info": {
+      "http://127.0.0.1:8012/metrics": {
+        "total_fetches": 88,
+        "first_fetch_ns": 1796854321951310693,
+        "last_fetch_ns": 1796854350874262729,
+        "avg_fetch_latency_ms": 1.1809445568181818,
+        "unique_updates": 74,
+        "first_update_ns": 1796854321951310693,
+        "last_update_ns": 1796854348875959891,
+        "duration_seconds": 26.924649198,
+        "avg_update_interval_ms": 368.83081093150685,
+        "median_update_interval_ms": 333.596349
+      }
+    },
+    "phase_time_ranges": {
+      "profiling": {
+        "start_ns": 1796854323176619784,
+        "end_ns": 1796854348873253473
+      }
+    }
+  },
+  "metrics_phase": "profiling",
+  "metrics": {
+    "vllm:num_requests_running": {
+      "type": "unknown",
+      "description": "",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8012/metrics",
+          "stats": {
+            "avg": 12.69767441860465,
+            "min": 0.0,
+            "max": 28.0,
+            "std": 7.631312842788871,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 1.0,
+            "p25": 7.0,
+            "p50": 12.0,
+            "p75": 19.0,
+            "p90": 23.0,
+            "p95": 24.0,
+            "p99": 25.450000000000017
+          }
+        }
+      ]
+    },
+    "vllm:num_requests_waiting": {
+      "type": "unknown",
+      "description": "",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8012/metrics",
+          "stats": {
+            "avg": 0.23255813953488372,
+            "min": 0.0,
+            "max": 3.0,
+            "std": 0.5460967077607098,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "p99": 2.1500000000000057
+          }
+        }
+      ]
+    }
+  },
+  "input_config": {
+    "models": {
+      "items": [
+        {
+          "name": "fake"
+        }
+      ]
+    },
+    "endpoint": {
+      "urls": [
+        "http://127.0.0.1:8012"
+      ],
+      "type": "chat",
+      "streaming": true
+    },
+    "datasets": [
+      {
+        "name": "main",
+        "type": "synthetic",
+        "random_seed": 2001,
+        "prompts": {
+          "isl": {
+            "mean": 1200.0
+          },
+          "osl": {
+            "mean": 64.0
+          }
+        }
+      }
+    ],
+    "phases": [
+      {
+        "name": "profiling",
+        "kind": "profiling",
+        "type": "poisson",
+        "duration": 25.0,
+        "grace_period": 10.0,
+        "rate": 12.0
+      }
+    ],
+    "artifacts": {
+      "dir": "/tmp/claude-0/s/632841794419/scratchpad/runs/20261209T221054Z_fake_calibration_r1/aiperf/02_medium_long",
+      "records": [
+        "jsonl"
+      ],
+      "raw": false,
+      "auto_plot": false,
+      "plot_required": false
+    },
+    "tokenizer": {
+      "name": "/tmp/claude-0/s/632841794419/scratchpad/tiny-tokenizer"
+    },
+    "gpu_telemetry": {
+      "enabled": false
+    },
+    "server_metrics": {
+      "enabled": true,
+      "urls": [],
+      "formats": [
+        "json",
+        "csv"
+      ]
+    },
+    "network_latency": {
+      "enabled": false
+    },
+    "otel": {},
+    "mlflow": {},
+    "wandb": {},
+    "runtime": {
+      "ui": "simple"
+    }
+  }
+}

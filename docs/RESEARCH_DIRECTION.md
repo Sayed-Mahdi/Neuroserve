@@ -1,8 +1,9 @@
 # Research direction: critical review and hypothesis
 
-*Status: proposal for discussion, December 2026. Nothing here has been measured yet. Every claim
-about other work comes from the papers' own abstracts and summaries; read the papers before relying
-on any number.*
+*Status: approved direction, December 2026, amended by the requirements in Section 7. Nothing here
+has been measured yet. Every claim about other work comes from the papers' own abstracts and
+summaries; read the papers before relying on any number. The measurement procedure is in
+[EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md).*
 
 ## 0. Summary
 
@@ -35,7 +36,7 @@ measurement study with explicit kill criteria, before any scheduler is built.
 | Single-GPU, multi-SLO serving | HorizonServe, HALO, MACE, LLMStation | Exists for co-location and multi-tenancy, mostly on workstation or datacenter GPUs |
 
 The search was not exhaustive. Before committing, the review has to be extended to a full
-related-work log (Section 7), including citation chains from these papers.
+related-work log (Section 8), including citation chains from these papers.
 
 ## 2. Critique of our six directions
 
@@ -150,7 +151,7 @@ chunk size, beats scheduling that sees only a single slowdown factor.
 
 | Outcome | Meaning | Next step |
 | --- | --- | --- |
-| **F1:** step-time variation under sustained load is small (coefficient of variation below about 5%) | Non-stationarity is not a real problem on this hardware | Drop H1. Move to H2 or H3 |
+| **F1:** capacity changes are not associated with an SLO-attainment drop larger than the run-to-run spread, in any realistic condition (especially near saturation). *Amended: no fixed variation threshold; see Section 7.* | Non-stationarity does not matter for SLOs on this hardware | Drop H1. Move to H2 or H3 |
 | **F2:** variation is large, but EMA correction tracks it (no violation clustering beyond steady state) | Reactive correction is enough | Publish as a measurement finding; move to H2 or H3 |
 | **F3:** telemetry does not lead step time (no useful lag in cross-correlation) | Nothing to forecast | Same as F2 |
 | **F4:** H1 holds only on the laptop and not on a power-capped non-laptop GPU | Narrow result | Scope the claim to power-limited edge devices |
@@ -169,8 +170,8 @@ chunk size, beats scheduling that sees only a single slowdown factor.
 | Phase | Work | Exit criterion |
 | --- | --- | --- |
 | **0. Tooling check** (about 1 week) | vLLM at a pinned version on the RTX 5090 in WSL2; confirm NVML clocks, power and temperature; confirm Nsight Systems and Compute work; find out whether power limit or power mode can be set | A one-page note of what works. If key tools fail under WSL2, switch to native Linux |
-| **E0. Characterization** (1–2 weeks) | 30–60 minute sustained-load runs across power modes and workload mixes; log step time per iteration with telemetry; measure variation, time scales, lead/lag between telemetry and step time, and prefill against decode sensitivity | **Decision gate on F1 and F3** |
-| **E1. Failure analysis** (1–2 weeks) | Run the strongest available baselines (EMA-corrected predictive admission, TIE, vLLM priority, FCFS) under the measured drift; count rejections as failures; check whether violations cluster after capacity drops | **Decision gate on F2.** Pick H1, H2 or H3 |
+| **E0. Characterization** (1–2 weeks) | Calibration, saturation sweep, sustained decode and prefill runs, near-saturation runs at 70/85/95% of the knee, predictable and unpredictable disturbances; step time per iteration with 50 ms telemetry | **Impact-based gate (F1);** F3 decides the kind of predictor |
+| **E1. Opportunity analysis** (1–2 weeks) | Validated simulator replaying measured capacity traces; information oracle against the strongest baselines (EMA-corrected predictive admission, TIE, vLLM priority, FCFS); rejections count as failures; InferenceX AgentX and ShareGPT workloads | **Gate on the oracle gap (F2).** Pick H1, H2 or H3 |
 | **1. Design** | Hardware-conditioned, horizon-forecasting predictor with calibrated uncertainty; admission and ordering policy; vLLM custom scheduler at the pinned version; thin gateway | Unit tests with a fake engine; predictor error and calibration measured offline on E0 data |
 | **2. Evaluation** | Full comparison on real traces, paired and repeated; one non-laptop or power-capped GPU for generality | Results that confirm or refute H1/H1b, all reported |
 | **3. Profiling-driven optimization** | Nsight on the failure cases; a kernel only if the decision rule in 2.5 is met | Either a kernel with an end-to-end SLO gain, or a documented "no kernel needed" |
@@ -178,11 +179,26 @@ chunk size, beats scheduling that sees only a single slowdown factor.
 
 ## 6. What we need from outside
 
-- **An advisor** (for example, from your university), mainly for framing and for arXiv endorsement.
-- **Access to one non-laptop GPU** for the generality experiment (a rented cloud GPU; check whether
-  the provider allows changing the power limit).
+- **A non-laptop NVIDIA GPU** for validation (required, Section 7).
 
-## 7. Related-work log (started December 2026)
+- **An advisor** (for example, from your university), mainly for framing and for arXiv endorsement.
+
+## 7. Requirements added after review (December 2026)
+
+| Requirement | Where it is handled |
+| --- | --- |
+| Information oracle with perfect future capacity as the upper bound | Protocol §6; built and validated in E1 |
+| No absolute 5% kill threshold; judge by SLO impact near saturation | Protocol §7; F1 amended above |
+| NVIDIA AIPerf in the workflow from day one | All E0 configs drive load through AIPerf 0.14.0 (protocol §8) |
+| Compatibility with InferenceX and MLPerf | MLPerf Llama-3.1-8B latency constraints as SLO classes; InferenceX AgentX scenario via AIPerf in E1; no official submissions (protocol §8) |
+| Predictable and unpredictable capacity changes evaluated separately | E0d (fixed schedule) and E0e (random schedule); reported separately (protocol §5) |
+| At least one non-laptop GPU | Protocol §9 |
+| Rigorous experiment log with failed hypotheses, raw data, configs and all baselines | `experiments/LOG.md`, run directories, storage policy (protocol §10) |
+
+The first entry of that log already records a failed assumption: the cost model cannot be fitted
+from the same run it is used to analyse (LOG L005).
+
+## 8. Related-work log (started December 2026)
 
 SLO-aware scheduling:
 - JITServe (NSDI 2026) — https://www.usenix.org/node/316749

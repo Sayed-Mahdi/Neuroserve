@@ -1,0 +1,15 @@
+# E0a: natural drift under a long, decode-dominated load. No disturbance.
+# Answers: how much does capacity drift on its own, on what time scale, and
+# does telemetry move before step time? 45 minutes, closed loop.
+name: e0a_sustained_decode
+conditions: {power_source: "${POWER_SOURCE}", power_mode: "${POWER_MODE}", ambient_note: "${AMBIENT}"}
+model: {name: "${MODEL}"}
+seed_base: 300
+vllm:
+  args: [--max-model-len, 8192, --gpu-memory-utilization, 0.80, --max-num-seqs, 128]
+telemetry: {interval_ms: 50}
+aiperf:
+  args: [--endpoint-type, chat, --streaming,
+         --synthetic-input-tokens-mean, 256, --output-tokens-mean, 512,
+         --concurrency, 64, --benchmark-duration, 2700, --benchmark-grace-period, 60,
+         --slice-duration, 10, --export-level, records]

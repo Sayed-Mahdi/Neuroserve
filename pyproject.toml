@@ -1,0 +1,41 @@
+[project]
+name = "capdrift"
+version = "0.0.1"
+description = "Measurement tooling for runtime GPU capacity drift in LLM serving (Phase 0 / E0)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "nvidia-ml-py>=12.560",
+    "pyyaml>=6",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+# Pinned for the whole study: vLLM's scheduler and stats interfaces are not stable.
+gpu = ["vllm==0.35.0", "aiperf==0.14.0"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.entry-points."vllm.stat_logger_plugins"]
+capdrift_steplog = "capdrift.vllm_steplog:StepLogger"
+
+[project.scripts]
+capdrift-telemetry = "capdrift.telemetry:main"
+capdrift-disturb = "capdrift.disturb:main"
+capdrift-run = "capdrift.runner:main"
+capdrift-e0 = "capdrift.analysis.e0:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

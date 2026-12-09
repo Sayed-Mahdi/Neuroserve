@@ -1,0 +1,18 @@
+# Pipeline test on the fake engine (no GPU). Checks that the runner, AIPerf and
+# the analysis fit together, and that the analysis recovers a planted capacity
+# trace: 1.5x slowdown for 15 s every 40 s, clock dropping 3 s before it.
+name: fake_pipeline_test
+engine: fake
+conditions: {power_source: n/a, power_mode: n/a, ambient_note: fake engine, no GPU}
+model: {name: fake}
+seed_base: 1000
+vllm:
+  port: 8011
+  args: [--period-s, 40, --slow-s, 15, --slow-factor, 1.5, --lead-s, 3, --offset-s, 10]
+aiperf:
+  args: [--endpoint-type, chat, --streaming, --tokenizer, /tmp/claude-0/s/632841794419/scratchpad/tiny-tokenizer,
+         --synthetic-input-tokens-mean, 200, --output-tokens-mean, 64,
+         --request-rate, 20, --arrival-pattern, poisson,
+         --benchmark-duration, 120, --benchmark-grace-period, 30,
+         --goodput, "time_to_first_token:200 inter_token_latency:40",
+         --slice-duration, 5, --export-level, records]

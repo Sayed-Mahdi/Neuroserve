@@ -1,0 +1,67 @@
+22:02:31.201 INFO     Starting AIPerf System (_single_run.py:82)
+22:02:31.497 WARNING  Using --osl without ignore_eos or min_tokens in --extra-inputs. Output sequence length cannot be guaranteed unless the server honors these parameters. Consider: --extra-inputs ignore_eos:true (generate until max_tokens) or --extra-inputs min_tokens:<value> (set minimum output length). (cli_utils.py:173)
+22:02:31.649 INFO     GPU telemetry disabled via --no-gpu-telemetry (system_controller.py:570)
+22:02:31.783 INFO     Registered: Worker_Manager ('worker_manager') [0/0] (service_registry.py:196)
+22:02:31.784 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller_dispatch.py:145)
+22:02:31.829 INFO     Registered: Dataset_Manager ('dataset_manager') [0/0] (service_registry.py:196)
+22:02:31.830 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller_dispatch.py:145)
+22:02:31.871 INFO     Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable) (otel_metrics_results_processor.py:127)
+22:02:31.872 INFO     Record metrics export enabled: /tmp/claude-0/s/632841794419/scratchpad/runs/20261209T220227Z_fake_pipeline_test_r1/aiperf/profile_export.jsonl (record_export_jsonl_writer.py:70)
+22:02:31.882 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller_dispatch.py:145)
+22:02:31.912 INFO     Registered: Records_Manager ('records_manager') [0/0] (service_registry.py:196)
+22:02:31.912 INFO     Registered Records Manager (id: 'records_manager') (system_controller_dispatch.py:145)
+22:02:31.917 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller_dispatch.py:145)
+22:02:31.996 INFO     Registered Records Manager (id: 'records_manager') (system_controller_dispatch.py:145)
+22:02:32.001 INFO     Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8011/metrics'] (manager.py:213)
+22:02:32.026 INFO     Registered: Server_Metrics_Manager ('server_metrics_manager') [0/0] (service_registry.py:196)
+22:02:32.026 INFO     Registered Server Metrics Manager (id: 'server_metrics_manager') (system_controller_dispatch.py:145)
+22:02:32.086 INFO     Registered: Record_Processor ('record_processor_ac8a6543') [0/0] (service_registry.py:196)
+22:02:32.086 INFO     Registered Record Processor (id: 'record_processor_ac8a6543') (system_controller_dispatch.py:145)
+22:02:32.126 INFO     Registered Server Metrics Manager (id: 'server_metrics_manager') (system_controller_dispatch.py:145)
+22:02:32.128 INFO     Registered: Timing_Manager ('timing_manager') [0/0] (service_registry.py:196)
+22:02:32.128 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller_dispatch.py:145)
+22:02:32.128 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller_dispatch.py:145)
+22:02:32.153 INFO     System state: initializing -> configuring (system_controller.py:772)
+22:02:32.154 INFO     AIPerf System is CONFIGURING (system_controller.py:601)
+22:02:32.154 INFO     Configuring all services to start profiling (system_controller.py:785)
+22:02:32.155 INFO     Configuring tokenizers for inference result parser (resolve_alias: True) (inference_result_parser.py:120)
+22:02:32.156 INFO     Waiting for dataset to be configured before configuring timing (manager.py:182)
+22:02:32.156 INFO     Configuring tokenizer(s) for dataset manager (dataset_manager.py:272)
+22:02:32.167 INFO     Server Metrics: Capturing baseline metrics... (manager.py:358)
+22:02:32.177 INFO     Server metrics enabled - 1/1 endpoint(s) reachable. (system_controller.py:1275)
+22:02:32.193 INFO     Registered Record Processor (id: 'record_processor_ac8a6543') (system_controller_dispatch.py:145)
+22:02:32.343 INFO     Registered: Worker ('worker_28d3c74c') [0/0] (service_registry.py:196)
+22:02:32.343 INFO     Registered Worker (id: 'worker_28d3c74c') (system_controller_dispatch.py:145)
+22:02:32.343 INFO     Registered Worker (id: 'worker_28d3c74c') (system_controller_dispatch.py:145)
+22:02:32.344 INFO     Registered: Worker ('worker_98aa58eb') [0/0] (service_registry.py:196)
+22:02:32.344 INFO     Registered Worker (id: 'worker_98aa58eb') (system_controller_dispatch.py:145)
+22:02:32.444 INFO     Registered Worker (id: 'worker_98aa58eb') (system_controller_dispatch.py:145)
+22:02:32.524 ERROR    Failed to handle command profile_configure: HTTPSConnectionPool(host='openaipublic.blob.core.windows.net', port=443): Max retries exceeded with url: /encodings/o200k_base.tiktoken (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))) (base_component_service.py:524)
+22:02:32.529 ERROR    Error running Hook(func=<bound method SystemController._start_services of <SystemController system_controller (state=starting)>>, params=None) hook for SystemController: Failed to perform operation 'Configure Profiling' (aiperf_lifecycle_mixin.py:153)
+22:02:32.529 ERROR    Failed for SystemController (id=system_controller): SystemController._start_services: Failed to perform operation 'Configure Profiling' (aiperf_lifecycle_mixin.py:379)
+22:02:32.530 INFO     System state: configuring -> shutdown (system_controller.py:772)
+
+╭─ AIPerf System Exit Errors ──────────────────────────────────────────────────╮
+│ • Service: record_processor_ac8a6543                                         │
+│    Operation: Configure Profiling                                            │
+│    Error: CommandError                                                       │
+│    Reason: HTTPSConnectionPool(host='openaipublic.blob.core.windows.net',    │
+│            port=443): Max retries exceeded with url:                         │
+│            /encodings/o200k_base.tiktoken (Caused by                         │
+│            ProxyError('Unable to connect to proxy',                          │
+│            OSError('Tunnel connection failed: 403 Forbidden                  │
+│            (agent proxy: no rule or network setting allows this              │
+│            host)')))                                                         │
+│                                                                              │
+│ • Service: system_controller                                                 │
+│    Operation: Starting                                                       │
+│    Error: HookError                                                          │
+│    Reason: HookError("SystemController._start_services: Failed to perform    │
+│            operation 'Configure Profiling'")                                 │
+│    Cause: LifecycleOperationError("Failed to perform operation 'Configure    │
+│            Profiling'")                                                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Log File: 
+/tmp/claude-0/s/632841794419/scratchpad/runs/20261209T220227Z_fake_pipeline_test
+_r1/aiperf/logs/aiperf.log
+
