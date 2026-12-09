@@ -1,5 +1,7 @@
 # Project plan: deadline-aware LLM serving on a single GPU
 
+> **Superseded in part (Dec 2026):** the research direction, hypothesis and phases were revised after a deeper literature review. See [RESEARCH_DIRECTION.md](RESEARCH_DIRECTION.md). Sections 1 and 4 still apply.
+
 ## 1. The problem
 
 ### 1.1 In plain words

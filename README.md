@@ -9,7 +9,8 @@ request's latency target (its *SLO*) and orders work so that as many targets as 
 on the same hardware.
 
 - **Problem, solution, research questions and step-by-step plan:** [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md)
-- **Status:** Step 0 — project defined. Nothing is implemented yet.
+- **Research direction, hypothesis and kill criteria:** [docs/RESEARCH_DIRECTION.md](docs/RESEARCH_DIRECTION.md)
+- **Status:** research direction under review. Nothing is implemented yet; the first phase is a measurement study.
 
 ## Hardware
 
