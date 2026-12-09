@@ -30,12 +30,35 @@ nvidia-smi -q -d POWER,CLOCK,TEMPERATURE,PERFORMANCE > "$OUT/nvidia-smi-power-cl
 check "nvidia-smi" nvidia-smi --query-gpu=name,driver_version,memory.total,power.limit,power.max_limit,clocks.max.sm --format=csv,noheader
 
 section "Python environment"
-check "uv" uv --version
-if [ ! -d .venv ]; then uv venv --python 3.12 .venv >>"$OUT/install.log" 2>&1; fi
+# Prefer uv (fast); fall back to python3 -m venv + pip if uv is not installed.
+if command -v uv >/dev/null 2>&1; then
+  log "[ok]   uv: $(uv --version)"
+  [ -d .venv ] || uv venv --python 3.12 .venv >>"$OUT/install.log" 2>&1
+  PIP=(uv pip install)
+else
+  log "[info] uv not found; using python3 -m venv and pip (slower)"
+  [ -d .venv ] || python3 -m venv .venv >>"$OUT/install.log" 2>&1
+  PIP=(.venv/bin/python -m pip install)
+fi
+if [ ! -f .venv/bin/activate ]; then
+  log "[FAIL] could not create .venv (see $OUT/install.log)."
+  log "       On Ubuntu, fix with:  sudo apt install python3.12-venv"
+  log "       or install uv:        curl -LsSf https://astral.sh/uv/install.sh | sh"
+  log "Stopping: the remaining checks need the environment."
+  exit 1
+fi
 # shellcheck disable=SC1091
 source .venv/bin/activate
-log "installing .[gpu,dev] (vllm==0.35.0, aiperf==0.14.0); log in $OUT/install.log"
-uv pip install -e '.[gpu,dev]' >>"$OUT/install.log" 2>&1 && log "[ok]   install" || log "[FAIL] install: see $OUT/install.log"
+[ "${PIP[0]}" = "uv" ] || python -m pip install -q --upgrade pip >>"$OUT/install.log" 2>&1
+log "installing .[gpu,dev] (vllm==0.35.0, aiperf==0.14.0); this takes several minutes; log in $OUT/install.log"
+if "${PIP[@]}" -e '.[gpu,dev]' >>"$OUT/install.log" 2>&1; then
+  log "[ok]   install"
+else
+  log "[FAIL] install. Last lines of $OUT/install.log:"
+  tail -15 "$OUT/install.log" | tee -a "$REPORT"
+  log "Stopping: the remaining checks need the packages."
+  exit 1
+fi
 
 section "CUDA, PyTorch, vLLM, AIPerf"
 check "torch+cuda" python -c "import torch;assert torch.cuda.is_available();p=torch.cuda.get_device_properties(0);print(torch.__version__,'cuda',torch.version.cuda,p.name,'sm_%d%d'%(p.major,p.minor),round(p.total_memory/2**30,1),'GiB')"

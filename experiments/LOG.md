@@ -70,5 +70,18 @@ predictive value recover planted answers on synthetic data.
 **Limits:** the fake engine is a test fixture, not a model of vLLM. Nothing
 about real GPU behaviour is known yet.
 
-### L007 · pending · run
-Phase 0 on the RTX 5090 Laptop GPU (WSL2): `bash scripts/phase0_check.sh --smoke`.
+### L007 · 2026-12-09 · run (failed: environment)
+Phase 0, first attempt on the RTX 5090 Laptop GPU (WSL2, kernel 6.18.33.2,
+driver 610.88, Intel Core Ultra 9 275HX, 47 GiB RAM, Python 3.12.3, CUDA
+toolkit 12.9). Plugged in, Windows "best performance", desk ~22 °C.
+**Outcome:** `uv` not installed, so no virtual environment was created and every
+Python check failed. The script did not stop at the first failure.
+**Useful readings:** `nvidia-smi` reports power.limit `[N/A]`, power.max_limit
+175 W, max SM clock 3090 MHz. The 55 W seen in an earlier idle `nvidia-smi` was
+therefore not a fixed cap. Nsight Systems 2025.1.3 and Nsight Compute are
+installed.
+**Fix:** script falls back to `python3 -m venv` + pip when uv is missing and stops
+with a clear message if the environment cannot be created or installed.
+
+### L008 · pending · run
+Phase 0, second attempt.
