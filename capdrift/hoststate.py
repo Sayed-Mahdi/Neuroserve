@@ -146,7 +146,7 @@ def snapshot(timeout_s: float = 60) -> dict[str, Any]:
         return {"available": False, "reason": "powershell.exe not found (not WSL, or interop off)"}
     t = time.time()
     try:
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s, stdin=subprocess.DEVNULL)
     except Exception as exc:  # noqa: BLE001
         return {"available": False, "reason": repr(exc)}
     for line in out.stdout.splitlines():
@@ -186,7 +186,7 @@ class Poller:
         cmd = _cmd(self.interval_s, 0)
         if cmd is None:
             return False
-        self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        self.proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         self.thread = threading.Thread(target=self._pump, daemon=True)
         self.thread.start()
         return True

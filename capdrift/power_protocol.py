@@ -49,7 +49,7 @@ class Session:
 
     def smi(self, tag: str) -> None:
         txt = subprocess.run(["nvidia-smi", "-q", "-d", "POWER,CLOCK,PERFORMANCE"],
-                             capture_output=True, text=True).stdout  # fmt: skip
+                             capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout  # fmt: skip
         (self.out / f"nvidia-smi_{tag}.txt").write_text(txt)
 
     def phase(self, step: str, idle_s: float, load_s: float, cool_s: float) -> None:
@@ -59,7 +59,7 @@ class Session:
         self.event("load_start", step=step)
         subprocess.run([sys.executable, "-m", "capdrift.disturb", "--mode", "preheat",
                         "--duration-s", str(load_s), "--out", str(self.out / f"load_{step}.jsonl")],
-                       check=True)  # fmt: skip
+                       check=True, stdin=subprocess.DEVNULL)  # fmt: skip
         self.event("load_end", step=step)
         time.sleep(cool_s)
         self.event("cool_end", step=step)
@@ -90,7 +90,8 @@ def run(a: argparse.Namespace) -> Path:
                                                "plan": plan}, indent=2))  # fmt: skip
     s = Session(out)
     telem = subprocess.Popen([sys.executable, "-m", "capdrift.telemetry", "--out",
-                              str(out / "telemetry.jsonl"), "--interval-ms", "50"])  # fmt: skip
+                              str(out / "telemetry.jsonl"), "--interval-ms", "50"],
+                             stdin=subprocess.DEVNULL)  # fmt: skip
     poller = hoststate.Poller(out / "host.jsonl", interval_s=a.host_interval_s)
     poller.start()
     s.event("recording_started", host=(h0.get("power_source"), h0.get("power_mode")))
