@@ -116,4 +116,34 @@ So on this machine, in this mode, the limiting factor appeared to be the power
 cap, not temperature. Open questions: does the enforced limit change with
 Windows power mode, AC/battery or over time (Dynamic Boost)? Does vLLM decode,
 which is memory-bound, hit the same cap?
-**Pending:** the vLLM smoke run (output not yet received).
+**Smoke run:** `phase0/20261209T222418Z/runs/20261209T222734Z_p0_smoke_r1`
+(Qwen2.5-0.5B, concurrency 16, 90 s): 3622 step rows, **all 3622 with
+`elapsed_ms`**; p50 25.43 ms, p99 27.30 ms.
+**Phase 0 verdict: passed** on the criteria in protocol §4.1 (timed steps,
+NVML clocks/power/temperature, ≤ 60 ms median sampling).
+**Caveat to check, not a result:** 25 ms per step seems long for a 0.5B model at
+batch 16. vLLM's CUDA-event `elapsed_ms` may span host-side gaps between kernel
+launches, not only kernel time, and the GPU was under a 70 W cap. To verify with
+one Nsight Systems trace before relying on `elapsed_ms` as "GPU time".
+Raw Phase 0 files are on the laptop, not yet in the repository.
+
+### L010 · 2026-12-09 · analysis fix (before any real data is analysed)
+Two issues from the progress report fixed in `capdrift/analysis/e0.py`:
+1. `predictive_value` reported telemetry gain against a ridge-on-EMA model that
+   could be worse than persistence. Now the reactive features include the
+   current value, and the gain is reported against the **better** of
+   persistence and reactive (`telemetry_gain_vs_best_pct`). Re-analysis of
+   `runs/20261209T220728Z_fake_pipeline_test_r1` (fake engine, planted 3 s lead):
+   h=1 s **−44.1%** (was reported +52.3%), h=5 s **+26.4%** (was +41.6%),
+   h=10 s −5.8%. The earlier figures overstated telemetry's value.
+2. Request arrival time now uses AIPerf's `credit_issued_ns` (scheduled time)
+   when present, instead of `request_start_ns` (send time), to avoid hiding
+   queueing delay when the client is overloaded.
+New test `test_gain_is_measured_against_the_best_baseline`; 15 tests pass.
+
+### L011 · plan
+`scripts/power_probe.sh`: 20 s idle + 120 s fixed matmul load per Windows power
+mode / power source, read-only. Motivation: L009 showed an enforced 70 W cap
+(default 95 W, range 5–175 W). If the cap depends on mode or source, capacity
+has a discrete, external, scheduler-invisible component, and every E0 run must
+fix the mode.

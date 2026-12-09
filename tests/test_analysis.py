@@ -51,14 +51,14 @@ def test_lead_lag_finds_planted_lead():
 
 def test_leading_telemetry_improves_short_horizon_prediction():
     out = predictive_value(_leading_signal(lead=3), horizons=(2,))
-    assert out["h2s"]["telemetry_gain_pct"] > 20
+    assert out["h2s"]["telemetry_gain_vs_best_pct"] > 20
 
 
 def test_lagging_telemetry_adds_little():
     df = _leading_signal(lead=0)
     df["sm_clock_mhz"] = np.roll(df["sm_clock_mhz"].to_numpy(), 3)  # now it lags
     out = predictive_value(df, horizons=(2,))
-    assert out["h2s"]["telemetry_gain_pct"] < 20
+    assert out["h2s"]["telemetry_gain_vs_best_pct"] < 20
 
 
 def test_slo_counts_errors_and_missing_ttft_as_failures():
@@ -111,3 +111,15 @@ def test_calibration_reference_removes_the_confound():
     s = trace["s"].dropna()
     assert fit["method"] == "reference"
     assert abs(s.max() / s.min() - 1.5) < 1e-6
+
+
+def test_gain_is_measured_against_the_best_baseline():
+    """Telemetry that only repeats the current value must not show a gain."""
+    df = _leading_signal(lead=0)
+    df["sm_clock_mhz"] = 2500 / df["s"]  # same-time copy of s, no lead
+    out = predictive_value(df, horizons=(1,))
+    r = out["h1s"]
+    # A least-squares predictor can still lose to persistence on MAE; that is why the
+    # gain is taken against whichever baseline is better.
+    assert r["best_baseline"] in ("persistence", "reactive")
+    assert r["telemetry_gain_vs_best_pct"] < 10

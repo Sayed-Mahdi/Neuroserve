@@ -94,7 +94,10 @@ def load_requests(run: Path) -> pd.DataFrame:
 
         rows.append(
             {
-                "t_start": md.get("request_start_ns", 0) / 1e9,
+                # Arrival = when AIPerf scheduled the request (credit issued), not when it
+                # was sent: under client overload the send lags, hiding queueing delay.
+                "t_start": (md.get("credit_issued_ns") or md.get("request_start_ns", 0)) / 1e9,
+                "t_sent": md.get("request_start_ns", 0) / 1e9,
                 "error": bool(r.get("error")) or md.get("was_cancelled", False),
                 "ttft_ms": val("time_to_first_token"),
                 "itl_ms": val("inter_token_latency"),
@@ -270,7 +273,11 @@ def lead_lag(df: pd.DataFrame, max_lag: int = 30) -> dict[str, Any]:
 
 def predictive_value(df: pd.DataFrame, horizons=(1, 5, 10, 30)) -> dict[str, Any]:
     s = df["s"].interpolate(limit_direction="both")
-    base = pd.DataFrame({f"ema_{a}": s.ewm(alpha=a).mean() for a in (0.5, 0.1, 0.02)})
+    # The reactive baseline includes the current value (persistence) as well as EMAs,
+    # so it can never be weaker than persistence by construction of its features.
+    base = pd.DataFrame(
+        {"s_now": s, **{f"ema_{a}": s.ewm(alpha=a).mean() for a in (0.5, 0.1, 0.02)}}
+    )
     tcols = [c for c in TELEMETRY_COLS + ["throttled"] if c in df and df[c].notna().any()]
     tel = df[tcols].interpolate(limit_direction="both") if tcols else pd.DataFrame(index=df.index)
     feats = tel.copy()
@@ -298,8 +305,13 @@ def predictive_value(df: pd.DataFrame, horizons=(1, 5, 10, 30)) -> dict[str, Any
             w = np.linalg.solve(An[tr].T @ An[tr] + lam, An[tr].T @ y.iloc[tr].to_numpy())
             res[f"{name}_mae"] = float(np.abs(An[te] @ w - y.iloc[te].to_numpy()).mean())
         if tcols:
-            res["telemetry_gain_pct"] = float(
-                100 * (1 - res["reactive+telemetry_mae"] / res["reactive_mae"])
+            # Gain is measured against the *best* telemetry-free predictor, never a weak one.
+            best = min(res["persistence_mae"], res["reactive_mae"])
+            res["best_baseline"] = (
+                "persistence" if res["persistence_mae"] <= res["reactive_mae"] else "reactive"
+            )
+            res["telemetry_gain_vs_best_pct"] = float(
+                100 * (1 - res["reactive+telemetry_mae"] / best)
             )
         out[f"h{h}s"] = res
     return out
