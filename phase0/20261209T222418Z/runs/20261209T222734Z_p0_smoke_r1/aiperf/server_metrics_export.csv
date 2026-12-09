@@ -1,0 +1,127 @@
+# AIPerf Server Metrics Export (CSV)
+# aiperf_version: 0.14.0
+# schema_version: 1.0
+# benchmark_id: f90749e753fb
+# Note: Same benchmark_id and version appear in JSON and Parquet exports
+#
+Endpoint,Type,Metric,Unit,avg,min,max,std,p1,p5,p10,p25,p50,p75,p90,p95,p99,engine,model_name,reason,sleep_state,Description
+127.0.0.1:8000,gauge,process_max_fds,,65535.0000,65535.0000,65535.0000,0.0000,65535.0000,65535.0000,65535.0000,65535.0000,65535.0000,65535.0000,65535.0000,65535.0000,65535.0000,,,,,Maximum number of open file descriptors.
+127.0.0.1:8000,gauge,process_open_fds,,65.8958,49.0000,66.0000,1.2589,66.0000,66.0000,66.0000,66.0000,66.0000,66.0000,66.0000,66.0000,66.0000,,,,,Number of open file descriptors.
+127.0.0.1:8000,gauge,process_resident_memory_bytes,bytes,2008672938.6667,1997856768.0000,2014765056.0000,4571880.0157,1999797288.9600,2000609280.0000,2001533337.6000,2005475328.0000,2009260032.0000,2012602368.0000,2014371840.0000,2014765056.0000,2014765056.0000,,,,,Resident memory size in bytes.
+127.0.0.1:8000,gauge,process_start_time_seconds,seconds,1796855256.0100,1796855256.0100,1796855256.0100,0.0000,1796855256.0100,1796855256.0100,1796855256.0100,1796855256.0100,1796855256.0100,1796855256.0100,1796855256.0100,1796855256.0100,1796855256.0100,,,,,Start time of the process since unix epoch in seconds.
+127.0.0.1:8000,gauge,process_virtual_memory_bytes,bytes,12290911687.1111,11990937600.0000,12293009408.0000,25128757.6068,12293009408.0000,12293009408.0000,12293009408.0000,12293009408.0000,12293009408.0000,12293009408.0000,12293009408.0000,12293009408.0000,12293009408.0000,,,,,Virtual memory size in bytes.
+127.0.0.1:8000,gauge,vllm:kv_cache_usage_perc,ratio,0.0064,0.0000,0.0078,0.0014,0.0000,0.0039,0.0060,0.0064,0.0068,0.0069,0.0071,0.0072,0.0075,0,Qwen/Qwen2.5-0.5B-Instruct,,,KV-cache usage. 1 means 100 percent usage.
+127.0.0.1:8000,gauge,vllm:num_requests_running,requests,14.8993,0.0000,16.0000,3.2471,0.0000,9.0000,15.0000,15.0000,16.0000,16.0000,16.0000,16.0000,16.0000,0,Qwen/Qwen2.5-0.5B-Instruct,,,Number of requests in model execution batches.
+127.0.0.1:8000,gauge,vllm:num_requests_waiting,requests,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,Qwen/Qwen2.5-0.5B-Instruct,,,Number of requests waiting to be processed.
+127.0.0.1:8000,gauge,vllm:engine_sleep_state,,1.0000,1.0000,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,0,Qwen/Qwen2.5-0.5B-Instruct,,awake,Engine sleep state; awake = 0 means engine is sleeping; awake = 1 means engine is awake; weights_offloaded = 1 means sleep level 1; discard_all = 1 means sleep level 2.
+127.0.0.1:8000,gauge,vllm:engine_sleep_state,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,Qwen/Qwen2.5-0.5B-Instruct,,discard_all,Engine sleep state; awake = 0 means engine is sleeping; awake = 1 means engine is awake; weights_offloaded = 1 means sleep level 1; discard_all = 1 means sleep level 2.
+127.0.0.1:8000,gauge,vllm:engine_sleep_state,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,Qwen/Qwen2.5-0.5B-Instruct,,weights_offloaded,Engine sleep state; awake = 0 means engine is sleeping; awake = 1 means engine is awake; weights_offloaded = 1 means sleep level 1; discard_all = 1 means sleep level 2.
+127.0.0.1:8000,gauge,vllm:num_requests_waiting_by_reason,requests,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,Qwen/Qwen2.5-0.5B-Instruct,capacity,,"Number of waiting requests by reason. Reason labels: 'capacity' = waiting for scheduling capacity; 'deferred' = deferred by transient constraints (LoRA budget, KV transfer, blocked status). Sum of all reasons equals vllm:num_requests_waiting."
+127.0.0.1:8000,gauge,vllm:num_requests_waiting_by_reason,requests,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,Qwen/Qwen2.5-0.5B-Instruct,deferred,,"Number of waiting requests by reason. Reason labels: 'capacity' = waiting for scheduling capacity; 'deferred' = deferred by transient constraints (LoRA budget, KV transfer, blocked status). Sum of all reasons equals vllm:num_requests_waiting."
+
+Endpoint,Type,Metric,Unit,total,rate,rate_avg,rate_min,rate_max,rate_std,engine,finished_reason,model_name,reason,source,generation,handler,method,status,Description
+127.0.0.1:8000,counter,process_cpu_seconds,seconds,25.2900,0.2524,,,,,,,,,,,,,,Total user and system CPU time spent in seconds.
+127.0.0.1:8000,counter,http_requests,requests,611.0000,6.4773,,,,,,,,,,,/v1/chat/completions,POST,2xx,"Total number of requests by method, status and handler."
+127.0.0.1:8000,counter,python_gc_collections,,39.0000,0.3893,,,,,,,,,,0,,,,Number of times this generation was collected
+127.0.0.1:8000,counter,python_gc_collections,,4.0000,0.0399,,,,,,,,,,1,,,,Number of times this generation was collected
+127.0.0.1:8000,counter,python_gc_collections,,0.0000,0.0000,,,,,,,,,,2,,,,Number of times this generation was collected
+127.0.0.1:8000,counter,python_gc_objects_collected,,0.0000,0.0000,,,,,,,,,,0,,,,Objects collected during gc
+127.0.0.1:8000,counter,python_gc_objects_collected,,0.0000,0.0000,,,,,,,,,,1,,,,Objects collected during gc
+127.0.0.1:8000,counter,python_gc_objects_collected,,0.0000,0.0000,,,,,,,,,,2,,,,Objects collected during gc
+127.0.0.1:8000,counter,python_gc_objects_uncollectable,,0.0000,0.0000,,,,,,,,,,0,,,,Uncollectable objects found during GC
+127.0.0.1:8000,counter,python_gc_objects_uncollectable,,0.0000,0.0000,,,,,,,,,,1,,,,Uncollectable objects found during GC
+127.0.0.1:8000,counter,python_gc_objects_uncollectable,,0.0000,0.0000,,,,,,,,,,2,,,,Uncollectable objects found during GC
+127.0.0.1:8000,counter,vllm:admission_rejections,,0.0000,0.0000,,,,,,,Qwen/Qwen2.5-0.5B-Instruct,max_num_queued_reqs,,,,,,"Number of admission attempts rejected by a queue limit, by reason."
+127.0.0.1:8000,counter,vllm:admission_rejections,,0.0000,0.0000,,,,,,,Qwen/Qwen2.5-0.5B-Instruct,max_num_queued_tokens,,,,,,"Number of admission attempts rejected by a queue limit, by reason."
+127.0.0.1:8000,counter,vllm:estimated_flops_per_gpu,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Estimated number of floating point operations per GPU (for Model Flops Utilization calculations).
+127.0.0.1:8000,counter,vllm:estimated_read_bytes_per_gpu,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Estimated number of bytes read from memory per GPU (for Model Flops Utilization calculations).
+127.0.0.1:8000,counter,vllm:estimated_write_bytes_per_gpu,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Estimated number of bytes written to memory per GPU (for Model Flops Utilization calculations).
+127.0.0.1:8000,counter,vllm:external_prefix_cache_hits,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,"External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens."
+127.0.0.1:8000,counter,vllm:external_prefix_cache_queries,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,"External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens."
+127.0.0.1:8000,counter,vllm:generation_tokens,tokens,55739.0000,556.3517,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Number of generation tokens processed.
+127.0.0.1:8000,counter,vllm:mm_cache_hits,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,"Multi-modal cache hits, in terms of number of cached items."
+127.0.0.1:8000,counter,vllm:mm_cache_queries,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,"Multi-modal cache queries, in terms of number of queried items."
+127.0.0.1:8000,counter,vllm:num_preemptions,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Cumulative number of preemption from the engine.
+127.0.0.1:8000,counter,vllm:prefix_cache_hits,,131072.0000,1308.2784,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,"Prefix cache hits, in terms of number of cached tokens."
+127.0.0.1:8000,counter,vllm:prefix_cache_queries,,174420.0000,1740.9509,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,"Prefix cache queries, in terms of number of queried tokens."
+127.0.0.1:8000,counter,vllm:prompt_tokens,tokens,174420.0000,1740.9509,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Number of prefill tokens processed.
+127.0.0.1:8000,counter,vllm:prompt_tokens_cached,,131072.0000,1308.2784,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Number of cached prompt tokens (local + external).
+127.0.0.1:8000,counter,vllm:prompt_tokens_by_source,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,external_kv_transfer,,,,,Number of prompt tokens by source.
+127.0.0.1:8000,counter,vllm:prompt_tokens_by_source,,131072.0000,1308.2784,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,local_cache_hit,,,,,Number of prompt tokens by source.
+127.0.0.1:8000,counter,vllm:prompt_tokens_by_source,,43348.0000,432.6725,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,local_compute,,,,,Number of prompt tokens by source.
+127.0.0.1:8000,counter,vllm:prompt_tokens_cached_by_source,,131072.0000,1308.2784,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,device,,,,,"Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits."
+127.0.0.1:8000,counter,vllm:prompt_tokens_cached_by_source,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,disk,,,,,"Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits."
+127.0.0.1:8000,counter,vllm:prompt_tokens_cached_by_source,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,external_unspecified,,,,,"Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits."
+127.0.0.1:8000,counter,vllm:prompt_tokens_cached_by_source,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,host,,,,,"Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits."
+127.0.0.1:8000,counter,vllm:prompt_tokens_cached_by_source,,0.0000,0.0000,,,,,0,,Qwen/Qwen2.5-0.5B-Instruct,,p2p,,,,,"Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits."
+127.0.0.1:8000,counter,vllm:request_success,requests,0.0000,0.0000,,,,,0,abort,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Count of successfully processed requests.
+127.0.0.1:8000,counter,vllm:request_success,requests,0.0000,0.0000,,,,,0,error,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Count of successfully processed requests.
+127.0.0.1:8000,counter,vllm:request_success,requests,347.0000,3.4635,,,,,0,length,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Count of successfully processed requests.
+127.0.0.1:8000,counter,vllm:request_success,requests,0.0000,0.0000,,,,,0,repetition,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Count of successfully processed requests.
+127.0.0.1:8000,counter,vllm:request_success,requests,265.0000,2.6451,,,,,0,stop,Qwen/Qwen2.5-0.5B-Instruct,,,,,,,Count of successfully processed requests.
+
+Endpoint,Type,Metric,Unit,count,count_rate,sum,sum_rate,avg,p1_estimate,p5_estimate,p10_estimate,p25_estimate,p50_estimate,p75_estimate,p90_estimate,p95_estimate,p99_estimate,request_type,engine,model_name,handler,method,Description,buckets
+127.0.0.1:8000,histogram,http_request_duration_highr_seconds,seconds,612,6.1086,1461.0223,14.5830,2.3873,0.3354,0.3712,0.4160,0.9838,3.1954,3.3343,3.4176,3.4454,3.5652,,,,,,Latency with many buckets but no API specific labels. Made for more accurate percentile calculations.,0.01=0;0.025=0;0.05=0;0.075=0;0.1=0;0.25=0;0.5=116;0.75=121;1.0=155;1.5=182;2.0=209;2.5=237;3.0=254;3.5=600;4.0=612;4.5=612;5.0=612;7.5=612;10.0=612;30.0=612;60.0=612;+Inf=612
+127.0.0.1:8000,histogram,http_request_duration_seconds,seconds,611,6.4773,1460.3617,15.4816,2.3901,0.3429,0.3787,0.4233,0.9979,2.3403,3.6939,4.5060,4.7767,4.9933,,,,/v1/chat/completions,POST,Latency with only few buckets by handler. Made to be only used if aggregation by handler is important.,0.1=0;0.5=116;1.0=154;+Inf=611
+127.0.0.1:8000,histogram,vllm:e2e_request_latency_seconds,seconds,612,6.1086,1458.9612,14.5624,2.3839,0.3265,0.3625,0.4076,0.9784,2.8034,3.4094,3.7730,3.8942,3.9912,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of e2e request latency in seconds.,0.3=0;0.5=116;0.8=125;1.0=155;1.5=183;2.0=209;2.5=237;5.0=612;10.0=612;15.0=612;20.0=612;30.0=612;40.0=612;50.0=612;60.0=612;120.0=612;240.0=612;480.0=612;960.0=612;1920.0=612;7680.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:inter_token_latency_seconds,seconds,55127,550.2431,1410.7588,14.0813,0.0256,0.0219,0.0237,0.0249,0.0254,0.0257,0.0260,0.0262,0.0263,0.0263,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of inter-token latency in seconds.,0.01=56;0.025=6163;0.05=55085;0.075=55099;0.1=55116;0.15=55127;0.2=55127;0.3=55127;0.4=55127;0.5=55127;0.75=55127;1.0=55127;2.5=55127;5.0=55127;7.5=55127;10.0=55127;20.0=55127;40.0=55127;80.0=55127;+Inf=55127
+127.0.0.1:8000,histogram,vllm:iteration_tokens_total,tokens,3624,36.1725,99087.0000,989.0242,27.3419,5.5979,10.2231,10.8362,12.6753,15.0445,15.4607,43.7567,57.2063,385.6153,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of number of tokens per engine_step.,1.0=13;8.0=62;16.0=3086;32.0=3086;64.0=3517;128.0=3553;256.0=3554;512.0=3615;1024.0=3619;2048.0=3624;4096.0=3624;8192.0=3624;16384.0=3624;+Inf=3624
+127.0.0.1:8000,histogram,vllm:request_decode_time_seconds,seconds,612,6.1086,1410.7588,14.0813,2.3052,0.3000,0.3162,0.3391,0.8782,2.7566,3.3136,3.6710,3.7902,3.8855,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of time spent in DECODE phase for request.,0.3=2;0.5=119;0.8=147;1.0=160;1.5=189;2.0=212;2.5=240;5.0=612;10.0=612;15.0=612;20.0=612;30.0=612;40.0=612;50.0=612;60.0=612;120.0=612;240.0=612;480.0=612;960.0=612;1920.0=612;7680.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_generation_tokens,tokens,612,6.1086,55739.0000,556.3517,91.0768,10.3962,11.9925,13.9878,36.9052,109.8363,130.8631,145.0506,149.7798,153.5632,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Number of generation tokens processed.,1.0=0;2.0=0;5.0=0;10.0=0;20.0=119;50.0=175;100.0=241;200.0=612;500.0=612;1000.0=612;2000.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_inference_time_seconds,seconds,612,6.1086,1445.5703,14.4288,2.3620,0.3110,0.3461,0.3900,0.9675,2.7804,3.3768,3.7354,3.8549,3.9505,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of time spent in RUNNING phase for request.,0.3=0;0.5=117;0.8=126;1.0=157;1.5=184;2.0=210;2.5=238;5.0=612;10.0=612;15.0=612;20.0=612;30.0=612;40.0=612;50.0=612;60.0=612;120.0=612;240.0=612;480.0=612;960.0=612;1920.0=612;7680.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_max_num_generation_tokens,tokens,612,6.1086,55739.0000,556.3517,91.0768,10.3962,11.9925,13.9878,36.9052,109.8363,130.8631,145.0506,149.7798,153.5632,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of maximum number of requested generation tokens.,1.0=0;2.0=0;5.0=0;10.0=0;20.0=119;50.0=175;100.0=241;200.0=612;500.0=612;1000.0=612;2000.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_num_preemptions,,612,6.1086,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of the number of times a request was preempted.,1.0=612;2.0=612;3.0=612;4.0=612;5.0=612;10.0=612;20.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_params_max_tokens,tokens,612,6.1086,78336.0000,781.9007,128.0000,107.1781,107.6362,108.2089,111.4472,126.7900,142.1328,151.3385,154.4070,156.8619,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of the max_tokens request parameter.,1.0=0;2.0=0;5.0=0;10.0=0;20.0=0;50.0=0;100.0=0;200.0=612;500.0=612;1000.0=612;2000.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_params_n,,612,6.1086,612.0000,6.1086,1.0000,0.4108,0.4507,0.5007,0.6504,0.9000,1.0000,1.0000,1.0000,1.0000,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of the n request parameter.,1.0=612;2.0=612;5.0=612;10.0=612;20.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_prefill_kv_computed_tokens,tokens,612,6.1086,43348.0000,432.6725,70.8301,20.0000,20.0000,20.0000,22.3047,31.2549,40.2051,243.5428,335.1928,408.5128,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of new KV tokens computed during prefill (excluding cached tokens).,1.0=0;2.0=0;5.0=0;10.0=0;20.0=0;50.0=512;100.0=512;200.0=512;500.0=612;1000.0=612;2000.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_prefill_time_seconds,seconds,612,6.1086,34.8115,0.3475,0.0569,0.0082,0.0122,0.0172,0.0321,0.0569,0.0817,0.0966,0.1016,0.1055,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of time spent in PREFILL phase for request.,0.3=612;0.5=612;0.8=612;1.0=612;1.5=612;2.0=612;2.5=612;5.0=612;10.0=612;15.0=612;20.0=612;30.0=612;40.0=612;50.0=612;60.0=612;120.0=612;240.0=612;480.0=612;960.0=612;1920.0=612;7680.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_prompt_tokens,tokens,612,6.1086,174420.0000,1740.9509,285.0000,200.0000,200.0000,200.0000,203.0809,277.9584,352.8358,397.7623,412.7378,424.7182,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Number of prefill tokens processed.,1.0=0;2.0=0;5.0=0;10.0=0;20.0=0;50.0=0;100.0=0;200.0=0;500.0=612;1000.0=612;2000.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_queue_time_seconds,seconds,612,6.1086,0.2440,0.0024,0.0004,0.0000,0.0000,0.0000,0.0000,0.0000,0.0016,0.0028,0.0033,0.0036,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of time spent in WAITING phase for request.,0.3=612;0.5=612;0.8=612;1.0=612;1.5=612;2.0=612;2.5=612;5.0=612;10.0=612;15.0=612;20.0=612;30.0=612;40.0=612;50.0=612;60.0=612;120.0=612;240.0=612;480.0=612;960.0=612;1920.0=612;7680.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_time_per_output_token_seconds,seconds,612,6.1086,15.6747,0.1565,0.0256,0.0247,0.0250,0.0250,0.0251,0.0255,0.0261,0.0265,0.0266,0.0267,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of time_per_output_token_seconds per request.,0.01=0;0.025=8;0.05=612;0.075=612;0.1=612;0.15=612;0.2=612;0.3=612;0.4=612;0.5=612;0.75=612;1.0=612;2.5=612;5.0=612;7.5=612;10.0=612;20.0=612;40.0=612;80.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:time_to_first_token_seconds,seconds,612,6.1086,47.7375,0.4765,0.0780,0.0618,0.0623,0.0629,0.0648,0.0679,0.0710,0.0838,0.1132,0.3394,,0,Qwen/Qwen2.5-0.5B-Instruct,,,Histogram of time to first token in seconds.,0.001=0;0.005=0;0.01=0;0.02=0;0.04=0;0.06=1;0.08=529;0.1=579;0.25=597;0.5=612;0.75=612;1.0=612;2.5=612;5.0=612;7.5=612;10.0=612;20.0=612;40.0=612;80.0=612;160.0=612;640.0=612;2560.0=612;+Inf=612
+127.0.0.1:8000,histogram,vllm:request_render_duration_seconds,seconds,596,6.2962,3.2585,0.0344,0.0055,0.0030,0.0031,0.0033,0.0038,0.0045,0.0054,0.0080,0.0106,0.0225,chat,,Qwen/Qwen2.5-0.5B-Instruct,,,"Time spent rendering a request, including chat templating, tokenization, and multimodal preprocessing.",0.0001=0;0.00025=0;0.0005=0;0.001=0;0.0025=0;0.005=394;0.01=563;0.025=593;0.05=596;0.1=596;0.25=596;0.5=596;1.0=596;2.5=596;5.0=596;10.0=596;+Inf=596
+
+Endpoint,Metric,Key,Value,Description
+127.0.0.1:8000,python_info,implementation,CPython,Python platform information
+127.0.0.1:8000,python_info,major,3,Python platform information
+127.0.0.1:8000,python_info,minor,12,Python platform information
+127.0.0.1:8000,python_info,patchlevel,3,Python platform information
+127.0.0.1:8000,python_info,version,3.12.3,Python platform information
+127.0.0.1:8000,vllm:cache_config_info,_block_size_resolved,True,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,_extensible_kv_cache_resolved,True,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,block_size,64,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,cache_dtype,auto,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,cache_hit_alignment_tokens,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,effective_attention_block_size,64,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,enable_extensible_kv_cache,True,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,enable_mamba_shared_prefix_checkpoint,False,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,enable_prefix_caching,True,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,engine,0,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,gpu_memory_utilization,0.5,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,hash_block_size,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,is_attention_free,False,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,kv_cache_dtype_skip_layers,[],Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,kv_cache_layout,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,kv_cache_max_concurrency,212.0,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,kv_cache_memory_bytes,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,kv_cache_size_tokens,868352,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,kv_offloading_backend,native,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,kv_offloading_size,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,kv_sharing_fast_prefill,False,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,mamba_block_size,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,mamba_cache_dtype,auto,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,mamba_page_size_padded,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,mamba_ssm_cache_dtype,auto,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,num_cpu_blocks,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,num_gpu_blocks,13568,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,num_gpu_blocks_override,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,prefix_cache_retention_interval,0,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,prefix_caching_hash_algo,sha256,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,prefix_match_unit,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,replayssm_buffer_len,16,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,skip_page_size_padded,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,sliding_window,None,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,swa_bounded_replay,True,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,use_kda_recoverssm,False,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,use_replayssm,False,Information of the LLMEngine CacheConfig
+127.0.0.1:8000,vllm:cache_config_info,user_specified_block_size,False,Information of the LLMEngine CacheConfig

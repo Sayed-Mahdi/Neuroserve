@@ -1,0 +1,3 @@
+scripts/phase0_check.sh: line 47: capdrift-telemetry: command not found
+scripts/phase0_check.sh: line 48: capdrift-telemetry: command not found
+scripts/phase0_check.sh: line 51: capdrift-disturb: command not found

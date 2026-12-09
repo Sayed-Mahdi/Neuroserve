@@ -1,0 +1,48 @@
+
+== System ==
+date_utc: 20261209T222418Z
+kernel: Linux version 6.18.33.2-microsoft-standard-WSL2 (root@f1bbfb02316b) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026
+wsl: yes
+cpu: Intel(R) Core(TM) Ultra 9 275HX
+ram: 47 GiB
+disk_free_home: 597G
+[ok]   nvidia-smi: NVIDIA GeForce RTX 5090 Laptop GPU, 610.88, 24463 MiB, [N/A], 175.00 W, 3090 MHz
+
+== Python environment ==
+[ok]   uv: uv 0.13.13 (x86_64-unknown-linux-gnu)
+installing capdrift + vllm==0.35.0 into .venv; this takes several minutes; log in phase0/20261209T222418Z/install.log
+[ok]   install .venv (capdrift, vLLM)
+[ok]   install .venv-aiperf (AIPerf)
+
+== CUDA, PyTorch, vLLM, AIPerf ==
+[ok]   torch+cuda: 2.14.0+cu130 cuda 13.0 NVIDIA GeForce RTX 5090 Laptop GPU sm_120 23.9 GiB
+[ok]   vllm: 0.35.0
+[ok]   vllm step-log plugin registered: ['capdrift_steplog']
+[ok]   aiperf (.venv-aiperf): 0.14.0
+
+== NVML telemetry (15 s idle, then 15 s under a matmul load) ==
+static: {'name': 'NVIDIA GeForce RTX 5090 Laptop GPU', 'driver': '610.88', 'max_sm_clock_mhz': 3090, 'power_limit_default_w': 95.0, 'power_limit_range_w': [5.0, 175.0]}
+unsupported fields: []
+achieved interval: median 50.0 ms, max 63.4 ms
+sm_clock_mhz    idle median    180.0 | load median   1425.0  min    180.0  max   1687.0
+mem_clock_mhz   idle median    405.0 | load median   9001.0  min    405.0  max   9001.0
+power_w         idle median      7.6 | load median     69.8  min      7.6  max     74.4
+power_limit_w   idle median     70.0 | load median     70.0  min     70.0  max     70.0
+temp_c          idle median     34.0 | load median     40.0  min     34.0  max     41.0
+throttle reasons seen under load: ['sw_power_cap']
+
+== Profilers ==
+[ok]   nsys: NVIDIA Nsight Systems version 2025.1.3.140-251335620677v0
+[ok]   ncu: NVIDIA (R) Nsight Compute Command Line Profiler
+
+== Unit tests ==
+[ok]   pytest: ..............                                                           [100%]
+
+== vLLM smoke run (Qwen2.5-0.5B, ~3 min) ==
+ok: phase0/20261209T222418Z/runs/20261209T222734Z_p0_smoke_r1
+step rows: 3622, with GPU elapsed_ms: 3622
+elapsed_ms p50 25.43  p99 27.30
+
+== Done ==
+Report: phase0/20261209T222418Z/report.txt
+Send the report back (it has no personal data beyond hardware and OS versions).

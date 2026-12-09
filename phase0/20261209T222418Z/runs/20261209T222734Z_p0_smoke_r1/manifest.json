@@ -1,0 +1,123 @@
+{
+  "name": "p0_smoke",
+  "repeat": 1,
+  "config_path": "configs/e0/00_smoke.yaml",
+  "variables": {
+    "POWER_SOURCE": "ac",
+    "POWER_MODE": "best-performance",
+    "AMBIENT": "desk ~22C"
+  },
+  "conditions": {
+    "power_source": "ac",
+    "power_mode": "best-performance",
+    "ambient_note": "desk ~22C"
+  },
+  "env": {
+    "git_sha": "377dd05053cc9f19ccc8a12aea28dcc359219e90",
+    "git_dirty": true,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "kernel": "Linux version 6.18.33.2-microsoft-standard-WSL2 (root@f1bbfb02316b) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "vllm_version": "0.35.0",
+    "torch_version": "2.14.0",
+    "pandas_version": "3.1.2",
+    "nvidia-ml-py_version": "13.615.71",
+    "vllm_bin": "/home/sayed/projects/Neuroserve/.venv/bin/vllm",
+    "aiperf_bin": "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+    "aiperf_version": "0.14.0"
+  },
+  "events": [
+    {
+      "event": "telemetry_started",
+      "t_wall": 1796855256.0497437
+    },
+    {
+      "event": "vllm_started",
+      "t_wall": 1796855256.0505555
+    },
+    {
+      "event": "vllm_healthy",
+      "t_wall": 1796855664.4010274
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796855664.4015598,
+      "phase": 0
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796855771.826313,
+      "phase": 0,
+      "returncode": 0
+    },
+    {
+      "event": "run_end",
+      "t_wall": 1796855773.2117105
+    }
+  ],
+  "commands": {
+    "vllm": [
+      "/home/sayed/projects/Neuroserve/.venv/bin/vllm",
+      "serve",
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "--port",
+      "8000",
+      "--seed",
+      "1",
+      "--enable-logging-iteration-details",
+      "--max-model-len",
+      "4096",
+      "--gpu-memory-utilization",
+      "0.5"
+    ],
+    "aiperf": [
+      [
+        "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+        "profile",
+        "--model",
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        "--url",
+        "http://127.0.0.1:8000",
+        "--artifact-dir",
+        "phase0/20261209T222418Z/runs/20261209T222734Z_p0_smoke_r1/aiperf",
+        "--random-seed",
+        "1",
+        "--ui-type",
+        "simple",
+        "--gpu-telemetry",
+        "pynvml",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--synthetic-input-tokens-mean",
+        "256",
+        "--output-tokens-mean",
+        "128",
+        "--concurrency",
+        "16",
+        "--benchmark-duration",
+        "90",
+        "--benchmark-grace-period",
+        "30",
+        "--export-level",
+        "records"
+      ]
+    ],
+    "telemetry": [
+      "/home/sayed/projects/Neuroserve/.venv/bin/python",
+      "-m",
+      "capdrift.telemetry",
+      "--out",
+      "phase0/20261209T222418Z/runs/20261209T222734Z_p0_smoke_r1/telemetry.jsonl",
+      "--interval-ms",
+      "50"
+    ]
+  },
+  "exit": {
+    "disturbance": null,
+    "vllm": 0,
+    "telemetry": 0
+  },
+  "status": "ok"
+}

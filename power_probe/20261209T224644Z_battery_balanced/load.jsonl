@@ -1,0 +1,2 @@
+{"type": "header", "t_wall_start": 1796856424.9193296, "args": {"mode": "preheat", "duration_s": 120.0, "out": "power_probe/20261209T224644Z_battery_balanced/load.jsonl", "size": 4096, "duty": 1.0, "period_s": 120.0, "on_s": 30.0, "offset_s": 60.0, "mean_on_s": 30.0, "mean_off_s": 90.0, "seed": 0, "dry_run": false}, "predictable": true, "schedule": [[0.0, 120.0]]}
+{"type": "end", "t_wall": 1796856546.0694196, "stopped_early": false}

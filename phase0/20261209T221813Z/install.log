@@ -1,0 +1,11 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+error: No solution found when resolving dependencies
+  cause: Because aiperf>=0.14.0 depends on huggingface-hub>=0.34.0,<2.0 and vllm>=0.35.0
+         depends on huggingface-hub>=2.0.0, we can conclude that aiperf>=0.14.0 and
+         vllm>=0.35.0 are incompatible.
+         And because capdrift[gpu]==0.0.1 depends on vllm==0.35.0 and aiperf==0.14.0, we can
+         conclude that capdrift[gpu]==0.0.1 cannot be used.
+         And because only capdrift[gpu]==0.0.1 is available and you require capdrift[gpu], we
+         can conclude that your requirements are unsatisfiable.

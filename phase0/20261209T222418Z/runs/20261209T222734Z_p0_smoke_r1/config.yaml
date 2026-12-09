@@ -1,0 +1,15 @@
+# Phase 0 smoke test: a small model for ~2 minutes. Passes if steps.jsonl has
+# rows with elapsed_ms set (step timing works), telemetry.jsonl has clocks and
+# power, and AIPerf finishes. Not used for any result.
+name: p0_smoke
+conditions: {power_source: "ac", power_mode: "best-performance", ambient_note: "desk ~22C"}
+model: {name: Qwen/Qwen2.5-0.5B-Instruct}
+seed_base: 0
+vllm:
+  args: [--max-model-len, 4096, --gpu-memory-utilization, 0.5]
+telemetry: {interval_ms: 50}
+aiperf:
+  args: [--endpoint-type, chat, --streaming,
+         --synthetic-input-tokens-mean, 256, --output-tokens-mean, 128,
+         --concurrency, 16, --benchmark-duration, 90, --benchmark-grace-period, 30,
+         --export-level, records]

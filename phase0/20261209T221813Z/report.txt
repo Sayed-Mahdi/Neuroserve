@@ -1,0 +1,26 @@
+
+== System ==
+date_utc: 20261209T221813Z
+kernel: Linux version 6.18.33.2-microsoft-standard-WSL2 (root@f1bbfb02316b) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026
+wsl: yes
+cpu: Intel(R) Core(TM) Ultra 9 275HX
+ram: 47 GiB
+disk_free_home: 597G
+[ok]   nvidia-smi: NVIDIA GeForce RTX 5090 Laptop GPU, 610.88, 24463 MiB, [N/A], 175.00 W, 3090 MHz
+
+== Python environment ==
+[ok]   uv: uv 0.13.13 (x86_64-unknown-linux-gnu)
+installing .[gpu,dev] (vllm==0.35.0, aiperf==0.14.0); this takes several minutes; log in phase0/20261209T221813Z/install.log
+[FAIL] install. Last lines of phase0/20261209T221813Z/install.log:
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+error: No solution found when resolving dependencies
+  cause: Because aiperf>=0.14.0 depends on huggingface-hub>=0.34.0,<2.0 and vllm>=0.35.0
+         depends on huggingface-hub>=2.0.0, we can conclude that aiperf>=0.14.0 and
+         vllm>=0.35.0 are incompatible.
+         And because capdrift[gpu]==0.0.1 depends on vllm==0.35.0 and aiperf==0.14.0, we can
+         conclude that capdrift[gpu]==0.0.1 cannot be used.
+         And because only capdrift[gpu]==0.0.1 is available and you require capdrift[gpu], we
+         can conclude that your requirements are unsatisfiable.
+Stopping: the remaining checks need the packages.

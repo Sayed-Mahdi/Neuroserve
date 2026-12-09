@@ -1,0 +1,36 @@
+{
+  "label": "ac_best-performance",
+  "power_limit_w": {
+    "first_20s": 35.0,
+    "last_20s": 35.0,
+    "min": 35.0,
+    "max": 35.0
+  },
+  "power_w": {
+    "first_20s": 35.0,
+    "last_20s": 35.0,
+    "min": 10.322,
+    "max": 35.55
+  },
+  "sm_clock_mhz": {
+    "first_20s": 555.0,
+    "last_20s": 532.0,
+    "min": 225,
+    "max": 622
+  },
+  "mem_clock_mhz": {
+    "first_20s": 810.0,
+    "last_20s": 810.0,
+    "min": 405,
+    "max": 810
+  },
+  "temp_c": {
+    "first_20s": 38.0,
+    "last_20s": 40.0,
+    "min": 37,
+    "max": 40
+  },
+  "throttle_reasons": [
+    "sw_power_cap"
+  ]
+}
