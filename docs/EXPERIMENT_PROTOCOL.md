@@ -92,6 +92,28 @@ Rules:
 - **Conditions are mandatory:** every run records power source, Windows power
   mode and an ambient note (`--var POWER_SOURCE=… --var POWER_MODE=… --var AMBIENT=…`).
   The runner refuses to start without them.
+- **Conditions are measured, not typed (added after LOG L012):** under WSL2 the
+  runner reads the Windows power source and power mode (`capdrift-hoststate`)
+  before, during (every 5 s, `host.jsonl`) and after each run, and refuses to
+  start if they differ from the declared values. Use
+  `POWER_MODE=best_performance|balanced|best_power_efficiency`.
+- **Power-state stability gate (added after LOG L012):** the enforced GPU power
+  limit was seen at 35, 70 and 120 W on the same laptop on one evening, and
+  changed once in the middle of a probe. A run whose enforced limit or measured
+  host state changes is not a calibration reference (`capdrift-e0 --calibrate`
+  refuses it) and is reported as such in every analysis (`power_stability`).
+  Before E0 on a machine, the power-limit behaviour is characterised with
+  `capdrift-power-repro` (counterbalanced A B B A, host state verified) and the
+  E0 power configuration is chosen as one whose limit is reproducible.
+- **Calibration noise floor:** calibration is repeated 3 times
+  (`--repeat 1..3`) and compared with `capdrift-e0 <cal1> --compare <cal2> <cal3>`;
+  the spread of the cost model across repeats is the floor below which a
+  capacity change is not interpreted.
+- **Every sent request is accounted for (added after LOG L013):** AIPerf runs
+  use `--benchmark-grace-period inf` with `--request-timeout-seconds 300`, so
+  every sent request ends as a completed or an error record. The analysis also
+  reads AIPerf's own sent count and counts any request without a record as a
+  failure (`attainment_over_sent`).
 - **Repeats:** at least 3 per configuration for E0c to E0e, in rotated order
   across days, so that order and room temperature do not line up with conditions.
 - **Model:** `meta-llama/Llama-3.1-8B-Instruct` (the MLPerf model). If access is

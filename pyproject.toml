@@ -29,6 +29,9 @@ capdrift-telemetry = "capdrift.telemetry:main"
 capdrift-disturb = "capdrift.disturb:main"
 capdrift-run = "capdrift.runner:main"
 capdrift-e0 = "capdrift.analysis.e0:main"
+capdrift-hoststate = "capdrift.hoststate:main"
+capdrift-power = "capdrift.analysis.power:main"
+capdrift-power-repro = "capdrift.power_protocol:main"
 
 [build-system]
 requires = ["hatchling"]

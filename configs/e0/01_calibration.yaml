@@ -11,7 +11,7 @@ vllm:
   args: [--max-model-len, 8192, --gpu-memory-utilization, 0.80, --max-num-seqs, 128]
 telemetry: {interval_ms: 50}
 aiperf:
-  common_args: [--endpoint-type, chat, --streaming, --benchmark-grace-period, 30,
+  common_args: [--endpoint-type, chat, --streaming, --benchmark-grace-period, inf, --request-timeout-seconds, 300,
                 --benchmark-duration, 45, --export-level, records]
   phases:
     - {name: decode_c1,   args: [--concurrency, 1,   --synthetic-input-tokens-mean, 128,  --output-tokens-mean, 256]}

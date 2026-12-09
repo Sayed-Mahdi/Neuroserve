@@ -11,5 +11,5 @@ telemetry: {interval_ms: 50}
 aiperf:
   args: [--endpoint-type, chat, --streaming,
          --synthetic-input-tokens-mean, 256, --output-tokens-mean, 512,
-         --concurrency, 64, --benchmark-duration, 2700, --benchmark-grace-period, 60,
+         --concurrency, 64, --benchmark-duration, 2700, --benchmark-grace-period, inf, --request-timeout-seconds, 300,
          --slice-duration, 10, --export-level, records]

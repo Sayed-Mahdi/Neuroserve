@@ -13,6 +13,6 @@ aiperf:
   args: [--endpoint-type, chat, --streaming, --tokenizer, ${TOKENIZER_DIR},
          --synthetic-input-tokens-mean, 200, --output-tokens-mean, 64,
          --request-rate, 20, --arrival-pattern, poisson,
-         --benchmark-duration, 120, --benchmark-grace-period, 30,
+         --benchmark-duration, 120, --benchmark-grace-period, inf, --request-timeout-seconds, 60,
          --goodput, "time_to_first_token:200 inter_token_latency:40",
          --slice-duration, 5, --export-level, records]

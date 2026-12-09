@@ -1,0 +1,138 @@
+"""Power-limit characterisation, host-state verification and the stability gate."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from capdrift import hoststate
+from capdrift.analysis import power
+from capdrift.analysis.e0 import power_stability
+
+T0 = 1_765_320_000.0
+
+
+def synth_probe(d: Path, t_change: float | None = 80.0, before: float = 35.0, after: float = 120.0,
+                dt: float = 0.05, duration: float = 145.0, load_at: float = 20.0) -> Path:  # fmt: skip
+    """Idle, then load; the enforced limit steps at t_change; clocks/power follow in ~1 s."""
+    d.mkdir(parents=True)
+    t = np.arange(0, duration, dt)
+    lim = np.where((t_change is not None) & (t >= (t_change or 0)), after, before)
+    load = t >= load_at
+    ramp = np.clip((t - (t_change or 1e9)) / 1.0, 0, 1)  # 1 s response
+    power_w = np.where(load, before + (after - before) * ramp, 10.0)
+    sm = np.where(load, 530 + (1880 - 530) * ramp, 200)
+    mask = np.where(load, 0x4, 0x1)
+    with open(d / "telemetry.jsonl", "w") as f:
+        f.write(json.dumps({"type": "header", "name": "GPU", "power_limit_default_w": 95.0}) + "\n")
+        for i in range(len(t)):
+            f.write(json.dumps({"type": "sample", "t_wall": T0 + t[i], "t_mono": t[i],
+                                "power_w": float(power_w[i]), "power_limit_w": float(lim[i]),
+                                "sm_clock_mhz": float(sm[i]), "mem_clock_mhz": 810.0, "temp_c": 40.0,
+                                "throttle_mask": int(mask[i]), "pstate": 0 if load[i] else 8,
+                                "util_gpu_pct": 100 if load[i] else 0}) + "\n")  # fmt: skip
+    (d / "load.jsonl").write_text(json.dumps({"type": "header", "t_wall_start": T0 + load_at}) + "\n")
+    (d / "summary.json").write_text(json.dumps({"label": "ac_balanced"}))
+    return d
+
+
+def test_limit_change_is_located_within_one_sample(tmp_path):
+    tr = power.load_trace(synth_probe(tmp_path / "p"))
+    res = power.analyse_trace(tr)
+    (c,) = res["limit_changes"]
+    assert (c["before"], c["after"]) == (35.0, 120.0)
+    assert c["t_before"] < 80.0 <= c["t_after"] and c["timing_uncertainty_s"] <= 0.051
+    assert abs(c["s_since_load_start"] - 60.0) < 0.06
+    assert 0.8 <= c["response_s"]["sm_clock_mhz"] <= 1.0  # 90 % of a 1 s linear ramp
+    assert c["before_window"]["frac_at_limit"] == 1.0  # power was pinned at the old cap
+    assert res["load_start_s"] == 20.0
+
+
+def test_events_before_change_include_throttle_and_pstate_transitions(tmp_path):
+    tr = power.load_trace(synth_probe(tmp_path / "p", t_change=25.0))
+    (c,) = power.analyse_trace(tr)["limit_changes"]
+    sigs = {e["signal"] for e in c["events_before"]}
+    assert sigs == {"throttle_mask", "pstate"}  # the idle→load switch at t = 20 s
+
+
+def test_chronology_flags_a_change_that_persists_into_the_next_trace(tmp_path):
+    a = synth_probe(tmp_path / "a", t_change=None, before=35.0)
+    b = synth_probe(tmp_path / "b", t_change=None, before=120.0)
+    # trace b starts 160 s after trace a
+    rows = [json.loads(x) for x in (b / "telemetry.jsonl").read_text().splitlines()]
+    with open(b / "telemetry.jsonl", "w") as f:
+        for r in rows:
+            if "t_wall" in r:
+                r["t_wall"] += 160
+            f.write(json.dumps(r) + "\n")
+    res = [power.analyse_trace(power.load_trace(x)) for x in (a, b)]
+    chron = power.chronology(res)
+    assert chron[1]["limit_changed_between_traces"] is True
+    assert 10 < chron[1]["gap_from_previous_s"] < 20
+
+
+def test_host_state_derivation_and_mismatch():
+    raw = {"power_line_status": "Online", "overlay_ac": "ded574b5-45a0-4f42-8737-46345c09c238",
+           "overlay_dc": "961cc777-2547-4f9d-8174-7d86181b8a7a", "overlay_effective": None}  # fmt: skip
+    h = {"available": True, **hoststate.derive(raw)}
+    assert (h["power_source"], h["power_mode"], h["power_mode_from"]) == ("ac", "best_performance", "registry")
+    assert hoststate.check_declared({"power_source": "ac", "power_mode": "best-performance"}, h) == []
+    bad = hoststate.check_declared({"power_source": "battery", "power_mode": "balanced"}, h)
+    assert len(bad) == 2
+    # effective overlay wins over the registry value
+    h2 = hoststate.derive({**raw, "overlay_effective": "00000000-0000-0000-0000-000000000000"})
+    assert h2["power_mode"] == "balanced"
+    # unmeasured host: no claim either way
+    assert hoststate.check_declared({"power_source": "battery"}, {"available": False}) == []
+
+
+def test_parse_line_ignores_noise():
+    assert hoststate.parse_line("WARNING: something") is None
+    assert hoststate.parse_line('{"power_line_status": "Offline"}')["power_source"] == "battery"
+
+
+def test_power_stability_gate():
+    t = np.arange(0, 100, 0.05)
+    steady = pd.DataFrame({"t_wall": T0 + t, "power_limit_w": 70.0})
+    assert power_stability(steady)["stable"] is True
+    jump = steady.assign(power_limit_w=np.where(t >= 40, 120.0, 35.0))
+    s = power_stability(jump)
+    assert s["stable"] is False and s["limit_changes"] == 1
+    assert abs(s["first_change_s_into_run"] - 40) < 0.06
+    assert power_stability(pd.DataFrame())["stable"] is None
+
+
+def test_power_stability_uses_measured_host_state(tmp_path):
+    t = np.arange(0, 10, 0.05)
+    tel = pd.DataFrame({"t_wall": T0 + t, "power_limit_w": 70.0})
+    snaps = [{"available": True, "power_source": "ac", "power_mode": "balanced"},
+             {"available": True, "power_source": "battery", "power_mode": "balanced"}]  # fmt: skip
+    (tmp_path / "manifest.json").write_text(json.dumps({"host_state": {"snapshots": snaps, "mismatches": []}}))
+    assert power_stability(tel, tmp_path)["stable"] is False
+
+
+def test_protocol_analysis_measures_host_to_limit_lag(tmp_path):
+    """Host reports 'balanced' at t=100 s; NVML limit follows 7 s later; repeats are compared."""
+    from capdrift import power_protocol
+
+    d = synth_probe(tmp_path / "proto", t_change=107.0, duration=300.0, load_at=1e9)
+    host = [{"t_wall": T0 + t, "power_source": "ac",
+             "power_mode": "best_performance" if t < 100 else "balanced"} for t in range(0, 300, 2)]  # fmt: skip
+    (d / "host.jsonl").write_text("\n".join(json.dumps(h) for h in host) + "\n")
+    ev = [("prompt_shown", "01_A", 0), ("host_verified", "01_A", 2), ("idle_start", "01_A", 10),
+          ("load_start", "01_A", 20), ("load_end", "01_A", 60), ("cool_end", "01_A", 70),
+          ("prompt_shown", "02_B", 90), ("host_verified", "02_B", 101), ("idle_start", "02_B", 160),
+          ("load_start", "02_B", 170), ("load_end", "02_B", 280), ("cool_end", "02_B", 290)]  # fmt: skip
+    tgt = {"01_A": ["ac", "best_performance"], "02_B": ["ac", "balanced"]}
+    (d / "events.jsonl").write_text("\n".join(json.dumps({"event": e, "step": s, "t_wall": T0 + t,
+                                                          **({"target": tgt[s]} if e == "prompt_shown" else {})})
+                                              for e, s, t in ev) + "\n")  # fmt: skip
+    rep = power_protocol.analyse(d)
+    a, b = rep["steps"]
+    assert a["limit_load_w"]["median"] == 35.0 and b["limit_load_w"]["median"] == 120.0
+    assert b["host_reached_target_utc"] and abs(b["lag_host_to_limit_s"] - 7.0) < 0.1
+    assert b["limit_changes_in_step"][0]["s_after_prompt"] == 17.0
+    assert rep["load_limit_by_verified_target_w"]["('ac', 'balanced')"] == [120.0]

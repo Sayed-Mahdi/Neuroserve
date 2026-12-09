@@ -13,12 +13,18 @@ mkdir -p "$OUT"
 # shellcheck disable=SC1091
 source .venv/bin/activate
 nvidia-smi -q -d POWER,CLOCK,TEMPERATURE,PERFORMANCE > "$OUT/nvidia-smi-before.txt"
+# Measured Windows power source and power mode (the label above is only what you typed).
+capdrift-hoststate --once > "$OUT/host_before.json" || true
+capdrift-hoststate --out "$OUT/host.jsonl" --interval-s 2 --duration-s 150 &
+HPID=$!
 capdrift-telemetry --out "$OUT/telemetry.jsonl" --interval-ms 50 --duration-s 145 &
 TPID=$!
 sleep 20
 capdrift-disturb --mode preheat --duration-s 120 --out "$OUT/load.jsonl"
 wait $TPID
+kill $HPID 2>/dev/null || true; wait $HPID 2>/dev/null || true
 nvidia-smi -q -d POWER,CLOCK,TEMPERATURE,PERFORMANCE > "$OUT/nvidia-smi-after.txt"
+capdrift-hoststate --once > "$OUT/host_after.json" || true
 python - "$OUT" "$LABEL" <<'PY'
 import json, sys, statistics as st
 out, label = sys.argv[1], sys.argv[2]
@@ -36,6 +42,12 @@ for k in ("power_limit_w", "power_w", "sm_clock_mhz", "mem_clock_mhz", "temp_c")
                   "min": min((r[k] for r in load if r.get(k) is not None), default=None),
                   "max": max((r[k] for r in load if r.get(k) is not None), default=None)}
 summary["throttle_reasons"] = sorted({t for r in load for t in r.get("throttle", [])})
+for tag in ("before", "after"):
+    try:
+        h = json.load(open(f"{out}/host_{tag}.json"))
+        summary[f"host_{tag}"] = {k: h.get(k) for k in ("available", "power_source", "power_mode", "battery_percent")}
+    except Exception:
+        summary[f"host_{tag}"] = None
 json.dump(summary, open(f"{out}/summary.json", "w"), indent=2)
 print(json.dumps(summary, indent=2))
 PY

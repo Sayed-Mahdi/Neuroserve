@@ -123,3 +123,24 @@ def test_gain_is_measured_against_the_best_baseline():
     # gain is taken against whichever baseline is better.
     assert r["best_baseline"] in ("persistence", "reactive")
     assert r["telemetry_gain_vs_best_pct"] < 10
+
+
+def test_unrecorded_requests_count_as_failures(tmp_path):
+    """AIPerf drops requests cancelled at the end of a finite grace period from its export."""
+    import pandas as pd
+
+    from capdrift.analysis.e0 import aiperf_accounting, slo_impact
+
+    log = tmp_path / "aiperf" / "logs" / "aiperf.log"
+    log.parent.mkdir(parents=True)
+    log.write_text("x - NOTICE - Phase profiling (profiling) sending complete | sent=3,004, completed=1,680\n"
+                   "y - NOTICE - Phase profiling (profiling) complete | completed=2,143, cancelled=861, errors=1,823\n")
+    acc = aiperf_accounting(tmp_path)
+    assert acc == {"aiperf_logs": 1, "sent": 3004, "completed": 2143, "cancelled": 861}
+    req = pd.DataFrame({"t_start": [float(i) for i in range(2143)], "error": [False] * 320 + [True] * 1823,
+                        "ttft_ms": 10.0, "itl_ms": 5.0})
+    trace = pd.DataFrame({"t": [0.0], "s": [1.0]})
+    out, _ = slo_impact(req, trace, 2000, 100, acc)
+    assert out["attainment"] == 320 / 2143
+    assert out["unrecorded_counted_as_failures"] == 861
+    assert out["attainment_over_sent"] == 320 / 3004

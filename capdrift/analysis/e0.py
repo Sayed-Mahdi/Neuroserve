@@ -109,6 +109,34 @@ def load_requests(run: Path) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def aiperf_accounting(run: Path) -> dict[str, Any]:
+    """Requests AIPerf *sent*, from its own log, per AIPerf invocation.
+
+    With a finite --benchmark-grace-period, requests still in flight when the grace
+    period ends are cancelled and do not appear in profile_export.jsonl at all
+    (checked on the fake engine: 3004 sent, 2143 records; LOG L013). Those are the
+    latest, most delayed requests, so dropping them hides failures exactly where
+    capacity is short. They are counted here so the analysis can count them as failures.
+    """
+    import re
+
+    sent = completed = cancelled = 0
+    found = 0
+    for log in sorted((run / "aiperf").rglob("logs/aiperf.log")):
+        text = log.read_text(errors="replace")
+        m = re.findall(r"sending complete \| sent=([\d,]+)", text)
+        c = re.findall(r"\) complete \| completed=([\d,]+), cancelled=([\d,]+)", text)
+        if m:
+            found += 1
+            sent += int(m[-1].replace(",", ""))
+        if c:
+            completed += int(c[-1][0].replace(",", ""))
+            cancelled += int(c[-1][1].replace(",", ""))
+    if not found:
+        return {"note": "no AIPerf log with a sent count"}
+    return {"aiperf_logs": found, "sent": sent, "completed": completed, "cancelled": cancelled}
+
+
 # ---------- 1. capacity trace ----------
 
 
@@ -123,6 +151,39 @@ def design_matrix(steps: pd.DataFrame, names: list[str] | None = None):
         cols = [c for c, k in zip(cols, keep, strict=False) if k]
         X = X[:, keep]
     return X, cols
+
+
+def power_stability(tel: pd.DataFrame, run: Path | None = None, tol_w: float = 0.5) -> dict[str, Any]:
+    """Was the enforced power limit (and the measured host power state) constant during the run?
+
+    On the laptop the enforced limit has been seen at 35, 70 and 120 W, and once
+    changed mid-run (LOG L012). A run whose limit changed mixes two machines and
+    must not be used as a calibration reference.
+    """
+    out: dict[str, Any] = {"stable": None}
+    if tel is None or tel.empty or "power_limit_w" not in tel or tel["power_limit_w"].isna().all():
+        out["note"] = "no power-limit telemetry"
+        return out
+    lim = tel["power_limit_w"].dropna()
+    changes = int((lim.diff().abs() > tol_w).sum())
+    out.update({"limit_values_w": sorted({float(x) for x in lim.round(1)}), "limit_changes": changes})
+    if changes:
+        first = tel.loc[lim.index[(lim.diff().abs() > tol_w).to_numpy()][0], "t_wall"]
+        out["first_change_s_into_run"] = float(first - tel["t_wall"].iloc[0])
+    host = None
+    if run is not None and (run / "manifest.json").exists():
+        host = json.loads((run / "manifest.json").read_text()).get("host_state")
+    if host:
+        seen = {(h.get("power_source"), h.get("power_mode")) for h in host.get("snapshots", [])
+                if h.get("available")}  # fmt: skip
+        out["host_states_seen"] = sorted(map(str, seen))
+        out["host_mismatches"] = host.get("mismatches", [])
+        host_ok = len(seen) <= 1 and not host.get("mismatches")
+    else:
+        out["host_note"] = "host power state not measured for this run"
+        host_ok = True
+    out["stable"] = changes == 0 and host_ok
+    return out
 
 
 def calibrate(steps: pd.DataFrame, tel: pd.DataFrame | None = None) -> dict[str, Any]:
@@ -350,7 +411,8 @@ def clock_elasticity(steps: pd.DataFrame, tel: pd.DataFrame) -> dict[str, Any]:
 # ---------- 6. SLO impact ----------
 
 
-def slo_impact(req: pd.DataFrame, trace: pd.DataFrame, ttft_ms: float, itl_ms: float):
+def slo_impact(req: pd.DataFrame, trace: pd.DataFrame, ttft_ms: float, itl_ms: float,
+               accounting: dict[str, Any] | None = None):  # fmt: skip
     if req.empty:
         return {"note": "no AIPerf records"}
     r = req.copy()
@@ -368,6 +430,15 @@ def slo_impact(req: pd.DataFrame, trace: pd.DataFrame, ttft_ms: float, itl_ms: f
         "errors_counted_as_failures": int(r["error"].sum()),
         "attainment": float(r["met"].mean()),
     }
+    if accounting and "sent" in accounting:
+        missing = max(0, accounting["sent"] - len(r))
+        out["sent"] = accounting["sent"]
+        out["unrecorded_counted_as_failures"] = missing
+        # The headline number: every request sent, with unrecorded ones as failures.
+        out["attainment_over_sent"] = float(r["met"].sum() / max(accounting["sent"], len(r)))
+        if missing:
+            out["warning"] = (f"{missing} sent requests have no record (cancelled at the end of the grace "
+                              "period); the capacity-quartile breakdown below cannot include them")
     r = r.dropna(subset=["s"])
     if len(r) > 20 and r["s"].nunique() > 1:
         q = pd.qcut(r["s"].rank(method="first"), 4, labels=["q1_fastest", "q2", "q3", "q4_slowest"])
@@ -422,6 +493,31 @@ def plot(run: Path, df: pd.DataFrame, steps: pd.DataFrame, req: pd.DataFrame | N
     return files
 
 
+def versions() -> dict[str, str]:
+    """Versions of the analysis stack, stored with every result so a number can be reproduced."""
+    import platform
+    import subprocess
+
+    import matplotlib
+
+    sha = subprocess.run(["git", "-C", str(Path(__file__).resolve().parents[2]), "rev-parse", "HEAD"],
+                         capture_output=True, text=True).stdout.strip()  # fmt: skip
+    return {"python": platform.python_version(), "numpy": np.__version__, "pandas": pd.__version__,
+            "matplotlib": matplotlib.__version__, "capdrift_git": sha}  # fmt: skip
+
+
+def compare_calibrations(paths: list[Path]) -> dict[str, Any]:
+    """Run-to-run spread of the cost model across repeated calibration runs (noise floor)."""
+    cals = [load_reference(p) for p in paths]
+    out: dict[str, Any] = {"runs": [str(p) for p in paths], "beta_ms": {}}
+    for k in cals[0]["beta_ms"]:
+        v = np.array([c["beta_ms"][k] for c in cals])
+        out["beta_ms"][k] = {"values": v.tolist(), "cv": float(v.std(ddof=1) / abs(v.mean())) if len(v) > 1 else None}
+    out["residual_cv"] = [c["residual_cv"] for c in cals]
+    out["power_stable"] = [c.get("power_stability", {}).get("stable") for c in cals]
+    return out
+
+
 def load_reference(path: Path | None) -> dict | None:
     if path is None:
         return None
@@ -444,7 +540,7 @@ def analyze(
     tel = load_telemetry(run)
     df = bin_telemetry(tel, trace) if not tel.empty else trace.assign(bin=range(len(trace)))
     req = load_requests(run)
-    slo = slo_impact(req, trace, ttft_ms, itl_ms)
+    slo = slo_impact(req, trace, ttft_ms, itl_ms, aiperf_accounting(run))
     slo_summary, req_joined = slo if isinstance(slo, tuple) else (slo, None)
     summary = {
         "run": run.name,
@@ -455,6 +551,8 @@ def analyze(
         "lead_lag": lead_lag(df) if not tel.empty else {"note": "no telemetry"},
         "predictive_value": predictive_value(df),
         "clock_elasticity": clock_elasticity(steps, tel),
+        "power_stability": power_stability(tel, run),
+        "versions": versions(),
         "slo_impact": slo_summary,
     }
     figs = plot(run, df, steps, req_joined)
@@ -479,6 +577,8 @@ def render(s: dict[str, Any], figs: list[str]) -> str:
               json.dumps(s["lead_lag"], indent=2), "```", "",
               "## Added predictive value of telemetry over a reactive (EMA) predictor", "", "```",
               json.dumps(s["predictive_value"], indent=2), "```", "",
+              "## Power-state stability (a run with a changed limit mixes two machines)", "", "```",
+              json.dumps(s["power_stability"], indent=2), "```", "",
               "## Clock elasticity (H1b)", "", "```", json.dumps(s["clock_elasticity"], indent=2), "```", "",
               "## SLO impact (errors and rejections count as failures)", "", "```",
               json.dumps(s["slo_impact"], indent=2), "```", ""]  # fmt: skip
@@ -495,10 +595,25 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--reference", type=Path, help="calibration run dir or calibration.json")
     p.add_argument("--calibrate", action="store_true",
                    help="fit the cost model on this run (assumes stable capacity) and stop")  # fmt: skip
+    p.add_argument("--allow-unstable-power", action="store_true",
+                   help="calibrate even if the power limit or host power state changed (not for E0)")  # fmt: skip
+    p.add_argument("--compare", type=Path, nargs="+", metavar="CAL_RUN",
+                   help="compare the cost model of repeated calibration runs (noise floor) and stop")  # fmt: skip
     a = p.parse_args(argv)
+    if a.compare:
+        print(json.dumps(compare_calibrations([a.run, *a.compare]), indent=2))
+        return
     if a.calibrate:
         (a.run / "analysis").mkdir(exist_ok=True)
-        cal = calibrate(load_steps(a.run), load_telemetry(a.run))
+        tel = load_telemetry(a.run)
+        stab = power_stability(tel, a.run)
+        if stab["stable"] is False and not a.allow_unstable_power:
+            print(json.dumps(stab, indent=2))
+            raise SystemExit("power state changed during the calibration run: repeat it in a "
+                             "verified, stable power configuration (or --allow-unstable-power)")
+        cal = calibrate(load_steps(a.run), tel)
+        cal["power_stability"] = stab
+        cal["versions"] = versions()
         (a.run / "analysis" / "calibration.json").write_text(json.dumps(cal, indent=2))
         print(json.dumps(cal, indent=2))
         return

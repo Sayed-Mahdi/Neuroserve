@@ -30,6 +30,8 @@ from typing import Any
 
 import yaml
 
+from capdrift import hoststate
+
 REQUIRED_CONDITIONS = ("power_source", "power_mode", "ambient_note")
 REPO = Path(__file__).resolve().parents[1]
 
@@ -148,6 +150,7 @@ def run(
     runs_root: Path,
     dry_run: bool = False,
     variables: dict[str, str] | None = None,
+    allow_condition_mismatch: bool = False,
 ) -> Path:
     text = render_config(cfg_path.read_text(), variables or {})
     cfg = yaml.safe_load(text)
@@ -156,6 +159,13 @@ def run(
         raise SystemExit(
             f"config 'conditions' must record {missing}: they decide whether runs are comparable"
         )
+    fake = cfg.get("engine", "vllm") == "fake"
+    # Measure the host power state instead of trusting the typed conditions (LOG L012).
+    host0 = hoststate.snapshot() if not dry_run else {"available": False, "reason": "dry run"}
+    mismatches = hoststate.check_declared(cfg["conditions"], host0)
+    if mismatches and not fake and not allow_condition_mismatch:
+        raise SystemExit("declared conditions do not match the host:\n  " + "\n  ".join(mismatches)
+                         + "\nfix the setting or the --var, or pass --allow-condition-mismatch")
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
     run_dir = runs_root / f"{stamp}_{cfg['name']}_r{repeat}"
     run_dir.mkdir(parents=True)
@@ -168,6 +178,8 @@ def run(
         "variables": variables or {},
         "conditions": cfg["conditions"],
         "env": capture_environment(run_dir, repo),
+        "host_state": {"snapshots": [host0], "mismatches": mismatches,
+                       "mismatch_allowed": bool(mismatches and (fake or allow_condition_mismatch))},
         "events": [],
     }
 
@@ -176,7 +188,6 @@ def run(
 
     port = int(cfg["vllm"].get("port", 8000))
     seed = int(cfg.get("seed_base", 0)) + repeat
-    fake = cfg.get("engine", "vllm") == "fake"
     if fake:  # pipeline test without a GPU; see capdrift/fake_engine.py
         vllm_cmd = [sys.executable, "-m", "capdrift.fake_engine", "--port", str(port),
                     *map(str, cfg["vllm"].get("args", []))]  # fmt: skip
@@ -223,6 +234,8 @@ def run(
         env["CAPDRIFT_FAKE_TELEMETRY"] = str(run_dir / "telemetry.jsonl")
     telem = vllm = disturb = None
     status = "failed"
+    poller = hoststate.Poller(run_dir / "host.jsonl", interval_s=5.0)
+    manifest["host_state"]["polling"] = host0.get("available", False) and poller.start()
     try:
         if not fake:
             telem = subprocess.Popen(telem_cmd)
@@ -270,6 +283,12 @@ def run(
             "vllm": stop(vllm),
             "telemetry": stop(telem),
         }
+        manifest["host_state"]["poll_records"] = poller.stop()
+        host1 = hoststate.snapshot()
+        manifest["host_state"]["snapshots"].append(host1)
+        late = hoststate.check_declared(cfg["conditions"], host1)
+        if late:
+            manifest["host_state"]["mismatches"] += [f"at end: {m}" for m in late]
         manifest["status"] = status
         event("run_end")
         (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
@@ -286,9 +305,11 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--dry-run", action="store_true", help="write the manifest and print commands")
     p.add_argument("--var", action="append", default=[], metavar="NAME=VALUE",
                    help="fill a ${NAME} placeholder in the config; repeatable")  # fmt: skip
+    p.add_argument("--allow-condition-mismatch", action="store_true",
+                   help="run even if the measured host power state differs from the declared one")  # fmt: skip
     a = p.parse_args(argv)
     variables = dict(v.split("=", 1) for v in a.var)
-    run(a.config, a.repeat, a.runs_root, a.dry_run, variables)
+    run(a.config, a.repeat, a.runs_root, a.dry_run, variables, a.allow_condition_mismatch)
 
 
 if __name__ == "__main__":

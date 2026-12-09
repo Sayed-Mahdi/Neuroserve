@@ -147,3 +147,113 @@ mode / power source, read-only. Motivation: L009 showed an enforced 70 W cap
 (default 95 W, range 5–175 W). If the cap depends on mode or source, capacity
 has a discrete, external, scheduler-invisible component, and every E0 run must
 fix the mode.
+
+### L012 · 2026-12-09 · observation (hardware characterisation, not an inference result)
+Three runs of `scripts/power_probe.sh` on the laptop, back to back (summaries
+pasted by the user; **raw traces are on the laptop**, `power_probe/`, not yet in
+the repository, so this entry rests on the printed summaries only). Each probe:
+20 s idle, 120 s fp16 matmul load; summary windows are the first and last ~20 s
+of the load window (t > 25 s), which may include torch start-up.
+
+| start (UTC) | label typed by user | enforced limit, first→last (W) | power median, last 20 s | SM clock, first→last (MHz) | mem clock, last (MHz) | temp (°C) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 22:24 (Phase 0 NVML check) | ac, best performance | 70 | 69.8 | median 1425 | n/a | 34→41 |
+| 22:41:28 | ac_best-performance | 35 → 35 | 35.0 | 555 → 532 | 810 | 38→40 |
+| 22:44:03 | ac_balanced | **35 → 120** | 119.7 (max 140.4) | 532 → 1882 | 9001 (max 11001) | 39→53 |
+| 22:46:44 | battery_balanced | 120 → 120 | 119.8 | 1875 → 1860 | 9001 | 55→61 |
+
+Throttle reason in all three: `sw_power_cap` only (no thermal reasons).
+
+**What these data show:**
+- The enforced power limit of this GPU, under the same load, was 70, 35 and
+  120 W within ~25 minutes, without any change made through NVML. In the 35 W
+  state the SM clock was ~17 % of its maximum (532 of 3090 MHz) and memory ran
+  at 810 MHz; at 120 W, 1882 and 9001 MHz. This is a ~3.5× change in available
+  clock from a setting outside the GPU.
+- The 35 → 120 W change happened **during** the "ac_balanced" load, at some time
+  between the first and last 20-s summary windows (≈ 45 to 125 s into the
+  trace). The exact time, its duration and the preceding signals need the raw
+  trace (`capdrift-power`, below).
+- The 120 W state then persisted into the next probe.
+
+**What they do not show (labels are unverified):**
+- The labels are what was typed, not measured. The probes started 5 to 15 s
+  after the previous one ended (from directory timestamps and the ~150 s probe
+  length), which is short for changing the power mode, and shorter still for
+  unplugging the charger and changing the mode. The terminal paste also shows
+  the next command typed while the "battery" probe ran.
+- A sustained 120 W GPU draw on battery is unusual for laptops, whose firmware
+  usually caps the dGPU on DC power. Together with the timing, the
+  "battery_balanced" label is doubtful; the laptop may still have been on AC.
+- "Best performance → 35 W, balanced → 120 W" is **not** supported as a causal
+  statement: the sequence is monotone in time (70 → 35 → 120, then persisting),
+  so mode, time, order, temperature and any delayed policy change are confounded.
+
+**Candidate explanations (hypotheses, none tested):** (a) an OEM/vendor
+controller (vendor-app performance profile, NVIDIA Dynamic Boost/Platform
+Controllers) sets the dGPU limit, independently of or with a delay after the
+Windows power mode; (b) a Windows mode change applied with a lag of tens of
+seconds; (c) a policy reacting to load or temperature (35 W at 38–40 °C does not
+look thermal). Next step: verify the host state and repeat in counterbalanced
+order (L014).
+
+**Consequence for E0:** the enforced limit is a discrete, external
+capacity setting that can change mid-run. Until it is characterised, it is a
+**confound** for calibration, not a finding about scheduling. It is recorded here
+as a hardware observation only; no claim about inference performance or SLOs
+follows from it.
+
+### L013 · 2026-12-09 · failed assumption (measurement): AIPerf drops in-flight requests at the end
+Open item from the progress report ("does AIPerf record requests unfinished at
+the end?"), tested on the fake engine (overloaded: Poisson 150 req/s for 20 s,
+`--benchmark-grace-period 3`, `--request-timeout-seconds 8`):
+AIPerf **sent 3004** requests; `profile_export.jsonl` held **2143** (320 ok, 1823
+timeout errors). The **861 requests still in flight when the grace period ended
+were cancelled and have no record at all**. They were all issued in the last
+~6 s of the window, i.e. they are the most-delayed requests. AIPerf's own
+summary reports `request_count` 320 and `error_request_count` 1823; the 861 are
+only visible in its log (`sent=3,004 … cancelled=861`).
+Impact: with the previous configs (grace 30–60 s), a run that falls behind near
+saturation would have under-counted failures exactly where capacity is short,
+biasing E0c–E0e towards better attainment.
+**Fix:** (1) all E0 configs now use `--benchmark-grace-period inf` with
+`--request-timeout-seconds 300` (fake configs: 60). Re-test with `inf`: 3004 sent,
+**3004 records**. (2) `capdrift/analysis/e0.py:aiperf_accounting` reads AIPerf's
+sent count from its log, and `slo_impact` reports `attainment_over_sent`, which
+counts any unrecorded request as a failure, plus a warning. Test
+`test_unrecorded_requests_count_as_failures`.
+Side observation: the fake engine does not abort a sequence when the client
+disconnects, so a second run against the same engine inherits the backlog (the
+`inf` re-test had 3004 errors for that reason). Real vLLM aborts on disconnect;
+the runner starts a fresh engine per run, so runs are not affected.
+
+### L014 · 2026-12-09 · method change: measured run conditions, power-stability gate, repro protocol
+In response to L012:
+- `capdrift/hoststate.py` (`capdrift-hoststate`): reads from WSL, through
+  `powershell.exe`, the Windows power source (`PowerLineStatus`), battery state,
+  the Windows 11 power-mode overlay (registry AC/DC values and the effective
+  overlay from `PowerGetEffectiveOverlayScheme`), the active plan, and, once, the
+  maker/model, video controllers and NVIDIA/OEM services and devices. Read-only.
+  The overlay-GUID-to-name table should be checked once against the Settings app.
+- The runner records host state before, during (5 s) and after each run and
+  **refuses to start if the declared conditions do not match**
+  (`--allow-condition-mismatch` to override; recorded in the manifest).
+- `capdrift-e0`: new `power_stability` section in every analysis; `--calibrate`
+  **refuses** a run whose enforced limit or host state changed.
+- `capdrift/analysis/power.py` (`capdrift-power`): per trace, every enforced-limit
+  change with UTC time bracketed by adjacent samples, time since load start,
+  hardware response time (90 % of the new power/clock level), throttle and
+  P-state events and signal medians in the 10 s before and after, host state
+  around it, and a chronology across traces.
+- `capdrift/power_protocol.py` (`capdrift-power-repro`): one continuous
+  recording; an "as found" step, then A B B A (AC best performance / AC
+  balanced), each step started only after the host *reports* the requested
+  state; 60 s settle; load; optional battery step; a 10-minute soak with nothing
+  touched. Reports the limit per verified state, whether repeats agree, and the
+  lag from the host's mode change to the NVML limit change.
+- `scripts/power_probe.sh` now saves host state before/after and every 2 s.
+- Analysis outputs now carry library versions and the git SHA; `capdrift-e0
+  <cal1> --compare <cal2> <cal3>` gives the run-to-run spread of the cost model
+  (calibration noise floor).
+Tests: 24 pass (8 new for power/host state, 1 for request accounting). None of
+these tools has yet run on the laptop.
