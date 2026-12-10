@@ -1,0 +1,43 @@
+{
+  "available": true,
+  "t_wall": 1796858867.3060126,
+  "query_s": 2.46,
+  "power_line_status": "Offline",
+  "battery_charge_status": "High",
+  "battery_percent": 84.0,
+  "overlay_ac": "ded574b5-45a0-4f42-8737-46345c09c238",
+  "overlay_dc": null,
+  "overlay_effective": "00000000-0000-0000-0000-000000000000",
+  "overlay_actual": "00000000-0000-0000-0000-000000000000",
+  "active_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "static": {
+    "manufacturer": "Alienware",
+    "model": "Alienware 18 Area-51 AA18250",
+    "video_controllers": [
+      "NVIDIA GeForce RTX 5090 Laptop GPU | driver 32.0.16.1088",
+      "Intel(R) Graphics | driver 32.0.101.8991"
+    ],
+    "services": [
+      "Alienware SupportAssist Remediation [Running]",
+      "Alienware Client Management Service [Running]",
+      "Dell Connected Service Delivery [Running]",
+      "Dell TechHub [Running]",
+      "NVIDIA FrameView SDK service [Stopped]",
+      "NVIDIA LocalSystem Container [Running]",
+      "NVIDIA Display Container LS [Running]",
+      "Performance Counter DLL Host [Stopped]",
+      "Performance Logs & Alerts [Stopped]",
+      "Dell SupportAssist [Running]",
+      "WMI Performance Adapter [Stopped]"
+    ],
+    "devices": [
+      "NVIDIA GeForce RTX 5090 Laptop GPU [OK]",
+      "NVIDIA Virtual Audio Device (Wave Extensible) (WDM) [OK]",
+      "NVIDIA Platform Controllers and Framework [OK]",
+      "NVIDIA High Definition Audio [OK]"
+    ]
+  },
+  "power_source": "battery",
+  "power_mode": "balanced",
+  "power_mode_from": "effective"
+}

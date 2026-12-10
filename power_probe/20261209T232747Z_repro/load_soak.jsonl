@@ -1,0 +1,2 @@
+{"type": "header", "t_wall_start": 1796860175.8494997, "args": {"mode": "preheat", "duration_s": 600.0, "out": "power_probe/20261209T232747Z_repro/load_soak.jsonl", "size": 4096, "duty": 1.0, "period_s": 120.0, "on_s": 30.0, "offset_s": 60.0, "mean_on_s": 30.0, "mean_off_s": 90.0, "seed": 0, "dry_run": false}, "predictable": true, "schedule": [[0.0, 600.0]]}
+{"type": "end", "t_wall": 1796860777.5094302, "stopped_early": false}

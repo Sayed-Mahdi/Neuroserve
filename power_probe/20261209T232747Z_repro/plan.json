@@ -1,0 +1,49 @@
+{
+  "args": {
+    "out": "None",
+    "order": "ABBA",
+    "battery": "False",
+    "settle_s": "60.0",
+    "idle_s": "20.0",
+    "load_s": "120.0",
+    "cool_s": "20.0",
+    "soak_s": "600.0",
+    "host_interval_s": "2.0",
+    "verify_timeout_s": "90.0",
+    "analyse": "None"
+  },
+  "plan": [
+    [
+      "as_found",
+      null
+    ],
+    [
+      "01_A",
+      [
+        "ac",
+        "best_performance"
+      ]
+    ],
+    [
+      "02_B",
+      [
+        "ac",
+        "balanced"
+      ]
+    ],
+    [
+      "03_B",
+      [
+        "ac",
+        "balanced"
+      ]
+    ],
+    [
+      "04_A",
+      [
+        "ac",
+        "best_performance"
+      ]
+    ]
+  ]
+}

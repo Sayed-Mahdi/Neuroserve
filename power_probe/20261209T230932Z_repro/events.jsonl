@@ -1,0 +1,10 @@
+{"event": "recording_started", "t_wall": 1796857773.083727, "host": ["ac", "balanced"]}
+{"event": "idle_start", "t_wall": 1796857773.1274216, "step": "as_found"}
+{"event": "load_start", "t_wall": 1796857793.1556783, "step": "as_found"}
+{"event": "load_end", "t_wall": 1796857914.4573667, "step": "as_found"}
+{"event": "cool_end", "t_wall": 1796857934.4575095, "step": "as_found"}
+{"event": "prompt_shown", "t_wall": 1796857934.5016146, "step": "01_A", "target": ["ac", "best_performance"]}
+{"event": "user_confirmed", "t_wall": 1796858119.3945968, "step": "01_A"}
+{"event": "host_not_verified", "t_wall": 1796858210.8642364, "step": "01_A", "target": ["ac", "best_performance"]}
+{"event": "interrupted", "t_wall": 1796858857.3709779}
+{"event": "recording_stopping", "t_wall": 1796858857.3711011}

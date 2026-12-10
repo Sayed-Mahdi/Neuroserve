@@ -1,0 +1,43 @@
+{"event": "recording_started", "t_wall": 1796858869.8365788, "host": ["battery", "balanced"]}
+{"event": "idle_start", "t_wall": 1796858869.9574063, "step": "as_found"}
+{"event": "load_start", "t_wall": 1796858889.9823549, "step": "as_found"}
+{"event": "load_end", "t_wall": 1796859012.073987, "step": "as_found"}
+{"event": "cool_end", "t_wall": 1796859032.10676, "step": "as_found"}
+{"event": "prompt_shown", "t_wall": 1796859032.2352512, "step": "01_A", "target": ["ac", "best_performance"]}
+{"event": "user_confirmed", "t_wall": 1796859058.1669214, "step": "01_A"}
+{"event": "host_verified", "t_wall": 1796859113.9446099, "step": "01_A", "source": "ac", "mode": "best_performance", "overlay": "ded574b5-45a0-4f42-8737-46345c09c238"}
+{"event": "settle_start", "t_wall": 1796859113.944689, "step": "01_A"}
+{"event": "idle_start", "t_wall": 1796859174.0139375, "step": "01_A"}
+{"event": "load_start", "t_wall": 1796859194.0140827, "step": "01_A"}
+{"event": "load_end", "t_wall": 1796859315.3221765, "step": "01_A"}
+{"event": "cool_end", "t_wall": 1796859335.36319, "step": "01_A"}
+{"event": "prompt_shown", "t_wall": 1796859335.4046185, "step": "02_B", "target": ["ac", "balanced"]}
+{"event": "user_confirmed", "t_wall": 1796859393.5454605, "step": "02_B"}
+{"event": "host_verified", "t_wall": 1796859394.3011317, "step": "02_B", "source": "ac", "mode": "balanced", "overlay": "00000000-0000-0000-0000-000000000000"}
+{"event": "settle_start", "t_wall": 1796859394.3012116, "step": "02_B"}
+{"event": "idle_start", "t_wall": 1796859454.42345, "step": "02_B"}
+{"event": "load_start", "t_wall": 1796859474.464355, "step": "02_B"}
+{"event": "load_end", "t_wall": 1796859595.7672737, "step": "02_B"}
+{"event": "cool_end", "t_wall": 1796859615.7675962, "step": "02_B"}
+{"event": "prompt_shown", "t_wall": 1796859615.8180563, "step": "03_B", "target": ["ac", "balanced"]}
+{"event": "user_confirmed", "t_wall": 1796859648.423147, "step": "03_B"}
+{"event": "host_verified", "t_wall": 1796859649.1818771, "step": "03_B", "source": "ac", "mode": "balanced", "overlay": "00000000-0000-0000-0000-000000000000"}
+{"event": "settle_start", "t_wall": 1796859649.1819487, "step": "03_B"}
+{"event": "idle_start", "t_wall": 1796859709.3015995, "step": "03_B"}
+{"event": "load_start", "t_wall": 1796859729.3393753, "step": "03_B"}
+{"event": "load_end", "t_wall": 1796859850.627481, "step": "03_B"}
+{"event": "cool_end", "t_wall": 1796859870.6653652, "step": "03_B"}
+{"event": "prompt_shown", "t_wall": 1796859870.7093189, "step": "04_A", "target": ["ac", "best_performance"]}
+{"event": "user_confirmed", "t_wall": 1796859933.6062236, "step": "04_A"}
+{"event": "host_verified", "t_wall": 1796859934.3066752, "step": "04_A", "source": "ac", "mode": "best_performance", "overlay": "ded574b5-45a0-4f42-8737-46345c09c238"}
+{"event": "settle_start", "t_wall": 1796859934.3067467, "step": "04_A"}
+{"event": "idle_start", "t_wall": 1796859994.4234061, "step": "04_A"}
+{"event": "load_start", "t_wall": 1796860014.4107232, "step": "04_A"}
+{"event": "load_end", "t_wall": 1796860135.7111044, "step": "04_A"}
+{"event": "cool_end", "t_wall": 1796860155.7115636, "step": "04_A"}
+{"event": "soak_note", "t_wall": 1796860155.7537239, "text": "nothing touched during the soak"}
+{"event": "idle_start", "t_wall": 1796860155.7925189, "step": "soak"}
+{"event": "load_start", "t_wall": 1796860175.8265524, "step": "soak"}
+{"event": "load_end", "t_wall": 1796860777.7608986, "step": "soak"}
+{"event": "cool_end", "t_wall": 1796860797.7982469, "step": "soak"}
+{"event": "recording_stopping", "t_wall": 1796860797.8515255}
