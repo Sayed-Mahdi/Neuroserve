@@ -96,13 +96,23 @@ def test_parse_line_ignores_noise():
 
 def test_power_stability_gate():
     t = np.arange(0, 100, 0.05)
-    steady = pd.DataFrame({"t_wall": T0 + t, "power_limit_w": 70.0})
+    steady = pd.DataFrame({"t_wall": T0 + t, "power_limit_w": 120.0})
     assert power_stability(steady)["stable"] is True
     jump = steady.assign(power_limit_w=np.where(t >= 40, 120.0, 35.0))
     s = power_stability(jump)
-    assert s["stable"] is False and s["limit_changes"] == 1
-    assert abs(s["first_change_s_into_run"] - 40) < 0.06
+    assert s["stable"] is False and s["same_regime"] is False
+    assert [r["ceiling_w"] for r in s["regimes"]] == [35.0, 120.0] and s["regimes"][1]["from_s"] == 40.0
     assert power_stability(pd.DataFrame())["stable"] is None
+
+
+def test_modulation_is_reported_but_only_rejects_calibration_when_large():
+    t = np.arange(0, 100, 0.05)
+    brief = pd.DataFrame({"t_wall": T0 + t, "power_limit_w": np.where((t > 50) & (t < 50.5), 110.0, 120.0)})
+    s = power_stability(brief)
+    assert s["same_regime"] and s["calibration_grade"] and 0 < s["frac_time_limit_below_ceiling"] < 0.01
+    long_dip = brief.assign(power_limit_w=np.where((t > 50) & (t < 52), 86.0, 120.0))
+    s = power_stability(long_dip)
+    assert s["same_regime"] is True and s["calibration_grade"] is False
 
 
 def test_power_stability_uses_measured_host_state(tmp_path):
@@ -141,9 +151,9 @@ def test_protocol_analysis_measures_host_to_limit_lag(tmp_path):
 def test_power_stability_flags_a_different_limit_than_the_reference():
     t = np.arange(0, 10, 0.05)
     tel = pd.DataFrame({"t_wall": T0 + t, "power_limit_w": 35.0})
-    ref = {"power_stability": {"limit_values_w": [120.0]}}
+    ref = {"power_stability": {"limit_ceiling_w": 120.0}}
     s = power_stability(tel, reference=ref)
-    assert s["stable"] is True and s["same_limit_as_reference"] is False and "warning" in s
+    assert s["stable"] is True and s["same_ceiling_as_reference"] is False and "warning" in s
 
 
 def test_battery_fraction_is_reported_as_percent():

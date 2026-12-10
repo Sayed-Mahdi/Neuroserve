@@ -305,3 +305,78 @@ So on one evening: 70 W (22:26) → 35 W (22:41–22:46:01) → 120 W (22:46:01 
 **Analysis change:** `power_stability` now also compares a run's enforced limit
 with its calibration reference's and warns if they differ; `battery_percent` is
 reported in percent (.NET returns a fraction).
+
+### L016 · 2026-12-10 · result (hardware characterisation): power source sets the regime; Windows power mode does not; the limit is modulated under sustained load
+Data: `power_probe/20261209T232747Z_repro/` (complete protocol: as found, A B B A,
+10-min soak; host state measured every 2 s) and `power_probe/20261209T230932Z_repro/`
+(first attempt, interrupted by the stdin bug fixed in a01201a; its as-found step
+and the unplug event are usable). Times UTC. Hardware characterisation only.
+
+**1. Windows power mode had no effect on the enforced limit (on AC).**
+Every step verified by the host (overlay GUIDs: best performance
+`ded574b5-…`, balanced `00000000-…`; confirmed against the Settings app):
+
+| step | verified host state | limit during idle | limit under load (p5 / p50 / p95) | SM p50 | mem p50 | temp p50 |
+| --- | --- | --- | --- | --- | --- | --- |
+| as found (run 1, 23:09) | AC, balanced | 120 | 120 / 120 / 120 | 1860 | 9001 | 60 |
+| as found (run 2, 23:28) | **battery**, balanced | 70 | 70 / 70 / 70 | 1425 | 9001 | 49 |
+| 01 A | AC, best performance | 120 | 120 / 120 / 120 | 1852 | 9001 | 60 |
+| 02 B | AC, balanced | 120 | 120 / 120 / 120 | 1852 | 9001 | 62 |
+| 03 B | AC, balanced | 120 | 120 / 120 / 120 | 1852 | 9001 | 62 |
+| 04 A | AC, best performance | 120 | 116 / 120 / 120 | 1845 | 9001 | 65 |
+| soak (nothing touched) | AC, best performance | 120 | 100 / 120 / 120 | 1822 | 9001 | 74 |
+
+Balanced and best performance give the same 120 W ceiling, in both orders and
+in both repeats. Switching mode on AC (23:36:13, 23:45:28) changed nothing at the
+time of the switch.
+
+**2. Power source switches the regime within the host-sampling interval.**
+- Unplug (run 1): NVML limit 120 → 70 W (with a 50 ms dip to 55 W) at
+  23:26:19.7; the host first reported battery at 23:26:21.4 (2 s polling).
+- Plug in (run 2): 70 → 120 W in two steps between 23:31:52.48 and 23:31:52.73;
+  host first reported AC at 23:31:52.62. Two brief 120 → 95 W blips followed
+  (23:32:03, 23:32:14), then 120 W held.
+So the ceiling follows the power source within ≲ 2 s (bounded by host polling),
+in ≤ 0.25 s steps, like the 35 → 55 → 95 → 120 W staircase of L015.
+
+**3. Revised reading of L012/L015 (still a hypothesis, to confirm with the user):**
+the Phase 0 check (70 W, typed "ac") matches the battery regime measured here, and
+the 22:46:01 staircase to 120 W matches a plug-in event. The earlier labels were
+typed, not measured (L012), and Settings showed that "best performance" had in
+fact never been selected for AC before today's protocol. **The 35 W state was
+not reproduced** today: battery gave 70 W at 79–85 % charge. Its cause is open
+(candidates: battery at lower charge — it was ≈ 55 % at 23:09 and lower before;
+an adapter/charging state; an Alienware Command Center mode). Not claimed.
+
+**4. On AC the limit is modulated below the 120 W ceiling under sustained load.**
+Steps 01–03 (cool start, ≤ 65 °C): limit at 120 W 100 % of the time. Step 04
+(started warmer, 65–69 °C): below the ceiling 9.8 % of the time (dips to 110.6
+W). Soak (10 min, 67–77 °C, nothing touched): episodes from 23:48 onwards, growing
+with temperature; deepest at 23:57:30–23:58:11, 120 → 85 W held ~6 s, then a
+~30 s ramp back to 120 W; below ceiling 9.8 % of the soak. Throughout, the only
+throttle reason was `sw_power_cap` — **no thermal reason is reported**, so this
+capacity loss is visible to NVML only through the enforced limit itself. In the
+first run the limit also dipped to ~101 W while the GPU was *idle* (23:16–23:18),
+while the user was operating Windows Settings; consistent with a CPU/GPU shared
+power budget (Dynamic Boost, device present per L015), not tested.
+
+**Relevance (a hypothesis-generating observation, not a result):** on this machine
+there are two distinct mechanisms. (a) Discrete regimes set by power source
+(70 vs 120 W, earlier 35 W) — an experimental confound to control. (b) Continuous
+platform modulation of the enforced limit under sustained heat and possibly CPU
+load, with no thermal throttle flag — a candidate source of the natural capacity
+drift H1 is about, and the enforced limit is an observable that may *lead* clock
+changes. Whether it changes vLLM step time or SLOs is untested.
+
+**Method changes:**
+- `power_stability` rewritten: separates **regime changes** (ceiling moves by
+  > 5 W across 10-s windows, or host state changes) from **modulation** below
+  the ceiling (fraction of time > 2 W below). Calibration requires one regime
+  and ≤ 1 % modulation; analyses report both. Applied to this protocol: 01–03
+  calibration-grade; 04 and soak not (modulation 9.8 %; the soak's 6-s 85 W
+  plateau also registers as a separate regime). Reference comparison now uses
+  the ceiling.
+- **E0 power configuration chosen:** AC, Windows power mode **balanced** (same
+  ceiling as best performance, and the Windows default the machine returns to),
+  battery ≥ 95 %, cool start (≤ 45 °C). Calibration is short enough (≈ 6 min)
+  to stay in the unmodulated range seen in steps 01–03; the gate checks this.

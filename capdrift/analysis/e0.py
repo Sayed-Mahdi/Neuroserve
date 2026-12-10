@@ -153,24 +153,42 @@ def design_matrix(steps: pd.DataFrame, names: list[str] | None = None):
     return X, cols
 
 
-def power_stability(tel: pd.DataFrame, run: Path | None = None, tol_w: float = 0.5,
-                    reference: dict | None = None) -> dict[str, Any]:  # fmt: skip
-    """Was the enforced power limit (and the measured host power state) constant during the run?
+def power_stability(tel: pd.DataFrame, run: Path | None = None, reference: dict | None = None,
+                    window_s: float = 10.0, max_below_frac: float = 0.01) -> dict[str, Any]:  # fmt: skip
+    """Was the machine the same machine for the whole run?
 
-    On the laptop the enforced limit has been seen at 35, 70 and 120 W, and once
-    changed mid-run (LOG L012). A run whose limit changed mixes two machines and
-    must not be used as a calibration reference.
+    Two kinds of change in the enforced power limit are distinguished (LOG L016):
+    - a **regime change**: the limit's ceiling moves (35, 70, 120 W on the laptop,
+      with power source; seen within ~0.25 s of plugging in or unplugging). The run
+      mixes two machines: never a calibration reference.
+    - **modulation** below the ceiling: the platform lowers the limit for seconds
+      (to 85 W in a 10-minute soak, with nothing touched). This is capacity drift,
+      the thing E0 measures; it is reported, and a *calibration* run must have
+      almost none of it (`max_below_frac`).
     """
     out: dict[str, Any] = {"stable": None}
     if tel is None or tel.empty or "power_limit_w" not in tel or tel["power_limit_w"].isna().all():
         out["note"] = "no power-limit telemetry"
         return out
-    lim = tel["power_limit_w"].dropna()
-    changes = int((lim.diff().abs() > tol_w).sum())
-    out.update({"limit_values_w": sorted({float(x) for x in lim.round(1)}), "limit_changes": changes})
-    if changes:
-        first = tel.loc[lim.index[(lim.diff().abs() > tol_w).to_numpy()][0], "t_wall"]
-        out["first_change_s_into_run"] = float(first - tel["t_wall"].iloc[0])
+    t = tel.loc[tel["power_limit_w"].notna(), ["t_wall", "power_limit_w"]]
+    lim = t["power_limit_w"]
+    ceiling = float(lim.quantile(0.99))
+    # ceiling per window: a regime is a run of windows whose maximum limit agrees within 5 W
+    win = ((t["t_wall"] - t["t_wall"].iloc[0]) // window_s).astype(int)
+    wmax = lim.groupby(win).max().round(0)
+    regimes, cur = [], None
+    for w, v in wmax.items():
+        if cur is None or abs(v - cur["ceiling_w"]) > 5:
+            cur = {"ceiling_w": float(v), "from_s": float(w * window_s)}
+            regimes.append(cur)
+    below = float((lim < ceiling - 2.0).mean())
+    out.update({
+        "limit_ceiling_w": round(ceiling, 1),
+        "limit_min_w": round(float(lim.min()), 1),
+        "regimes": regimes,
+        "frac_time_limit_below_ceiling": round(below, 4),
+        "limit_changes": int((lim.diff().abs() > 0.5).sum()),
+    })  # fmt: skip
     host = None
     if run is not None and (run / "manifest.json").exists():
         host = json.loads((run / "manifest.json").read_text()).get("host_state")
@@ -183,14 +201,17 @@ def power_stability(tel: pd.DataFrame, run: Path | None = None, tol_w: float = 0
     else:
         out["host_note"] = "host power state not measured for this run"
         host_ok = True
-    out["stable"] = changes == 0 and host_ok
-    # A run analysed against a calibration taken at another enforced limit compares two machines.
-    ref_lims = ((reference or {}).get("power_stability") or {}).get("limit_values_w")
-    if ref_lims is not None:
-        out["reference_limit_values_w"] = ref_lims
-        out["same_limit_as_reference"] = ref_lims == out["limit_values_w"]
-        if not out["same_limit_as_reference"]:
-            out["warning"] = "enforced power limit differs from the calibration reference"
+    out["same_regime"] = len(regimes) == 1 and host_ok
+    out["calibration_grade"] = out["same_regime"] and below <= max_below_frac
+    out["stable"] = out["calibration_grade"]
+    # A run analysed against a calibration taken at another ceiling compares two machines.
+    ref = (reference or {}).get("power_stability") or {}
+    ref_ceiling = ref.get("limit_ceiling_w") or (max(ref["limit_values_w"]) if ref.get("limit_values_w") else None)
+    if ref_ceiling is not None:
+        out["reference_limit_ceiling_w"] = ref_ceiling
+        out["same_ceiling_as_reference"] = abs(ref_ceiling - ceiling) <= 1.0
+        if not out["same_ceiling_as_reference"]:
+            out["warning"] = "enforced power-limit ceiling differs from the calibration reference"
     return out
 
 
@@ -617,8 +638,9 @@ def main(argv: list[str] | None = None) -> None:
         stab = power_stability(tel, a.run)
         if stab["stable"] is False and not a.allow_unstable_power:
             print(json.dumps(stab, indent=2))
-            raise SystemExit("power state changed during the calibration run: repeat it in a "
-                             "verified, stable power configuration (or --allow-unstable-power)")
+            raise SystemExit("power regime changed, or the platform lowered the power limit for more "
+                             "than 1% of the calibration run: repeat it from a cool start in a verified "
+                             "configuration (or --allow-unstable-power)")
         cal = calibrate(load_steps(a.run), tel)
         cal["power_stability"] = stab
         cal["versions"] = versions()
