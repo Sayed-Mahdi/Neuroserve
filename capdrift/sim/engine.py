@@ -256,9 +256,19 @@ class Step:
 
 @dataclass
 class Engine:
+    """vLLM V1 engine model. Policy hooks (all optional; none = stock vLLM FCFS):
+    - admit(r, t, engine) -> bool, when a request reaches the engine (False: rejected);
+    - gate(r, t, engine, budget) -> "admit" | "wait" | "reject", for the request at the
+      head of the waiting queue each time vLLM would try to schedule it;
+    - observers: callables(step) run when a step's output is processed, i.e. what a
+      real scheduler can measure (the step's duration), one step late under async
+      scheduling."""
+
     cfg: EngineConfig
     capacity: Capacity
-    admit: Callable[[Request, float, Engine], bool] | None = None  # None: admit everything
+    admit: Callable[[Request, float, Engine], bool] | None = None
+    gate: Callable[[Request, float, Engine, int], str] | None = None
+    observers: list = field(default_factory=list)
     waiting: deque = field(default_factory=deque)
     running: list = field(default_factory=list)
     finished: list = field(default_factory=list)
@@ -269,6 +279,16 @@ class Engine:
     def __post_init__(self) -> None:
         self.kv = KVCache(self.cfg.kv_blocks, self.cfg.block_size)
         self.t_now = -math.inf
+        self.busy_until = -math.inf  # end of the step in flight
+        self.source: Source | None = None
+        self.forming: list = []
+        self.held = False
+
+    def _reject(self, r: Request, t: float) -> None:
+        r.rejected = True
+        self.rejected.append(r)
+        if self.source is not None:
+            self.source.on_finish(r, t)
 
     # ---- KV blocks ----
     def _need(self, r: Request, n: int) -> int:
@@ -299,6 +319,12 @@ class Engine:
             r.inflight += 1
         batch.append((r, n, before, samples))
 
+    def prefix_hit(self, r: Request) -> int:
+        """Tokens of r that the prefix cache would supply if it were admitted now."""
+        bs = self.cfg.block_size
+        found = self.kv.find(r.block_key(j, bs) for j in range(r.known // bs))
+        return min(len(found) * bs, r.known - 1) // bs * bs
+
     def _admit_waiting(self, r: Request, budget: int) -> int | None:
         """Prefix-cache lookup and allocation for a waiting request (vLLM: computed
         blocks, then allocate_slots). Returns the tokens to schedule, or None."""
@@ -322,6 +348,8 @@ class Engine:
     def schedule(self, t: float) -> list[tuple[Request, int, int, bool]]:
         budget = self.cfg.token_budget
         batch: list = []
+        self.forming = batch  # the batch being formed, for the gate
+        self.held = False  # the gate held the head of the queue back
         preempted = False
         i = 0
         while i < len(self.running) and budget > 0:
@@ -349,6 +377,15 @@ class Engine:
         if not preempted:
             while self.waiting and budget > 0 and len(self.running) < self.cfg.max_num_seqs:
                 r = self.waiting[0]
+                if self.gate is not None and r.sampled == 0:  # a preempted request goes back in
+                    d = self.gate(r, t, self, budget)
+                    if d == "reject":
+                        self.waiting.popleft()
+                        self._reject(r, t)
+                        continue
+                    if d == "wait":
+                        self.held = True
+                        break
                 n = self._admit_waiting(r, budget)
                 if n is None:
                     break
@@ -371,6 +408,7 @@ class Engine:
                 pairs += n * before
         el = self.capacity.step_ms(t, pt, dr, dkv, pairs) + self.cfg.step_gap_ms
         st = Step(t, el, batch, pt, dr, dkv, pairs)
+        self.busy_until = st.t_end
         self.step_log.append((t, el, pt, dr, dkv, pairs, len(self.running), len(self.waiting),
                               self.cfg.kv_blocks - self.kv.num_free))  # fmt: skip
         return st
@@ -394,19 +432,20 @@ class Engine:
                     self.waiting.remove(r)
                 self.finished.append(r)
                 source.on_finish(r, t + self.cfg.delta_out_ms / 1000.0)
+        for ob in self.observers:
+            ob(st)
 
     def _accept(self, source: Source, t: float) -> None:
         for r in source.pop_until(t):
             if self.admit is None or self.admit(r, t, self):
                 self.waiting.append(r)
             else:
-                r.rejected = True
-                self.rejected.append(r)
-                source.on_finish(r, r.t_arrive)
+                self._reject(r, r.t_arrive)
 
     def run(self, source: Source, max_steps: int = 50_000_000) -> Engine:
         """Serve `source` until it is exhausted and the engine is empty. Calling it again
         with another source continues with the same KV cache (phases back to back)."""
+        self.source = source
         t = source.next_time()
         if not math.isfinite(t):
             return self
@@ -420,14 +459,13 @@ class Engine:
                 if not batch:
                     if self.running:
                         continue  # this call only preempted; the next one schedules
-                    if self.waiting:  # does not fit even in an empty cache: reject
-                        r = self.waiting.popleft()
-                        r.rejected = True
-                        self.rejected.append(r)
-                        source.on_finish(r, t)
+                    if self.waiting and not self.held:  # cannot fit even in an empty cache
+                        self._reject(self.waiting.popleft(), t)
                         continue
                     ta = source.next_time()
                     if not math.isfinite(ta):
+                        while self.waiting:  # held back by the gate on an idle engine, for good
+                            self._reject(self.waiting.popleft(), t)
                         self.t_now = t
                         break
                     t = max(t, ta)
