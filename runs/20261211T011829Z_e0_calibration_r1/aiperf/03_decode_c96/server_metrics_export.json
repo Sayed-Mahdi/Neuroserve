@@ -1,0 +1,2024 @@
+{
+  "schema_version": "1.1",
+  "aiperf_version": "0.14.0",
+  "benchmark_id": "2ee653bbfa8b",
+  "summary": {
+    "endpoints_configured": [
+      "http://127.0.0.1:8000/metrics"
+    ],
+    "endpoints_successful": [
+      "http://127.0.0.1:8000/metrics"
+    ],
+    "start_time": "2026-12-10T20:22:39.625916",
+    "end_time": "2026-12-10T20:23:58.427608",
+    "endpoint_info": {
+      "http://127.0.0.1:8000/metrics": {
+        "total_fetches": 247,
+        "first_fetch_ns": 1796952158119968350,
+        "last_fetch_ns": 1796952240433159852,
+        "avg_fetch_latency_ms": 3.779368850202429,
+        "unique_updates": 237,
+        "first_update_ns": 1796952158119968350,
+        "last_update_ns": 1796952240332888620,
+        "duration_seconds": 82.21292027,
+        "avg_update_interval_ms": 348.35983165254237,
+        "median_update_interval_ms": 333.400014
+      }
+    },
+    "phase_time_ranges": {
+      "profiling": {
+        "start_ns": 1796952159625915689,
+        "end_ns": 1796952238427607787
+      }
+    }
+  },
+  "metrics_phase": "profiling",
+  "metrics": {
+    "http_request_duration_highr_seconds": {
+      "type": "histogram",
+      "description": "Latency with many buckets but no API specific labels. Made for more accurate percentile calculations.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "stats": {
+            "count": 191,
+            "sum": 5984.04157372989,
+            "avg": 31.33006059544445,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 72.69845166414783,
+            "p1_estimate": 10.285182853713788,
+            "p5_estimate": 12.629658927394537,
+            "p10_estimate": 15.560254019495472,
+            "p25_estimate": 24.991749528068883,
+            "p50_estimate": 33.42764224822973,
+            "p75_estimate": 38.89496519162383,
+            "p90_estimate": 42.41551247601919,
+            "p95_estimate": 43.58902823748431,
+            "p99_estimate": 44.5278408466564
+          },
+          "buckets": {
+            "0.01": 0,
+            "0.025": 0,
+            "0.05": 0,
+            "0.075": 0,
+            "0.1": 0,
+            "0.25": 0,
+            "0.5": 0,
+            "0.75": 0,
+            "1.0": 0,
+            "1.5": 0,
+            "2.0": 0,
+            "2.5": 0,
+            "3.0": 0,
+            "3.5": 0,
+            "4.0": 0,
+            "4.5": 0,
+            "5.0": 0,
+            "7.5": 0,
+            "10.0": 1,
+            "30.0": 62,
+            "60.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "http_request_duration_seconds": {
+      "type": "histogram",
+      "description": "Latency with only few buckets by handler. Made to be only used if aggregation by handler is important.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "handler": "/v1/chat/completions",
+            "method": "POST"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 5984.04157372989,
+            "avg": 31.33006059544445,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 72.69845166414783,
+            "p1_estimate": 1.606601211908889,
+            "p5_estimate": 4.033006059544445,
+            "p10_estimate": 7.0660121190888905,
+            "p25_estimate": 16.165030297722225,
+            "p50_estimate": 31.33006059544445,
+            "p75_estimate": 46.495090893166676,
+            "p90_estimate": 55.59410907180001,
+            "p95_estimate": 58.62711513134445,
+            "p99_estimate": 61.05351997898001
+          },
+          "buckets": {
+            "0.1": 0,
+            "0.5": 0,
+            "1.0": 0,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "http_requests": {
+      "type": "counter",
+      "description": "Total number of requests by method, status and handler.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "handler": "/v1/chat/completions",
+            "method": "POST",
+            "status": "2xx"
+          },
+          "stats": {
+            "total": 191.0,
+            "rate": 2.320405715229244
+          }
+        }
+      ]
+    },
+    "process_cpu_seconds": {
+      "type": "counter",
+      "description": "Total user and system CPU time spent in seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "stats": {
+            "total": 4.559999999999999,
+            "rate": 0.05539816786097041
+          }
+        }
+      ]
+    },
+    "process_max_fds": {
+      "type": "gauge",
+      "description": "Maximum number of open file descriptors.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "stats": {
+            "avg": 65535.0,
+            "min": 65535.0,
+            "max": 65535.0,
+            "std": 0.0,
+            "p1": 65535.0,
+            "p5": 65535.0,
+            "p10": 65535.0,
+            "p25": 65535.0,
+            "p50": 65535.0,
+            "p75": 65535.0,
+            "p90": 65535.0,
+            "p95": 65535.0,
+            "p99": 65535.0
+          }
+        }
+      ]
+    },
+    "process_open_fds": {
+      "type": "gauge",
+      "description": "Number of open file descriptors.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "stats": {
+            "avg": 121.77642276422765,
+            "min": 41.0,
+            "max": 144.0,
+            "std": 27.46015319100755,
+            "p1": 45.45,
+            "p5": 70.0,
+            "p10": 76.0,
+            "p25": 107.25,
+            "p50": 138.0,
+            "p75": 140.0,
+            "p90": 142.0,
+            "p95": 143.0,
+            "p99": 144.0
+          }
+        }
+      ]
+    },
+    "process_resident_memory_bytes": {
+      "type": "gauge",
+      "description": "Resident memory size in bytes.",
+      "unit": "bytes",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "stats": {
+            "avg": 1880615861.0731707,
+            "min": 1872642048.0,
+            "max": 1881292800.0,
+            "std": 1018178.8468308978,
+            "p1": 1878933504.0,
+            "p5": 1879326720.0,
+            "p10": 1879523328.0,
+            "p25": 1879916544.0,
+            "p50": 1880899584.0,
+            "p75": 1881292800.0,
+            "p90": 1881292800.0,
+            "p95": 1881292800.0,
+            "p99": 1881292800.0
+          }
+        }
+      ]
+    },
+    "process_start_time_seconds": {
+      "type": "gauge",
+      "description": "Start time of the process since unix epoch in seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "stats": {
+            "avg": 1796951909.3800008,
+            "min": 1796951909.38,
+            "max": 1796951909.38,
+            "std": 7.167139564275817e-7,
+            "p1": 1796951909.38,
+            "p5": 1796951909.38,
+            "p10": 1796951909.38,
+            "p25": 1796951909.38,
+            "p50": 1796951909.38,
+            "p75": 1796951909.38,
+            "p90": 1796951909.38,
+            "p95": 1796951909.38,
+            "p99": 1796951909.38
+          }
+        }
+      ]
+    },
+    "process_virtual_memory_bytes": {
+      "type": "gauge",
+      "description": "Virtual memory size in bytes.",
+      "unit": "bytes",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "stats": {
+            "avg": 12258774040.975609,
+            "min": 12255653888.0,
+            "max": 12258799616.0,
+            "std": 283061.2911152424,
+            "p1": 12258799616.0,
+            "p5": 12258799616.0,
+            "p10": 12258799616.0,
+            "p25": 12258799616.0,
+            "p50": 12258799616.0,
+            "p75": 12258799616.0,
+            "p90": 12258799616.0,
+            "p95": 12258799616.0,
+            "p99": 12258799616.0
+          }
+        }
+      ]
+    },
+    "python_gc_collections": {
+      "type": "counter",
+      "description": "Number of times this generation was collected",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "generation": "0"
+          },
+          "stats": {
+            "total": 46.0,
+            "rate": 0.5588411670185613
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "generation": "1"
+          },
+          "stats": {
+            "total": 5.0,
+            "rate": 0.06074360511071319
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "generation": "2"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "python_gc_objects_collected": {
+      "type": "counter",
+      "description": "Objects collected during gc",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "generation": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "generation": "1"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "generation": "2"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "python_gc_objects_uncollectable": {
+      "type": "counter",
+      "description": "Uncollectable objects found during GC",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "generation": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "generation": "1"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "generation": "2"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "python_info": {
+      "type": "gauge",
+      "description": "Python platform information",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "implementation": "CPython",
+            "major": "3",
+            "minor": "12",
+            "patchlevel": "3",
+            "version": "3.12.3"
+          },
+          "stats": {
+            "avg": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "std": 0.0,
+            "p1": 1.0,
+            "p5": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "p99": 1.0
+          }
+        }
+      ]
+    },
+    "vllm:admission_rejections": {
+      "type": "counter",
+      "description": "Number of admission attempts rejected by a queue limit, by reason.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "reason": "max_num_queued_reqs"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "reason": "max_num_queued_tokens"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:cache_config_info": {
+      "type": "gauge",
+      "description": "Information of the LLMEngine CacheConfig",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "_block_size_resolved": "True",
+            "_extensible_kv_cache_resolved": "True",
+            "block_size": "64",
+            "cache_dtype": "auto",
+            "cache_hit_alignment_tokens": "None",
+            "effective_attention_block_size": "64",
+            "enable_extensible_kv_cache": "True",
+            "enable_mamba_shared_prefix_checkpoint": "False",
+            "enable_prefix_caching": "True",
+            "engine": "0",
+            "gpu_memory_utilization": "0.8",
+            "hash_block_size": "None",
+            "is_attention_free": "False",
+            "kv_cache_dtype_skip_layers": "[]",
+            "kv_cache_layout": "None",
+            "kv_cache_max_concurrency": "2.6875",
+            "kv_cache_memory_bytes": "None",
+            "kv_cache_size_tokens": "22016",
+            "kv_offloading_backend": "native",
+            "kv_offloading_size": "None",
+            "kv_sharing_fast_prefill": "False",
+            "mamba_block_size": "None",
+            "mamba_cache_dtype": "auto",
+            "mamba_page_size_padded": "None",
+            "mamba_ssm_cache_dtype": "auto",
+            "num_cpu_blocks": "None",
+            "num_gpu_blocks": "344",
+            "num_gpu_blocks_override": "None",
+            "prefix_cache_retention_interval": "0",
+            "prefix_caching_hash_algo": "sha256",
+            "prefix_match_unit": "None",
+            "replayssm_buffer_len": "16",
+            "skip_page_size_padded": "None",
+            "sliding_window": "None",
+            "swa_bounded_replay": "True",
+            "use_kda_recoverssm": "False",
+            "use_replayssm": "False",
+            "user_specified_block_size": "False"
+          },
+          "stats": {
+            "avg": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "std": 0.0,
+            "p1": 1.0,
+            "p5": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "p99": 1.0
+          }
+        }
+      ]
+    },
+    "vllm:e2e_request_latency_seconds": {
+      "type": "histogram",
+      "description": "Histogram of e2e request latency in seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 5984.042347192764,
+            "avg": 31.330064644988294,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 72.6984610607325,
+            "p1_estimate": 10.498567414102515,
+            "p5_estimate": 12.307251748819311,
+            "p10_estimate": 14.11228979660984,
+            "p25_estimate": 25.847946913452702,
+            "p50_estimate": 34.65990290462365,
+            "p75_estimate": 38.36924034322286,
+            "p90_estimate": 39.90364695637443,
+            "p95_estimate": 40.0,
+            "p99_estimate": 44.766689291413165
+          },
+          "buckets": {
+            "0.3": 0,
+            "0.5": 0,
+            "0.8": 0,
+            "1.0": 0,
+            "1.5": 0,
+            "2.0": 0,
+            "2.5": 0,
+            "5.0": 0,
+            "10.0": 1,
+            "15.0": 26,
+            "20.0": 31,
+            "30.0": 62,
+            "40.0": 182,
+            "50.0": 191,
+            "60.0": 191,
+            "120.0": 191,
+            "240.0": 191,
+            "480.0": 191,
+            "960.0": 191,
+            "1920.0": 191,
+            "7680.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:engine_sleep_state": {
+      "type": "gauge",
+      "description": "Engine sleep state; awake = 0 means engine is sleeping; awake = 1 means engine is awake; weights_offloaded = 1 means sleep level 1; discard_all = 1 means sleep level 2.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "sleep_state": "awake"
+          },
+          "stats": {
+            "avg": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "std": 0.0,
+            "p1": 1.0,
+            "p5": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "p99": 1.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "sleep_state": "discard_all"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "sleep_state": "weights_offloaded"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:estimated_flops_per_gpu": {
+      "type": "counter",
+      "description": "Estimated number of floating point operations per GPU (for Model Flops Utilization calculations).",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:estimated_read_bytes_per_gpu": {
+      "type": "counter",
+      "description": "Estimated number of bytes read from memory per GPU (for Model Flops Utilization calculations).",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:estimated_write_bytes_per_gpu": {
+      "type": "counter",
+      "description": "Estimated number of bytes written to memory per GPU (for Model Flops Utilization calculations).",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:external_prefix_cache_hits": {
+      "type": "counter",
+      "description": "External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:external_prefix_cache_queries": {
+      "type": "counter",
+      "description": "External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:generation_tokens": {
+      "type": "counter",
+      "description": "Number of generation tokens processed.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 47739.0,
+            "rate": 579.9677928760674
+          }
+        }
+      ]
+    },
+    "vllm:inter_token_latency_seconds": {
+      "type": "histogram",
+      "description": "Histogram of inter-token latency in seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 47548,
+            "sum": 2278.2782886571076,
+            "avg": 0.04791533373973895,
+            "count_rate": 577.6473871608381,
+            "sum_rate": 27.678167339699755,
+            "p1_estimate": 0.024521395070781476,
+            "p5_estimate": 0.0252156575609397,
+            "p10_estimate": 0.025780297510555435,
+            "p25_estimate": 0.027474217359402652,
+            "p50_estimate": 0.03031779617116115,
+            "p75_estimate": 0.03333332687215446,
+            "p90_estimate": 0.03514264529275045,
+            "p95_estimate": 0.14901953560635695,
+            "p99_estimate": 0.43156551683572486
+          },
+          "buckets": {
+            "0.01": 0,
+            "0.025": 569,
+            "0.05": 44460,
+            "0.075": 44488,
+            "0.1": 44734,
+            "0.15": 45245,
+            "0.2": 46094,
+            "0.3": 46476,
+            "0.4": 46572,
+            "0.5": 47496,
+            "0.75": 47504,
+            "1.0": 47512,
+            "2.5": 47525,
+            "5.0": 47532,
+            "7.5": 47542,
+            "10.0": 47548,
+            "20.0": 47548,
+            "40.0": 47548,
+            "80.0": 47548,
+            "+Inf": 47548
+          }
+        }
+      ]
+    },
+    "vllm:iteration_tokens_total": {
+      "type": "histogram",
+      "description": "Histogram of number of tokens per engine_step.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 1745,
+            "sum": 148847.0,
+            "avg": 85.29914040114613,
+            "count_rate": 21.1995181836389,
+            "sum_rate": 1808.3006779828652,
+            "p1_estimate": 0.5373953959709483,
+            "p5_estimate": 2.3754596612509995,
+            "p10_estimate": 5.226601558807029,
+            "p25_estimate": 25.754764468655274,
+            "p50_estimate": 29.655323597113806,
+            "p75_estimate": 32.80016475191942,
+            "p90_estimate": 36.221404184594896,
+            "p95_estimate": 37.66455633342157,
+            "p99_estimate": 2105.4551645847864
+          },
+          "buckets": {
+            "1.0": 33,
+            "8.0": 197,
+            "16.0": 200,
+            "32.0": 1163,
+            "64.0": 1679,
+            "128.0": 1679,
+            "256.0": 1679,
+            "512.0": 1680,
+            "1024.0": 1694,
+            "2048.0": 1720,
+            "4096.0": 1745,
+            "8192.0": 1745,
+            "16384.0": 1745,
+            "+Inf": 1745
+          }
+        }
+      ]
+    },
+    "vllm:kv_cache_usage_perc": {
+      "type": "gauge",
+      "description": "KV-cache usage. 1 means 100 percent usage.",
+      "unit": "ratio",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "avg": 0.8421863518926732,
+            "min": 0.0,
+            "max": 1.0,
+            "std": 0.28818037079016096,
+            "p1": 0.0,
+            "p5": 0.04591836734693874,
+            "p10": 0.20699708454810495,
+            "p25": 0.8338192419825072,
+            "p50": 0.9766763848396501,
+            "p75": 0.9912536443148688,
+            "p90": 0.9970845481049563,
+            "p95": 1.0,
+            "p99": 1.0
+          }
+        }
+      ]
+    },
+    "vllm:mm_cache_hits": {
+      "type": "counter",
+      "description": "Multi-modal cache hits, in terms of number of cached items.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:mm_cache_queries": {
+      "type": "counter",
+      "description": "Multi-modal cache queries, in terms of number of queried items.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:num_preemptions": {
+      "type": "counter",
+      "description": "Cumulative number of preemption from the engine.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 72.0,
+            "rate": 0.8747079135942699
+          }
+        }
+      ]
+    },
+    "vllm:num_requests_running": {
+      "type": "gauge",
+      "description": "Number of requests in model execution batches.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "avg": 26.83739837398374,
+            "min": 0.0,
+            "max": 38.0,
+            "std": 9.370273433807782,
+            "p1": 0.0,
+            "p5": 1.25,
+            "p10": 8.0,
+            "p25": 27.0,
+            "p50": 28.0,
+            "p75": 33.0,
+            "p90": 34.0,
+            "p95": 36.0,
+            "p99": 37.55000000000001
+          }
+        }
+      ]
+    },
+    "vllm:num_requests_waiting": {
+      "type": "gauge",
+      "description": "Number of requests waiting to be processed.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "avg": 44.8089430894309,
+            "min": 0.0,
+            "max": 82.0,
+            "std": 26.70213782813403,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 27.75,
+            "p50": 61.0,
+            "p75": 66.0,
+            "p90": 68.0,
+            "p95": 68.0,
+            "p99": 76.20000000000005
+          }
+        }
+      ]
+    },
+    "vllm:num_requests_waiting_by_reason": {
+      "type": "gauge",
+      "description": "Number of waiting requests by reason. Reason labels: 'capacity' = waiting for scheduling capacity; 'deferred' = deferred by transient constraints (LoRA budget, KV transfer, blocked status). Sum of all reasons equals vllm:num_requests_waiting.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "reason": "capacity"
+          },
+          "stats": {
+            "avg": 44.8089430894309,
+            "min": 0.0,
+            "max": 82.0,
+            "std": 26.70213782813403,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 27.75,
+            "p50": 61.0,
+            "p75": 66.0,
+            "p90": 68.0,
+            "p95": 68.0,
+            "p99": 76.20000000000005
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "reason": "deferred"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:prefix_cache_hits": {
+      "type": "counter",
+      "description": "Prefix cache hits, in terms of number of cached tokens.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 3200.0,
+            "rate": 38.87590727085644
+          }
+        }
+      ]
+    },
+    "vllm:prefix_cache_queries": {
+      "type": "counter",
+      "description": "Prefix cache queries, in terms of number of queried tokens.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 104308.0,
+            "rate": 1267.2087923776542
+          }
+        }
+      ]
+    },
+    "vllm:prompt_tokens": {
+      "type": "counter",
+      "description": "Number of prefill tokens processed.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 104308.0,
+            "rate": 1267.2087923776542
+          }
+        }
+      ]
+    },
+    "vllm:prompt_tokens_by_source": {
+      "type": "counter",
+      "description": "Number of prompt tokens by source.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "source": "external_kv_transfer"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "source": "local_cache_hit"
+          },
+          "stats": {
+            "total": 3200.0,
+            "rate": 38.87590727085644
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "source": "local_compute"
+          },
+          "stats": {
+            "total": 101108.0,
+            "rate": 1228.3328851067977
+          }
+        }
+      ]
+    },
+    "vllm:prompt_tokens_cached": {
+      "type": "counter",
+      "description": "Number of cached prompt tokens (local + external).",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 3200.0,
+            "rate": 38.87590727085644
+          }
+        }
+      ]
+    },
+    "vllm:prompt_tokens_cached_by_source": {
+      "type": "counter",
+      "description": "Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "source": "device"
+          },
+          "stats": {
+            "total": 3200.0,
+            "rate": 38.87590727085644
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "source": "disk"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "source": "external_unspecified"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "source": "host"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "source": "p2p"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "vllm:request_decode_time_seconds": {
+      "type": "histogram",
+      "description": "Histogram of time spent in DECODE phase for request.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 2278.2782886571076,
+            "avg": 11.928158579356584,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 27.678167339699755,
+            "p1_estimate": 5.508675729383641,
+            "p5_estimate": 7.475746946848744,
+            "p10_estimate": 9.051794920845294,
+            "p25_estimate": 10.302483747729827,
+            "p50_estimate": 11.42036322996498,
+            "p75_estimate": 13.485135307403073,
+            "p90_estimate": 15.177480656372303,
+            "p95_estimate": 17.797365826663736,
+            "p99_estimate": 19.449215520768416
+          },
+          "buckets": {
+            "0.3": 0,
+            "0.5": 0,
+            "0.8": 0,
+            "1.0": 0,
+            "1.5": 0,
+            "2.0": 0,
+            "2.5": 0,
+            "5.0": 0,
+            "10.0": 28,
+            "15.0": 170,
+            "20.0": 190,
+            "30.0": 191,
+            "40.0": 191,
+            "50.0": 191,
+            "60.0": 191,
+            "120.0": 191,
+            "240.0": 191,
+            "480.0": 191,
+            "960.0": 191,
+            "1920.0": 191,
+            "7680.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_generation_tokens": {
+      "type": "histogram",
+      "description": "Number of generation tokens processed.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 47739.0,
+            "avg": 249.94240837696336,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 579.9677928760674,
+            "p1_estimate": 159.3269855452313,
+            "p5_estimate": 220.07280745210386,
+            "p10_estimate": 223.60547122535309,
+            "p25_estimate": 234.20346254510082,
+            "p50_estimate": 251.86678141134703,
+            "p75_estimate": 269.5301002775933,
+            "p90_estimate": 280.128091597341,
+            "p95_estimate": 283.6607553705902,
+            "p99_estimate": 286.48688638918964
+          },
+          "buckets": {
+            "1.0": 0,
+            "2.0": 0,
+            "5.0": 0,
+            "10.0": 0,
+            "20.0": 0,
+            "50.0": 0,
+            "100.0": 0,
+            "200.0": 8,
+            "500.0": 191,
+            "1000.0": 191,
+            "2000.0": 191,
+            "5000.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_inference_time_seconds": {
+      "type": "histogram",
+      "description": "Histogram of time spent in RUNNING phase for request.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 2435.2122951129277,
+            "avg": 12.749802592214282,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 29.584714803018645,
+            "p1_estimate": 6.471867341998552,
+            "p5_estimate": 9.128663796434168,
+            "p10_estimate": 10.096736216941974,
+            "p25_estimate": 10.931969970982678,
+            "p50_estimate": 12.357759138236098,
+            "p75_estimate": 14.070278044900284,
+            "p90_estimate": 16.289398255243906,
+            "p95_estimate": 18.91370357678975,
+            "p99_estimate": 20.613566866955015
+          },
+          "buckets": {
+            "0.3": 0,
+            "0.5": 0,
+            "0.8": 0,
+            "1.0": 0,
+            "1.5": 0,
+            "2.0": 0,
+            "2.5": 0,
+            "5.0": 0,
+            "10.0": 14,
+            "15.0": 167,
+            "20.0": 185,
+            "30.0": 191,
+            "40.0": 191,
+            "50.0": 191,
+            "60.0": 191,
+            "120.0": 191,
+            "240.0": 191,
+            "480.0": 191,
+            "960.0": 191,
+            "1920.0": 191,
+            "7680.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_max_num_generation_tokens": {
+      "type": "histogram",
+      "description": "Histogram of maximum number of requested generation tokens.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 47739.0,
+            "avg": 249.94240837696336,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 579.9677928760674,
+            "p1_estimate": 159.3269855452313,
+            "p5_estimate": 220.07280745210386,
+            "p10_estimate": 223.60547122535309,
+            "p25_estimate": 234.20346254510082,
+            "p50_estimate": 251.86678141134703,
+            "p75_estimate": 269.5301002775933,
+            "p90_estimate": 280.128091597341,
+            "p95_estimate": 283.6607553705902,
+            "p99_estimate": 286.48688638918964
+          },
+          "buckets": {
+            "1.0": 0,
+            "2.0": 0,
+            "5.0": 0,
+            "10.0": 0,
+            "20.0": 0,
+            "50.0": 0,
+            "100.0": 0,
+            "200.0": 8,
+            "500.0": 191,
+            "1000.0": 191,
+            "2000.0": 191,
+            "5000.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_num_preemptions": {
+      "type": "histogram",
+      "description": "Histogram of the number of times a request was preempted.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 72.0,
+            "avg": 0.3769633507853403,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 0.8747079135942699,
+            "p1_estimate": 0.0,
+            "p5_estimate": 0.0,
+            "p10_estimate": 0.0,
+            "p25_estimate": 0.0,
+            "p50_estimate": 0.13278089379680566,
+            "p75_estimate": 0.6237369661482268,
+            "p90_estimate": 0.9183106095590794,
+            "p95_estimate": 2.0,
+            "p99_estimate": 3.0099999999999993
+          },
+          "buckets": {
+            "1.0": 172,
+            "2.0": 179,
+            "3.0": 188,
+            "4.0": 191,
+            "5.0": 191,
+            "10.0": 191,
+            "20.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_params_max_tokens": {
+      "type": "histogram",
+      "description": "Histogram of the max_tokens request parameter.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 48896.0,
+            "avg": 256.0,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 594.0238630986864,
+            "p1_estimate": 200.0,
+            "p5_estimate": 200.0,
+            "p10_estimate": 200.0,
+            "p25_estimate": 200.0,
+            "p50_estimate": 241.27343000465993,
+            "p75_estimate": 315.8807598475919,
+            "p90_estimate": 360.64515775335104,
+            "p95_estimate": 375.5666237219374,
+            "p99_estimate": 387.5037964968065
+          },
+          "buckets": {
+            "1.0": 0,
+            "2.0": 0,
+            "5.0": 0,
+            "10.0": 0,
+            "20.0": 0,
+            "50.0": 0,
+            "100.0": 0,
+            "200.0": 0,
+            "500.0": 191,
+            "1000.0": 191,
+            "2000.0": 191,
+            "5000.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_params_n": {
+      "type": "histogram",
+      "description": "Histogram of the n request parameter.",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 191.0,
+            "avg": 1.0,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 2.320405715229244,
+            "p1_estimate": 0.41256544502617803,
+            "p5_estimate": 0.4523560209424084,
+            "p10_estimate": 0.5020942408376964,
+            "p25_estimate": 0.6513089005235603,
+            "p50_estimate": 0.9,
+            "p75_estimate": 1.0,
+            "p90_estimate": 1.0,
+            "p95_estimate": 1.0,
+            "p99_estimate": 1.0
+          },
+          "buckets": {
+            "1.0": 191,
+            "2.0": 191,
+            "5.0": 191,
+            "10.0": 191,
+            "20.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_prefill_kv_computed_tokens": {
+      "type": "histogram",
+      "description": "Histogram of new KV tokens computed during prefill (excluding cached tokens).",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 101108.0,
+            "avg": 529.3612565445026,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 1228.3328851067977,
+            "p1_estimate": 37.0,
+            "p5_estimate": 468.0,
+            "p10_estimate": 546.1174569957789,
+            "p25_estimate": 546.1174569957789,
+            "p50_estimate": 546.1174569957789,
+            "p75_estimate": 546.1174569957789,
+            "p90_estimate": 546.1174569957789,
+            "p95_estimate": 546.1174569957789,
+            "p99_estimate": 546.1174569957789
+          },
+          "buckets": {
+            "1.0": 0,
+            "2.0": 0,
+            "5.0": 0,
+            "10.0": 0,
+            "20.0": 0,
+            "50.0": 4,
+            "100.0": 4,
+            "200.0": 4,
+            "500.0": 13,
+            "1000.0": 191,
+            "2000.0": 191,
+            "5000.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_prefill_time_seconds": {
+      "type": "histogram",
+      "description": "Histogram of time spent in PREFILL phase for request.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 156.93400645582005,
+            "avg": 0.8216440128576966,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 1.9065474633188895,
+            "p1_estimate": 0.11462649299644295,
+            "p5_estimate": 0.23546763863833223,
+            "p10_estimate": 0.3009074178155424,
+            "p25_estimate": 0.7555096760557958,
+            "p50_estimate": 0.857724132772209,
+            "p75_estimate": 0.8947694175797511,
+            "p90_estimate": 1.2205785129307067,
+            "p95_estimate": 1.3570378344023042,
+            "p99_estimate": 1.4678723230972999
+          },
+          "buckets": {
+            "0.3": 19,
+            "0.5": 30,
+            "0.8": 53,
+            "1.0": 155,
+            "1.5": 191,
+            "2.0": 191,
+            "2.5": 191,
+            "5.0": 191,
+            "10.0": 191,
+            "15.0": 191,
+            "20.0": 191,
+            "30.0": 191,
+            "40.0": 191,
+            "50.0": 191,
+            "60.0": 191,
+            "120.0": 191,
+            "240.0": 191,
+            "480.0": 191,
+            "960.0": 191,
+            "1920.0": 191,
+            "7680.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_prompt_tokens": {
+      "type": "histogram",
+      "description": "Number of prefill tokens processed.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 104308.0,
+            "avg": 546.1151832460733,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 1267.2087923776542,
+            "p1_estimate": 546.1166859897161,
+            "p5_estimate": 546.1166859897161,
+            "p10_estimate": 546.1166859897161,
+            "p25_estimate": 546.1166859897161,
+            "p50_estimate": 546.1166859897161,
+            "p75_estimate": 546.1166859897161,
+            "p90_estimate": 546.1166859897161,
+            "p95_estimate": 546.1166859897161,
+            "p99_estimate": 546.1166859897161
+          },
+          "buckets": {
+            "1.0": 0,
+            "2.0": 0,
+            "5.0": 0,
+            "10.0": 0,
+            "20.0": 0,
+            "50.0": 0,
+            "100.0": 0,
+            "200.0": 0,
+            "500.0": 0,
+            "1000.0": 191,
+            "2000.0": 191,
+            "5000.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_queue_time_seconds": {
+      "type": "histogram",
+      "description": "Histogram of time spent in WAITING phase for request.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 3505.8439225442708,
+            "avg": 18.355203782954298,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 42.59151976216459,
+            "p1_estimate": 0.0,
+            "p5_estimate": 0.23260798192508186,
+            "p10_estimate": 1.1875,
+            "p25_estimate": 13.494039830849836,
+            "p50_estimate": 22.0150664509449,
+            "p75_estimate": 25.630215707881106,
+            "p90_estimate": 27.804460666979793,
+            "p95_estimate": 28.529208986679354,
+            "p99_estimate": 29.109007642439
+          },
+          "buckets": {
+            "0.3": 10,
+            "0.5": 14,
+            "0.8": 14,
+            "1.0": 18,
+            "1.5": 22,
+            "2.0": 26,
+            "2.5": 29,
+            "5.0": 38,
+            "10.0": 38,
+            "15.0": 62,
+            "20.0": 69,
+            "30.0": 191,
+            "40.0": 191,
+            "50.0": 191,
+            "60.0": 191,
+            "120.0": 191,
+            "240.0": 191,
+            "480.0": 191,
+            "960.0": 191,
+            "1920.0": 191,
+            "7680.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_render_duration_seconds": {
+      "type": "histogram",
+      "description": "Time spent rendering a request, including chat templating, tokenization, and multimodal preprocessing.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+            "request_type": "chat"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 3.844065706129186,
+            "avg": 0.02012599846140935,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 0.04670048185454922,
+            "p1_estimate": 0.0011933155468574314,
+            "p5_estimate": 0.0013626822263866924,
+            "p10_estimate": 0.0015743905757982688,
+            "p25_estimate": 0.0022095156240329976,
+            "p50_estimate": 0.01,
+            "p75_estimate": 0.03476897947314077,
+            "p90_estimate": 0.04590179197314077,
+            "p95_estimate": 0.06434494424039919,
+            "p99_estimate": 0.08669788541686975
+          },
+          "buckets": {
+            "0.0001": 0,
+            "0.00025": 0,
+            "0.0005": 0,
+            "0.001": 0,
+            "0.0025": 50,
+            "0.005": 94,
+            "0.01": 95,
+            "0.025": 110,
+            "0.05": 174,
+            "0.1": 191,
+            "0.25": 191,
+            "0.5": 191,
+            "1.0": 191,
+            "2.5": 191,
+            "5.0": 191,
+            "10.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:request_success": {
+      "type": "counter",
+      "description": "Count of successfully processed requests.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "finished_reason": "abort",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "finished_reason": "error",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "finished_reason": "length",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 158.0,
+            "rate": 1.9194979214985366
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "finished_reason": "repetition",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "finished_reason": "stop",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "total": 33.0,
+            "rate": 0.400907793730707
+          }
+        }
+      ]
+    },
+    "vllm:request_time_per_output_token_seconds": {
+      "type": "histogram",
+      "description": "Histogram of time_per_output_token_seconds per request.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 9.136919646566094,
+            "avg": 0.04783727563647169,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 0.11100188778786557,
+            "p1_estimate": 0.035385297298492484,
+            "p5_estimate": 0.036313973853042227,
+            "p10_estimate": 0.03747481954622941,
+            "p25_estimate": 0.04095735662579096,
+            "p50_estimate": 0.046000822759249695,
+            "p75_estimate": 0.049473682786949094,
+            "p90_estimate": 0.06406271048623383,
+            "p95_estimate": 0.07395849417661195,
+            "p99_estimate": 0.08308037051787635
+          },
+          "buckets": {
+            "0.01": 0,
+            "0.025": 0,
+            "0.05": 160,
+            "0.075": 183,
+            "0.1": 191,
+            "0.15": 191,
+            "0.2": 191,
+            "0.3": 191,
+            "0.4": 191,
+            "0.5": 191,
+            "0.75": 191,
+            "1.0": 191,
+            "2.5": 191,
+            "5.0": 191,
+            "7.5": 191,
+            "10.0": 191,
+            "20.0": 191,
+            "40.0": 191,
+            "80.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    },
+    "vllm:time_to_first_token_seconds": {
+      "type": "histogram",
+      "description": "Histogram of time to first token in seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://127.0.0.1:8000/metrics",
+          "labels": {
+            "engine": "0",
+            "model_name": "meta-llama/Llama-3.1-8B-Instruct"
+          },
+          "stats": {
+            "count": 191,
+            "sum": 3705.580770254135,
+            "avg": 19.400946441121125,
+            "count_rate": 2.320405715229244,
+            "sum_rate": 45.01806700283392,
+            "p1_estimate": 0.5020201178311855,
+            "p5_estimate": 1.141207934091606,
+            "p10_estimate": 2.333472232689578,
+            "p25_estimate": 13.45183803275394,
+            "p50_estimate": 23.408001152589264,
+            "p75_estimate": 26.684464658999005,
+            "p90_estimate": 28.650342762844847,
+            "p95_estimate": 29.305635464126794,
+            "p99_estimate": 29.829869625152355
+          },
+          "buckets": {
+            "0.001": 0,
+            "0.005": 0,
+            "0.01": 0,
+            "0.02": 0,
+            "0.04": 0,
+            "0.06": 0,
+            "0.08": 0,
+            "0.1": 0,
+            "0.25": 1,
+            "0.5": 1,
+            "0.75": 5,
+            "1.0": 9,
+            "2.5": 21,
+            "5.0": 38,
+            "7.5": 38,
+            "10.0": 38,
+            "20.0": 69,
+            "40.0": 191,
+            "80.0": 191,
+            "160.0": 191,
+            "640.0": 191,
+            "2560.0": 191,
+            "+Inf": 191
+          }
+        }
+      ]
+    }
+  },
+  "input_config": {
+    "models": {
+      "items": [
+        {
+          "name": "meta-llama/Llama-3.1-8B-Instruct"
+        }
+      ]
+    },
+    "endpoint": {
+      "urls": [
+        "http://127.0.0.1:8000"
+      ],
+      "type": "chat",
+      "timeout": 300.0,
+      "streaming": true
+    },
+    "datasets": [
+      {
+        "name": "main",
+        "type": "synthetic",
+        "random_seed": 101,
+        "prompts": {
+          "isl": {
+            "mean": 512.0
+          },
+          "osl": {
+            "mean": 256.0
+          }
+        }
+      }
+    ],
+    "phases": [
+      {
+        "name": "profiling",
+        "kind": "profiling",
+        "type": "concurrency",
+        "duration": 45.0,
+        "concurrency": 96,
+        "grace_period": null
+      }
+    ],
+    "artifacts": {
+      "dir": "/home/sayed/projects/Neuroserve/runs/20261211T011829Z_e0_calibration_r1/aiperf/03_decode_c96",
+      "records": [
+        "jsonl"
+      ],
+      "raw": false,
+      "auto_plot": false,
+      "plot_required": false
+    },
+    "tokenizer": {},
+    "gpu_telemetry": {
+      "enabled": true,
+      "urls": [],
+      "collector": "pynvml",
+      "mode": "summary"
+    },
+    "server_metrics": {
+      "enabled": true,
+      "urls": [],
+      "formats": [
+        "json",
+        "csv"
+      ]
+    },
+    "network_latency": {
+      "enabled": false
+    },
+    "otel": {},
+    "mlflow": {},
+    "wandb": {},
+    "runtime": {
+      "ui": "simple"
+    }
+  }
+}
