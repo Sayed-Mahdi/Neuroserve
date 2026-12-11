@@ -485,3 +485,43 @@ vary more, but contribute ≤ 3 ms at the calibrated batch sizes. Coverage: both
 fits reach only 38–40 concurrent decode requests in the fast state.
 
 **Protocol deviation:** r2 did not get the 10-minute idle. Recorded; r3 will.
+
+### L019 · 2026-12-11 · result (n = 3 calibration runs) and next test: CPU-load coupling
+Run 3: `runs/20261211T014055Z_e0_calibration_r3`. Idle gaps actually taken
+(from manifests): r1 → r2 **4.5 min**, r2 → r3 **3.75 min** (protocol: 10 min;
+both deviations recorded). Start temperatures 38 / 42 / 43 °C; maxima 68 / 67 / 68 °C.
+Battery at start/end: r1 84 → 92 % (charging), r2 95 → 98 %, r3 99 → 99 %.
+
+| | r1 | r2 | r3 |
+| --- | --- | --- | --- |
+| limit below 120 W ceiling | 45.6 % | 73.2 % | 79.7 % |
+| decode steps in slow memory state (9001 MHz) | 32.1 % | 56.9 % | 62.2 % |
+| **slow / fast step time, weighted** | **1.185** | **1.187** | **1.168** |
+| matched cells, range | 1.169–1.204 | 1.107–1.226 | 1.090–1.199 |
+| reference-state steps kept | 3022 | 1058 | 710 |
+| fit residual CV | 0.030 | 0.017 | 0.016 |
+
+Cost model, three reference-state fits (`--compare`): intercept 23.15 / 23.36 /
+23.45 ms (CV 0.7 %), prefill 0.200 / 0.203 / 0.200 ms per token (CV 0.8 %); the
+small terms vary more (per decode request CV 11 %, per prefill-KV token CV 70 %,
+the latter from little data). **Calibration noise floor for the dominant terms:
+≈ 1 %.** Analysed against r1's reference, r3's capacity trace has median s = 1.149
+and is ≥ 10 % slower 59 % of the time.
+
+**Conclusions so far (one machine, one evening, 3 runs):**
+1. The slow memory state costs **17–19 %** of decode step time, reproducibly.
+2. The share of time in it is **not** reproducible: 32 → 57 → 62 %, rising with
+   each run. Confounded: shorter idle gaps, warmer starts, run order.
+3. **Battery charging is unlikely to be the trigger:** r3 had the most slow state
+   at 99 % battery (not charging much), r1 the least while charging from 84 %.
+4. Still untested: CPU load. vLLM and AIPerf run on the same laptop's CPU.
+
+**Next test (planned before running):** `configs/e0/08_cpu_coupling.yaml`. Constant
+serving work (decode, concurrency 8, 10 min) and a **CPU-only** disturbance, busy
+loops on all cores with no GPU work, ON 60 s every 120 s. New: `capdrift.disturb
+--kind cpu`; analysis `disturbance_effect` compares ON and OFF intervals (5 s after
+each switch excluded): enforced limit, memory-clock shares, and pure-decode step
+time matched on batch size. **Prediction if the shared-budget hypothesis holds:**
+during CPU-ON the limit drops, the 9001 MHz share rises and step time rises toward
+~1.18×. **If not:** no ON/OFF difference beyond the run's own drift. Either outcome
+is logged. Test: `test_disturbance_effect_on_vs_off`; 30 tests pass.

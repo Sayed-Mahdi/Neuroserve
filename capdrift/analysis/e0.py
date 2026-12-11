@@ -285,6 +285,60 @@ def memory_state_effect(steps: pd.DataFrame, tel: pd.DataFrame) -> dict[str, Any
     return out
 
 
+def disturbance_effect(run: Path, steps: pd.DataFrame, tel: pd.DataFrame,
+                       edge_s: float = 5.0) -> dict[str, Any]:  # fmt: skip
+    """Compare disturbance-ON and -OFF intervals: enforced limit, memory state, step time.
+
+    Model-free: pure-decode steps matched on decode batch size. `edge_s` seconds after
+    every switch are excluded on both sides, so transients are not averaged in.
+    """
+    hdr = next((r for r in read_jsonl(run / "disturbance.jsonl") if r.get("type") == "header"), None)
+    if hdr is None or not hdr.get("schedule"):
+        return {"note": "no disturbance in this run"}
+    t0 = hdr["t_wall_start"]
+    sched = [(t0 + a, t0 + b) for a, b in hdr["schedule"]]
+    end = t0 + hdr["args"]["duration_s"]
+    edges = [x for iv in sched for x in iv]
+
+    def label(t: pd.Series) -> pd.Series:
+        on = pd.Series(False, index=t.index)
+        for a, b in sched:
+            on |= (t >= a) & (t < b)
+        near = pd.Series(False, index=t.index)
+        for e in edges:
+            near |= (t >= e) & (t < e + edge_s)
+        out = pd.Series("off", index=t.index).where(~on, "on")
+        return out.where(~near & (t >= t0) & (t < end), "excluded")
+
+    out: dict[str, Any] = {"kind": hdr["args"].get("kind", "gpu"), "intervals_on": len(sched),
+                           "edge_excluded_s": edge_s}  # fmt: skip
+    if tel is not None and not tel.empty:
+        tl = tel.assign(phase=label(tel["t_wall"]))
+        for ph in ("on", "off"):
+            w = tl[tl["phase"] == ph]
+            if len(w):
+                out[f"telemetry_{ph}"] = {
+                    "limit_w_median": round(float(w["power_limit_w"].median()), 1),
+                    "frac_limit_below_ceiling": round(float((w["power_limit_w"] < tel["power_limit_w"].quantile(0.99) - 2).mean()), 3),
+                    "mem_clock_share": {str(k): round(float(v), 3) for k, v in w["mem_clock_mhz"].value_counts(normalize=True).items()},
+                    "sm_clock_median": float(w["sm_clock_mhz"].median()),
+                    "power_w_median": round(float(w["power_w"].median()), 1),
+                    "temp_c_median": float(w["temp_c"].median()),
+                }  # fmt: skip
+    d = steps[steps["prefill_tokens"] == 0].assign(phase=lambda x: label(x["t_wall"]))
+    rows = []
+    for b, g in d.groupby(pd.cut(d["decode_reqs"], [0, 1, 4, 8, 16, 32, 64, 128, 1024]), observed=True):
+        med = g.groupby("phase")["elapsed_ms"].agg(["size", "median"])
+        if {"on", "off"} <= set(med.index) and med.loc["on", "size"] >= 20 and med.loc["off", "size"] >= 20:
+            rows.append({"decode_reqs": str(b), "n_on": int(med.loc["on", "size"]), "n_off": int(med.loc["off", "size"]),
+                         "step_time_ratio_on_vs_off": round(float(med.loc["on", "median"] / med.loc["off", "median"]), 3)})  # fmt: skip
+    out["matched_decode_steps"] = rows
+    if rows:
+        w = np.array([min(r["n_on"], r["n_off"]) for r in rows], float)
+        out["weighted_ratio_on_vs_off"] = round(float(np.average([r["step_time_ratio_on_vs_off"] for r in rows], weights=w)), 3)
+    return out
+
+
 def calibrate(steps: pd.DataFrame, tel: pd.DataFrame | None = None,
               reference_state: bool = False) -> dict[str, Any]:  # fmt: skip
     """Fit the step cost model on a calibration run, assuming constant capacity (s = 1).
@@ -672,6 +726,8 @@ def analyze(
         "power_stability": power_stability(tel, run, reference=ref),
         "versions": versions(),
         "slo_impact": slo_summary,
+        "disturbance_effect": disturbance_effect(run, steps, tel),
+        "memory_state_effect": memory_state_effect(steps, tel),
     }
     figs = plot(run, df, steps, req_joined)
     (run / "analysis" / "summary.json").write_text(json.dumps(summary, indent=2, default=float))
@@ -697,6 +753,10 @@ def render(s: dict[str, Any], figs: list[str]) -> str:
               json.dumps(s["predictive_value"], indent=2), "```", "",
               "## Power-state stability (a run with a changed limit mixes two machines)", "", "```",
               json.dumps(s["power_stability"], indent=2), "```", "",
+              "## Disturbance ON vs OFF (model-free)", "", "```",
+              json.dumps(s["disturbance_effect"], indent=2), "```", "",
+              "## Memory-clock state effect (model-free)", "", "```",
+              json.dumps(s["memory_state_effect"], indent=2), "```", "",
               "## Clock elasticity (H1b)", "", "```", json.dumps(s["clock_elasticity"], indent=2), "```", "",
               "## SLO impact (errors and rejections count as failures)", "", "```",
               json.dumps(s["slo_impact"], indent=2), "```", ""]  # fmt: skip

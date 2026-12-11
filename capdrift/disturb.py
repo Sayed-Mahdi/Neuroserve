@@ -102,6 +102,46 @@ def burn(schedule: list[Interval], duration_s: float, size: int, duty: float, lo
     log({"type": "end", "t_wall": time.time(), "stopped_early": stop})
 
 
+def _cpu_worker(schedule: list[tuple[float, float]], t0: float, duration_s: float) -> None:
+    """Busy-loop on one core while an interval is active (time.monotonic is system-wide)."""
+    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
+    x = 0
+    while (now := time.monotonic() - t0) < duration_s:
+        if any(a <= now < b for a, b in schedule):
+            for _ in range(100_000):
+                x = (x * 1103515245 + 12345) & 0xFFFFFFFF
+        else:
+            time.sleep(0.05)
+
+
+def burn_cpu(schedule: list[Interval], duration_s: float, workers: int, log) -> None:
+    """CPU-only disturbance: no GPU work at all. Tests whether CPU load changes GPU
+    capacity through a shared CPU/GPU power budget (LOG L017-L019)."""
+    import multiprocessing as mp
+    import os
+
+    n = workers or os.cpu_count() or 1
+    t0 = time.monotonic()
+    sched = [(iv.start_s, iv.end_s) for iv in schedule]
+    procs = [mp.Process(target=_cpu_worker, args=(sched, t0, duration_s), daemon=True) for _ in range(n)]
+    for pr in procs:
+        pr.start()
+    log({"type": "cpu_workers", "n": n, "t_wall": time.time()})
+    stop = False
+
+    def _stop(*_):
+        nonlocal stop
+        stop = True
+
+    signal.signal(signal.SIGTERM, _stop)
+    signal.signal(signal.SIGINT, _stop)
+    while not stop and time.monotonic() - t0 < duration_s:
+        time.sleep(0.2)
+    for pr in procs:
+        pr.terminate()
+    log({"type": "end", "t_wall": time.time(), "stopped_early": stop})
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--mode", choices=["none", "preheat", "periodic", "random"], required=True)
@@ -115,6 +155,9 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--mean-on-s", type=float, default=30.0)
     p.add_argument("--mean-off-s", type=float, default=90.0)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--kind", choices=["gpu", "cpu"], default="gpu",
+                   help="gpu: matmul contention on the GPU; cpu: busy loops on CPU cores only")  # fmt: skip
+    p.add_argument("--workers", type=int, default=0, help="CPU worker processes (0 = all cores)")
     p.add_argument("--dry-run", action="store_true", help="write the schedule only")
     a = p.parse_args(argv)
 
@@ -135,7 +178,10 @@ def main(argv: list[str] | None = None) -> None:
             }
         )
         if not a.dry_run and schedule:
-            burn(schedule, a.duration_s, a.size, a.duty, log)
+            if a.kind == "cpu":
+                burn_cpu(schedule, a.duration_s, a.workers, log)
+            else:
+                burn(schedule, a.duration_s, a.size, a.duty, log)
 
 
 if __name__ == "__main__":

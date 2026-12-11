@@ -193,3 +193,22 @@ def test_single_sample_flickers_do_not_label_steps():
     j = join_state(steps, tel)
     assert (j["mem_clock_mhz"] == 9001.0).sum() == 0
     assert j["mem_clock_mhz"].isna().sum() > 0
+
+
+def test_disturbance_effect_on_vs_off(tmp_path):
+    from capdrift.analysis.e0 import disturbance_effect
+
+    sched = [[60.0, 120.0], [180.0, 240.0]]
+    (tmp_path / "disturbance.jsonl").write_text(json.dumps(
+        {"type": "header", "t_wall_start": T0, "args": {"duration_s": 300, "kind": "cpu"}, "schedule": sched}) + "\n")
+    t = T0 + np.arange(0, 300, 0.03)
+    on = ((t - T0 >= 60) & (t - T0 < 120)) | ((t - T0 >= 180) & (t - T0 < 240))
+    steps = pd.DataFrame({"t_wall": t, "prefill_tokens": 0.0, "decode_reqs": 8.0,
+                          "elapsed_ms": np.where(on, 28.0, 23.0)})
+    tel = pd.DataFrame({"t_wall": t, "power_limit_w": np.where(on, 105.0, 120.0),
+                        "mem_clock_mhz": np.where(on, 9001.0, 11001.0), "sm_clock_mhz": 1800.0,
+                        "power_w": 110.0, "temp_c": 60.0})
+    e = disturbance_effect(tmp_path, steps, tel)
+    assert e["kind"] == "cpu" and abs(e["weighted_ratio_on_vs_off"] - 28 / 23) < 0.005
+    assert e["telemetry_on"]["mem_clock_share"] == {"9001.0": 1.0}
+    assert e["telemetry_off"]["frac_limit_below_ceiling"] == 0.0
