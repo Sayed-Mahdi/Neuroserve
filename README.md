@@ -115,5 +115,4 @@ under the project lead's direction:
 points to the code that produced it.
 - Commits authored by "Claude" were made in Claude Code sessions.
 - Commits of run data come from the project lead's machine.
-- From 11 December 2026, commits made with Claude Code have the project lead as author and Claude
-  as co-author.
+- From 11 December 2026, commits made with Claude Code are made under the project lead's name.
