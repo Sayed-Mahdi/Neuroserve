@@ -525,3 +525,56 @@ time matched on batch size. **Prediction if the shared-budget hypothesis holds:*
 during CPU-ON the limit drops, the 9001 MHz share rises and step time rises toward
 ~1.18×. **If not:** no ON/OFF difference beyond the run's own drift. Either outcome
 is logged. Test: `test_disturbance_effect_on_vs_off`; 30 tests pass.
+
+## L020 — 2026-12-11 — CPU-coupling test: analysis plan and corrections to L019 (before running)
+
+**Corrections to L019 (agreed with the PI):**
+- The ≈ 1 % agreement of the dominant cost-model terms across r1–r3 is **not yet an
+  established noise floor**. It comes from three runs on one evening, in one memory
+  state, with confounded order and temperature. It is an observation, not a gate threshold.
+- A **negative** result from the CPU-coupling test does **not** rule out CPU–GPU power
+  coupling. It would only show that *this* CPU load pattern (all-core busy loops,
+  60 s on / 60 s off, at this ambient and battery state) did not move the GPU
+  measurably within ±(the run's own drift). Platform budget policies may react to
+  other things: sustained vs bursty load, package temperature, longer time scales,
+  or battery state.
+
+**What the analysis separates** (`capdrift.analysis.e0.disturbance_effect`, all
+intervals labelled ON/OFF from the disturbance's own `disturbance.jsonl` clock,
+5 s after each switch excluded):
+1. *GPU execution time*: vLLM's per-step `elapsed_ms` (CUDA events), pure-decode steps
+   matched on batch size × KV-token bins, ON/OFF weighted ratio. Also computed
+   **within each memory-clock state**, so a slowdown *at the same memory clock* is
+   distinguished from a shift *between* states.
+   Caveat: `elapsed_ms` brackets the model forward on the GPU stream; with CUDA
+   graphs (decode) launch gaps are small, but CPU-side launch delay inside the
+   bracket is not strictly excluded. The within-state comparison is the check: if
+   CPU contention leaked into `elapsed_ms`, it would show at an unchanged memory clock.
+2. *CPU-side (host) delay*: host gap = wall time between consecutive iterations −
+   `elapsed_ms`; ON − OFF difference, matched on the same bins.
+3. *Power and clocks*: enforced limit, fraction of time below the ceiling, memory-clock
+   state shares, SM clock, board power, GPU temperature, ON vs OFF.
+4. *CPU utilisation*: new telemetry column `cpu_util_pct` (/proc/stat). **Under WSL
+   this is the VM's vCPUs only, not the whole Windows host.**
+5. *Requests*: requests ≥ 80 % inside ON or OFF intervals; TTFT/ITL medians, ITL p90.
+6. *Per cycle*: each ON interval against its adjacent OFF intervals (normalised step
+   time, temperature, slow-state share), so a monotonic drift is not mistaken for an
+   ON effect; plus a regression `norm step time ~ 1 + ON + GPU temperature + minutes`.
+
+**Interpretation rules (fixed now):** GPU-time ratio ≈ 1 within each memory state,
+with a host gap that rises during ON → CPU-side contention, not GPU slowdown. A shift to
+the 9001 MHz state or a lower limit during ON, with the ON coefficient surviving the
+temperature/time regression and holding in most cycles → evidence for coupling.
+
+**Safeguards:** the disturbance stops itself if the GPU reaches **87 °C** (NVML check
+each second, logged as `thermal_abort`). The laptop's own thermal protections are untouched.
+
+**Targeted follow-up if needed:** `configs/e0/09_cpu_coupling_pinned.yaml`, the same run
+with disjoint CPU sets via `taskset` (`cpu_affinity`: vLLM 0-7, AIPerf 8-11,
+disturbance 12-23), recorded in the manifest's commands. To be used if run 08 shows a
+host-gap or request-level effect, to test whether it is only contention. Caveat: WSL
+vCPUs are not pinned to fixed physical P/E cores, so this isolates scheduling, not silicon.
+
+**Scope:** after this diagnostic the project returns to capacity prediction and
+scheduler failure analysis. Laptop power management is not a research topic here.
+It is characterised only as far as it affects whether runs can be compared.

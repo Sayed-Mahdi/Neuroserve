@@ -102,6 +102,25 @@ def burn(schedule: list[Interval], duration_s: float, size: int, duty: float, lo
     log({"type": "end", "t_wall": time.time(), "stopped_early": stop})
 
 
+MAX_GPU_TEMP_C = 87  # stop the disturbance well before the GPU's own slowdown point
+
+
+def _gpu_temp_guard():
+    """Return a function reading GPU temperature (None if NVML is unavailable).
+
+    A safety stop for the disturbance only; the laptop's own thermal protection
+    (firmware, driver) stays fully active and is never overridden here.
+    """
+    try:
+        import pynvml as n
+
+        n.nvmlInit()
+        h = n.nvmlDeviceGetHandleByIndex(0)
+        return lambda: n.nvmlDeviceGetTemperature(h, n.NVML_TEMPERATURE_GPU)
+    except Exception:  # noqa: BLE001
+        return lambda: None
+
+
 def _cpu_worker(schedule: list[tuple[float, float]], t0: float, duration_s: float) -> None:
     """Busy-loop on one core while an interval is active (time.monotonic is system-wide)."""
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
@@ -120,13 +139,14 @@ def burn_cpu(schedule: list[Interval], duration_s: float, workers: int, log) -> 
     import multiprocessing as mp
     import os
 
-    n = workers or os.cpu_count() or 1
+    n = workers or len(os.sched_getaffinity(0)) or 1  # respects taskset
     t0 = time.monotonic()
     sched = [(iv.start_s, iv.end_s) for iv in schedule]
     procs = [mp.Process(target=_cpu_worker, args=(sched, t0, duration_s), daemon=True) for _ in range(n)]
     for pr in procs:
         pr.start()
     log({"type": "cpu_workers", "n": n, "t_wall": time.time()})
+    guard = _gpu_temp_guard()
     stop = False
 
     def _stop(*_):
@@ -137,6 +157,10 @@ def burn_cpu(schedule: list[Interval], duration_s: float, workers: int, log) -> 
     signal.signal(signal.SIGINT, _stop)
     while not stop and time.monotonic() - t0 < duration_s:
         time.sleep(0.2)
+        temp = guard()
+        if temp is not None and temp >= MAX_GPU_TEMP_C:
+            log({"type": "thermal_abort", "gpu_temp_c": temp, "t_wall": time.time()})
+            break
     for pr in procs:
         pr.terminate()
     log({"type": "end", "t_wall": time.time(), "stopped_early": stop})

@@ -186,6 +186,12 @@ def run(
     def event(name: str, **kw: Any) -> None:
         manifest["events"].append({"event": name, "t_wall": time.time(), **kw})
 
+    aff = cfg.get("cpu_affinity") or {}
+
+    def pin(cmd: list[str], who: str) -> list[str]:
+        """Restrict a process to CPU list `aff[who]` (e.g. "0-7") with taskset."""
+        return ["taskset", "-c", str(aff[who]), *cmd] if aff.get(who) else cmd
+
     port = int(cfg["vllm"].get("port", 8000))
     seed = int(cfg.get("seed_base", 0)) + repeat
     if fake:  # pipeline test without a GPU; see capdrift/fake_engine.py
@@ -222,7 +228,10 @@ def run(
         "--out", str(run_dir / "telemetry.jsonl"),
         "--interval-ms", str(cfg.get("telemetry", {}).get("interval_ms", 50)),
     ]  # fmt: skip
-    manifest["commands"] = {"vllm": vllm_cmd, "aiperf": aiperf_cmds, "telemetry": telem_cmd}
+    vllm_cmd = pin(vllm_cmd, "vllm")
+    aiperf_cmds = [pin(c, "aiperf") for c in aiperf_cmds]
+    manifest["commands"] = {"vllm": vllm_cmd, "aiperf": aiperf_cmds, "telemetry": telem_cmd,
+                            "cpu_affinity": aff}  # fmt: skip
     dist = cfg.get("disturbance") or {"mode": "none"}
     if dry_run:
         (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
@@ -264,6 +273,7 @@ def run(
             for k, v in dist.items():
                 dcmd += [f"--{k.replace('_', '-')}", str(v)]
             manifest["commands"]["disturbance"] = dcmd
+            dcmd = pin(dcmd, "disturbance")
             disturb = subprocess.Popen(dcmd)
             event("disturbance_started")
 

@@ -212,3 +212,40 @@ def test_disturbance_effect_on_vs_off(tmp_path):
     assert e["kind"] == "cpu" and abs(e["weighted_ratio_on_vs_off"] - 28 / 23) < 0.005
     assert e["telemetry_on"]["mem_clock_share"] == {"9001.0": 1.0}
     assert e["telemetry_off"]["frac_limit_below_ceiling"] == 0.0
+
+
+def test_disturbance_effect_separates_host_gap_from_gpu_time_and_temperature(tmp_path):
+    """CPU-ON adds 4 ms of host time per step but no GPU time; temperature drifts linearly."""
+    from capdrift.analysis.e0 import disturbance_effect
+
+    sched = [[60.0 + 120 * k, 120.0 + 120 * k] for k in range(5)]
+    (tmp_path / "disturbance.jsonl").write_text(json.dumps(
+        {"type": "header", "t_wall_start": T0, "args": {"duration_s": 660, "kind": "cpu"}, "schedule": sched}) + "\n")
+    rel = []
+    t, i = 0.0, 0
+    on_of = lambda x: any(a <= x < b for a, b in sched)  # noqa: E731
+    while t < 660:
+        rel.append(t)
+        t += (23.0 + (4.0 if on_of(t) else 0.0) + 2.0) / 1000  # GPU 23 ms + host gap 2 (+4 when ON)
+        i += 1
+    rel = np.array(rel)
+    steps = pd.DataFrame({"t_wall": T0 + rel, "iter": np.arange(len(rel)), "prefill_tokens": 0.0,
+                          "decode_reqs": 8.0, "elapsed_ms": 23.0})
+    tt = np.arange(0, 660, 0.05)
+    tel = pd.DataFrame({"t_wall": T0 + tt, "power_limit_w": 120.0, "mem_clock_mhz": 11001.0,
+                        "sm_clock_mhz": 1800.0, "power_w": 110.0, "temp_c": 50 + tt / 60, "cpu_util_pct": 10.0})
+    e = disturbance_effect(tmp_path, steps, tel)
+    assert e["gpu_elapsed"]["weighted_ratio_on_vs_off"] == 1.0
+    assert abs(e["host_gap"]["weighted_diff_ms_on_minus_off"] - 4.0) < 0.3
+    assert e["cycles_summary"]["n"] == 5 and e["cycles_summary"]["ratio_median"] == 1.0
+    assert abs(e["regression_norm_step_time"]["on"]) < 1e-6
+
+
+def test_cpu_reader_reports_utilisation(tmp_path):
+    from capdrift.telemetry import CpuReader
+
+    f = tmp_path / "stat"
+    f.write_text("cpu  100 0 100 800 0 0 0 0 0 0\n")
+    r = CpuReader(str(f))
+    f.write_text("cpu  150 0 150 900 0 0 0 0 0 0\n")  # +100 busy, +100 idle
+    assert r.util_pct() == 50.0

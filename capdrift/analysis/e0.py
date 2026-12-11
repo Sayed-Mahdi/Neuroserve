@@ -285,12 +285,21 @@ def memory_state_effect(steps: pd.DataFrame, tel: pd.DataFrame) -> dict[str, Any
     return out
 
 
-def disturbance_effect(run: Path, steps: pd.DataFrame, tel: pd.DataFrame,
-                       edge_s: float = 5.0) -> dict[str, Any]:  # fmt: skip
-    """Compare disturbance-ON and -OFF intervals: enforced limit, memory state, step time.
+def disturbance_effect(run: Path, steps: pd.DataFrame, tel: pd.DataFrame, edge_s: float = 5.0,
+                       req: pd.DataFrame | None = None) -> dict[str, Any]:  # fmt: skip
+    """Disturbance ON vs OFF, model-free, separating GPU-side from CPU-side effects (L019, L020).
 
-    Model-free: pure-decode steps matched on decode batch size. `edge_s` seconds after
-    every switch are excluded on both sides, so transients are not averaged in.
+    - GPU execution: vLLM's CUDA-event `elapsed_ms` for pure-decode steps, matched on
+      batch size, overall and **within a fixed memory-clock state** (if CPU load
+      raises elapsed time even within one state, the cause is not the state switch);
+    - CPU side: wall time between consecutive iterations minus `elapsed_ms`
+      ("host gap": scheduling, sampling, output processing on the CPU);
+    - request level: TTFT and ITL of requests lying ≥ 80 % inside one phase;
+    - hardware: enforced limit, memory-clock shares, SM clock, temperature, CPU use;
+    - per cycle: each ON interval against the OFF windows next to it, with its
+      temperatures, and a regression of normalised step time on ON + temperature
+      + time, so slow thermal drift is not credited to the disturbance.
+    `edge_s` seconds after every switch are excluded on both sides.
     """
     hdr = next((r for r in read_jsonl(run / "disturbance.jsonl") if r.get("type") == "header"), None)
     if hdr is None or not hdr.get("schedule"):
@@ -298,20 +307,26 @@ def disturbance_effect(run: Path, steps: pd.DataFrame, tel: pd.DataFrame,
     t0 = hdr["t_wall_start"]
     sched = [(t0 + a, t0 + b) for a, b in hdr["schedule"]]
     end = t0 + hdr["args"]["duration_s"]
+    aborted = [r for r in read_jsonl(run / "disturbance.jsonl") if r.get("type") == "thermal_abort"]
+    if aborted:
+        end = min(end, aborted[0]["t_wall"])
     edges = [x for iv in sched for x in iv]
 
     def label(t: pd.Series) -> pd.Series:
-        on = pd.Series(False, index=t.index)
+        tv = t.to_numpy()
+        on = np.zeros(len(tv), bool)
+        near = np.zeros(len(tv), bool)
         for a, b in sched:
-            on |= (t >= a) & (t < b)
-        near = pd.Series(False, index=t.index)
+            on |= (tv >= a) & (tv < b)
         for e in edges:
-            near |= (t >= e) & (t < e + edge_s)
-        out = pd.Series("off", index=t.index).where(~on, "on")
-        return out.where(~near & (t >= t0) & (t < end), "excluded")
+            near |= (tv >= e) & (tv < e + edge_s)
+        lab = np.where(on, "on", "off")
+        lab[near | (tv < t0) | (tv >= end)] = "excluded"
+        return pd.Series(lab, index=t.index)
 
     out: dict[str, Any] = {"kind": hdr["args"].get("kind", "gpu"), "intervals_on": len(sched),
-                           "edge_excluded_s": edge_s}  # fmt: skip
+                           "edge_excluded_s": edge_s, "thermal_abort": aborted[0] if aborted else None}  # fmt: skip
+    ceiling = float(tel["power_limit_w"].quantile(0.99)) if tel is not None and not tel.empty else None
     if tel is not None and not tel.empty:
         tl = tel.assign(phase=label(tel["t_wall"]))
         for ph in ("on", "off"):
@@ -319,23 +334,113 @@ def disturbance_effect(run: Path, steps: pd.DataFrame, tel: pd.DataFrame,
             if len(w):
                 out[f"telemetry_{ph}"] = {
                     "limit_w_median": round(float(w["power_limit_w"].median()), 1),
-                    "frac_limit_below_ceiling": round(float((w["power_limit_w"] < tel["power_limit_w"].quantile(0.99) - 2).mean()), 3),
-                    "mem_clock_share": {str(k): round(float(v), 3) for k, v in w["mem_clock_mhz"].value_counts(normalize=True).items()},
+                    "frac_limit_below_ceiling": round(float((w["power_limit_w"] < ceiling - 2).mean()), 3),
+                    "mem_clock_share": {str(k): round(float(v), 3) for k, v in
+                                        w["mem_clock_mhz"].value_counts(normalize=True).items()},
                     "sm_clock_median": float(w["sm_clock_mhz"].median()),
                     "power_w_median": round(float(w["power_w"].median()), 1),
                     "temp_c_median": float(w["temp_c"].median()),
+                    "cpu_util_pct_median": (float(w["cpu_util_pct"].median())
+                                            if "cpu_util_pct" in w and w["cpu_util_pct"].notna().any() else None),
                 }  # fmt: skip
-    d = steps[steps["prefill_tokens"] == 0].assign(phase=lambda x: label(x["t_wall"]))
-    rows = []
-    for b, g in d.groupby(pd.cut(d["decode_reqs"], [0, 1, 4, 8, 16, 32, 64, 128, 1024]), observed=True):
-        med = g.groupby("phase")["elapsed_ms"].agg(["size", "median"])
-        if {"on", "off"} <= set(med.index) and med.loc["on", "size"] >= 20 and med.loc["off", "size"] >= 20:
-            rows.append({"decode_reqs": str(b), "n_on": int(med.loc["on", "size"]), "n_off": int(med.loc["off", "size"]),
-                         "step_time_ratio_on_vs_off": round(float(med.loc["on", "median"] / med.loc["off", "median"]), 3)})  # fmt: skip
-    out["matched_decode_steps"] = rows
-    if rows:
-        w = np.array([min(r["n_on"], r["n_off"]) for r in rows], float)
-        out["weighted_ratio_on_vs_off"] = round(float(np.average([r["step_time_ratio_on_vs_off"] for r in rows], weights=w)), 3)
+
+    # per-step quantities
+    d = steps.sort_values("t_wall").copy()
+    consecutive = d["iter"].diff() == 1 if "iter" in d else pd.Series(False, index=d.index)
+    d["wall_ms"] = (d["t_wall"].diff() * 1000).where(consecutive)
+    d["host_gap_ms"] = d["wall_ms"] - d["elapsed_ms"]
+    d = d[d["prefill_tokens"] == 0]
+    if tel is not None and not tel.empty and "mem_clock_mhz" in tel:
+        d = join_state(d, tel)
+    d["phase"] = label(d["t_wall"])
+    d["bin"] = pd.cut(d["decode_reqs"], [0, 1, 4, 8, 16, 32, 64, 128, 1024]).astype(str)
+
+    def matched(frame: pd.DataFrame, col: str) -> dict[str, Any]:
+        rows = []
+        for b, g in frame.groupby("bin"):
+            med = g.groupby("phase")[col].agg(["size", "median"])
+            if {"on", "off"} <= set(med.index) and min(med.loc["on", "size"], med.loc["off", "size"]) >= 20:
+                rows.append({"decode_reqs": b, "n_on": int(med.loc["on", "size"]), "n_off": int(med.loc["off", "size"]),
+                             "on_median": round(float(med.loc["on", "median"]), 3),
+                             "off_median": round(float(med.loc["off", "median"]), 3)})  # fmt: skip
+        res: dict[str, Any] = {"cells": rows}
+        if rows:
+            w = np.array([min(r["n_on"], r["n_off"]) for r in rows], float)
+            if col == "host_gap_ms":
+                res["weighted_diff_ms_on_minus_off"] = round(float(np.average(
+                    [r["on_median"] - r["off_median"] for r in rows], weights=w)), 3)  # fmt: skip
+            else:
+                res["weighted_ratio_on_vs_off"] = round(float(np.average(
+                    [r["on_median"] / r["off_median"] for r in rows], weights=w)), 3)  # fmt: skip
+        return res
+
+    gpu = matched(d, "elapsed_ms")
+    out["gpu_elapsed"] = gpu
+    out["matched_decode_steps"] = gpu["cells"]  # kept for older reports
+    if "weighted_ratio_on_vs_off" in gpu:
+        out["weighted_ratio_on_vs_off"] = gpu["weighted_ratio_on_vs_off"]
+    if "mem_clock_mhz" in d:
+        out["gpu_elapsed_within_memory_state"] = {
+            str(m): matched(d[d["mem_clock_mhz"] == m], "elapsed_ms")
+            for m in sorted(d["mem_clock_mhz"].dropna().unique()) if m > 1000}  # fmt: skip
+    out["host_gap"] = matched(d.dropna(subset=["host_gap_ms"]), "host_gap_ms")
+
+    # requests
+    if req is not None and not req.empty and "latency_ms" in req:
+        r = req.dropna(subset=["latency_ms"]).copy()
+        r["t_end"] = r["t_start"] + r["latency_ms"] / 1000
+        frac_on = np.zeros(len(r))
+        for a, b in sched:
+            ov = (np.minimum(r["t_end"], b) - np.maximum(r["t_start"], a)).clip(lower=0)
+            frac_on += (ov / (r["t_end"] - r["t_start"]).clip(lower=1e-6)).to_numpy()
+        r["phase"] = np.where(frac_on >= 0.8, "on", np.where(frac_on <= 0.2, "off", "mixed"))
+        r = r[(r["t_start"] >= t0) & (r["t_end"] < end)]
+        out["requests"] = {ph: {"n": int(len(g)),
+                                "ttft_ms_median": float(g["ttft_ms"].median()),
+                                "itl_ms_median": float(g["itl_ms"].median()),
+                                "itl_ms_p90": float(g["itl_ms"].quantile(0.9))}
+                           for ph, g in r.groupby("phase") if len(g)}  # fmt: skip
+
+    # per cycle, and a regression that separates ON from temperature and time
+    off_ref = d[d["phase"] == "off"].groupby("bin")["elapsed_ms"].median()
+    d["norm"] = d["elapsed_ms"] / d["bin"].map(off_ref)
+    temp = None
+    if tel is not None and not tel.empty:
+        temp = pd.merge_asof(d[["t_wall"]].sort_values("t_wall"), tel[["t_wall", "temp_c"]].sort_values("t_wall"),
+                             on="t_wall", direction="nearest")["temp_c"].to_numpy()  # fmt: skip
+        d = d.sort_values("t_wall").assign(temp_c=temp)
+    cycles = []
+    for k, (a, b) in enumerate(sched):
+        if a >= end:
+            break
+        on_w = d[(d["t_wall"] >= a + edge_s) & (d["t_wall"] < b)]
+        off_w = d[((d["t_wall"] >= a - (b - a)) & (d["t_wall"] < a))
+                  | ((d["t_wall"] >= b + edge_s) & (d["t_wall"] < b + (b - a)))]  # fmt: skip
+        if len(on_w) >= 20 and len(off_w) >= 20:
+            c = {"cycle": k, "start_s": round(a - t0, 1),
+                 "norm_step_time_on": round(float(on_w["norm"].median()), 3),
+                 "norm_step_time_off_adjacent": round(float(off_w["norm"].median()), 3)}  # fmt: skip
+            c["ratio"] = round(c["norm_step_time_on"] / c["norm_step_time_off_adjacent"], 3)
+            if "temp_c" in d:
+                c["temp_on"], c["temp_off"] = float(on_w["temp_c"].median()), float(off_w["temp_c"].median())
+            if "mem_clock_mhz" in d:
+                c["slow_state_share_on"] = round(float((on_w["mem_clock_mhz"] < 10000).mean()), 3)
+                c["slow_state_share_off"] = round(float((off_w["mem_clock_mhz"] < 10000).mean()), 3)
+            cycles.append(c)
+    out["cycles"] = cycles
+    if cycles:
+        rs = [c["ratio"] for c in cycles]
+        out["cycles_summary"] = {"n": len(rs), "ratio_median": float(np.median(rs)),
+                                 "ratio_min": min(rs), "ratio_max": max(rs),
+                                 "cycles_with_ratio_above_1": int(sum(x > 1 for x in rs))}  # fmt: skip
+    reg = d[d["phase"].isin(["on", "off"])].dropna(subset=["norm"])
+    if "temp_c" in reg and len(reg) > 100:
+        X = np.column_stack([np.ones(len(reg)), (reg["phase"] == "on").astype(float),
+                             reg["temp_c"] - reg["temp_c"].mean(), (reg["t_wall"] - t0) / 60])  # fmt: skip
+        coef, *_ = np.linalg.lstsq(X, reg["norm"].to_numpy(), rcond=None)
+        out["regression_norm_step_time"] = {"on": round(float(coef[1]), 4), "per_deg_c": round(float(coef[2]), 4),
+                                            "per_minute": round(float(coef[3]), 4), "n": int(len(reg)),
+                                            "note": "normalised step time ~ 1 + on + temperature + time"}  # fmt: skip
     return out
 
 
@@ -726,7 +831,7 @@ def analyze(
         "power_stability": power_stability(tel, run, reference=ref),
         "versions": versions(),
         "slo_impact": slo_summary,
-        "disturbance_effect": disturbance_effect(run, steps, tel),
+        "disturbance_effect": disturbance_effect(run, steps, tel, req=req),
         "memory_state_effect": memory_state_effect(steps, tel),
     }
     figs = plot(run, df, steps, req_joined)

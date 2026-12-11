@@ -40,6 +40,35 @@ def decode_throttle(mask: int | None) -> list[str]:
     return [name for bit, name in THROTTLE_BITS.items() if mask & bit]
 
 
+class CpuReader:
+    """Whole-machine CPU utilisation from /proc/stat, as seen by Linux.
+
+    Under WSL2 this is the utilisation of the WSL VM's virtual CPUs: it includes
+    vLLM, AIPerf and the CPU disturbance, but not Windows-side processes.
+    """
+
+    def __init__(self, path: str = "/proc/stat"):
+        self.path = path
+        self.prev = self._read()
+
+    def _read(self) -> tuple[int, int] | None:
+        try:
+            with open(self.path) as f:
+                v = [int(x) for x in f.readline().split()[1:]]
+            idle = v[3] + (v[4] if len(v) > 4 else 0)
+            return sum(v), idle
+        except Exception:  # noqa: BLE001 - not Linux
+            return None
+
+    def util_pct(self) -> float | None:
+        cur = self._read()
+        if cur is None or self.prev is None:
+            return None
+        dt, di = cur[0] - self.prev[0], cur[1] - self.prev[1]
+        self.prev = cur
+        return None if dt <= 0 else round(100.0 * (1 - di / dt), 1)
+
+
 class NvmlReader:
     """Reads one sample from one GPU. Unsupported queries return None."""
 
@@ -50,6 +79,7 @@ class NvmlReader:
         nvml.nvmlInit()
         self.handle = nvml.nvmlDeviceGetHandleByIndex(index)
         self.unsupported: set[str] = set()
+        self.cpu = CpuReader()
         n = nvml
         h = self.handle
         throttle = getattr(n, "nvmlDeviceGetCurrentClocksEventReasons", None) or n.nvmlDeviceGetCurrentClocksThrottleReasons
@@ -103,6 +133,7 @@ class NvmlReader:
                 self.unsupported.add(key)
                 rec[key] = None
         rec["throttle"] = decode_throttle(rec.get("throttle_mask"))
+        rec["cpu_util_pct"] = self.cpu.util_pct()
         return rec
 
 
