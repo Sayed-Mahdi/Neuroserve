@@ -1,0 +1,1904 @@
+{
+  "data": [
+    {
+      "session_id": "session_000000",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " earMenas I did not think This amorous surfeiter would have donned his helm For such a petty war His soldiership Is twice the other twain But let us rear The higher our opinion that our stirring Can from the lap of Egypts widow pluck The neer lustwearied Antony MENAS I cannot hope Caesar and Antony shall well greet together His wife thats dead did trespasses to Caesar His brother warred upon him although I think Not moved by Antony POMPEY I know not Menas How lesser enmities may give way to greater Weret not that we stand up against them all Twere"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000001",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " better spoken EDGAR Come on sir heres the place Stand still How fearful And dizzy tis to cast ones eyes so low The crows and choughs that wing the midway air Show scarce so gross as beetles Half way down Hangs one that gathers samphiredreadful trade Methinks he seems no bigger than his head The fishermen that walk upon the beach Appear like mice and yond tall anchoring bark Diminishd to her cock her cock a buoy Almost too small for sight the murmuring surge That on thunnumberd idle pebble chafes Cannot be heard so high Ill look no more L"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000002",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ins Do curse the gout serpigo and the rheum For ending thee no sooner Thou hast nor youth nor age But as it were an afterdinners sleep Dreaming on both for all thy blessed youth Becomes as aged and doth beg the alms Of palsied eld and when thou art old and rich Thou hast neither heat affection limb nor beauty To make thy riches pleasant Whats yet in this That bears the name of life Yet in this life Lie hid more thousand deaths yet death we fear That makes these odds all even CLAUDIO I humbly thank you To sue to live I find I seek to die And seeking"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000003",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " but death Shall eer divorce my dignities WOLSEY Pray hear me QUEEN KATHERINE Would I had never trod this English earth Or felt the flatteries that grow upon it Ye have angels faces but heaven knows your hearts What will become of me now wretched lady I am the most unhappy woman living To her Women Alas poor wenches where are now your fortunes Shipwrecked upon a kingdom where no pity No friends no hope no kindred weep for me Almost no grave allowed me like the lily That once was mistress of the field and flourished Ill hang my head and perish WOLSE"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000004",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " be thy life For a more blustrous birth had never babe Quiet and gentle thy conditions for Thou art the rudeliest welcome to this world That ever was princes child Happy what follows Thou hast as chiding a nativity As fire air water earth and heaven can make To herald thee from the womb Even at the first thy loss is more than can Thy portage quit with all thou canst find here Now the good gods throw their best eyes upont Enter two Sailors FIRST SAILOR What courage sir God save you PERICLES Courage enough I do not fear the flaw It hath done to me the worst Yet for the love Of"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000005",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " of evil Doth all the noble substance of a doubt To his own scandal HORATIO Look my lord it comes Enter Ghost HAMLET Angels and ministers of grace defend us Be thou a spirit of health or goblin damnd Bring with thee airs from heaven or blasts from hell Be thy intents wicked or charitable Thou comst in such a questionable shape That I will speak to thee Ill call thee Hamlet King father royal Dane O answer me Let me not burst in ignorance but tell Why thy canonizd bones hearsed in death Have burst their cerements why the sepulchre Wherein we saw thee quietly inurnd Hath op"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000006",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "self art coming To see performed the dreaded act which thou So soughtst to hinder Enter Caesar and all his train marching ALL A way there a way for Caesar DOLABELLA O sir you are too sure an augurer That you did fear is done CAESAR Bravest at the last She levelled at our purposes and being royal Took her own way The manner of their deaths I do not see them bleed DOLABELLA Who was last with them FIRST GUARD A simple countryman that brought her figs This was his basket CAESAR Poisoned then FIRST GUARD O Caesar This Charmian lived but now she stood"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000007",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Truly the lady fathers herself Be happy lady for you are like an honourable father BENEDICK If Signior Leonato be her father she would not have his head on her shoulders for all Messina as like him as she is BEATRICE I wonder that you will still be talking Signior Benedick nobody marks you BENEDICK What my dear Lady Disdain are you yet living BEATRICE Is it possible Disdain should die while she hath such meet food to feed it as Signior Benedick Courtesy itself must convert to disdain if you come in her presence BENEDICK Then is courtesy a turncoat But it is"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000008",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " with unnumberd sparks They are all fire and every one doth shine But theres but one in all doth hold his place So in the world tis furnishd well with men And men are flesh and blood and apprehensive Yet in the number I do know but one That unassailable holds on his rank Unshakd of motion and that I am he Let me a little show it even in this That I was constant Cimber should be banishd And constant do remain to keep him so CINNA O Caesar CAESAR Hence wilt thou lift up Olympus DECIUS Great Caesar CAESAR Doth"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000009",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "bear for shame my lords GARDINER I have done CROMWELL And I CHANCELLOR Then thus for you my lord it stands agreed I take it by all voices that forthwith You be conveyed to th Tower a prisoner There to remain till the Kings further pleasure Be known unto us Are you all agreed lords ALL We are CRANMER Is there no other way of mercy But I must needs to th Tower my lords GARDINER What other Would you expect You are strangely troublesome Let some o th guard be ready there Enter the guard CRANMER For me Must I go like a traitor thither GARD"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000010",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "zine a most notorious pirate A man of Claudios years his beard and head Just of his colour What if we do omit This reprobate till he were well inclined And satisfy the Deputy with the visage Of Ragozine more like to Claudio DUKE O tis an accident that heaven provides Dispatch it presently the hour draws on Prefixed by Angelo See this be done And sent according to command whiles I Persuade this rude wretch willingly to die PROVOST This shall be done good father presently But Barnardine must die this afternoon And how shall we continue Claudio To save me from the danger that"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000011",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " destruction sicken answer me To what I ask you FIRST WITCH Speak SECOND WITCH Demand THIRD WITCH Well answer FIRST WITCH Say if thoudst rather hear it from our mouths Or from our masters MACBETH Call em let me see em FIRST WITCH Pour in sows blood that hath eaten Her nine farrow grease thats sweaten From the murderers gibbet throw Into the flame ALL Come high or low Thyself and office deftly show Thunder An Apparition of an armed Head rises MACBETH Tell me thou unknown power FIRST WITCH He knows thy thought Hear his speech but say thou naught APPARITION"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000012",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " shameful doom This said he sets his foot upon the light For light and lust are deadly enemies Shame folded up in blind concealing night When most unseen then most doth tyrannize The wolf hath seized his prey the poor lamb cries Till with her own white fleece her voice controlled Entombs her outcry in her lips sweet fold For with the nightly linen that she wears He pens her piteous clamours in her head Cooling his hot face in the chastest tears That ever modest eyes with sorrow shed O that prone lust should stain so pure a bed The spots whereof could weeping purify Her tears should drop on them perpetually But"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000013",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " I love thee not therefore pursue me not Where is Lysander and fair Hermia The one Ill slay the other slayeth me Thou toldst me they were stoln into this wood And here am I and wode within this wood Because I cannot meet with Hermia Hence get thee gone and follow me no more HELENA You draw me you hardhearted adamant But yet you draw not iron for my heart Is true as steel Leave you your power to draw And I shall have no power to follow you DEMETRIUS Do I entice you Do I speak you fair Or rather do I not in plainest truth"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000014",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " of many good I think him best JULIA Your reason LUCETTA I have no other but a womans reason I think him so because I think him so JULIA And wouldst thou have me cast my love on him LUCETTA Ay if you thought your love not cast away JULIA Why he of all the rest hath never moved me LUCETTA Yet he of all the rest I think best loves ye JULIA His little speaking shows his love but small LUCETTA Fire thats closest kept burns most of all JULIA They do not love that do not show their love LUCETTA O they love"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000015",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " your wit What was a month old at Cains birth thats not five weeks old as yet HOLOFERNES Dictynna goodman Dull Dictynna goodman Dull DULL What is Dictynna NATHANIEL A title to Phoebe to Luna to the moon HOLOFERNES The moon was a month old when Adam was no more And raught not to five weeks when he came to fivescore Th allusion holds in the exchange DULL Tis true indeed The collusion holds in the exchange HOLOFERNES God comfort thy capacity I say th allusion holds in the exchange D"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000016",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " safety raise me from my knees Or else for ever be confixed here A marble monument ANGELO I did but smile till now Now good my lord give me the scope of justice My patience here is touched I do perceive These poor informal women are no more But instruments of some more mightier member That sets them on Let me have way my lord To find this practice out DUKE Ay with my heart And punish them to your height of pleasure Thou foolish friar and thou pernicious woman Compact with her thats gone thinkst thou thy oaths Though they would swear down each particular saint Were testimonies against his worth and credit Thats"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000017",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " I have BOLINGBROKE You shall KING RICHARD Then give me leave to go BOLINGBROKE Whither KING RICHARD Whither you will so I were from your sights BOLINGBROKE Go some of you convey him to the Tower KING RICHARD O good Convey Conveyers are you all That rise thus nimbly by a true kings fall Exeunt King Richard and Guard BOLINGBROKE On Wednesday next we solemnly set down Our coronation Lords prepare yourselves Exeunt all but the Bishop of Carlisle the Abbot of Westminster and Aumerle ABBOT"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000018",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " as you are Would we could see you at Corinth APEMANTUS Good gramercy Enter Page FOOL Look you here comes my mistress page PAGE To the Fool Why how now captain What do you in this wise company How dost thou Apemantus APEMANTUS Would I had a rod in my mouth that I might answer thee profitably PAGE Prithee Apemantus read me the superscription of these letters I know not which is which APEMANTUS Canst not read PAGE No APEMANTUS There will little learning die then that day thou art hanged This is to Lord Tim"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000019",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " mark of my shoulder the mole in my neck the great wart on my left arm that I amazed ran from her as a witch And I think if my breast had not been made of faith and my heart of steel she had transformed me to a curtal dog and made me turn i the wheel ANTIPHOLUS OF SYRACUSE Go hie thee presently post to the road And if the wind blow any way from shore I will not harbour in this town tonight If any bark put forth come to the mart Where I will walk till thou return to me If everyone knows us and we know none Tis time I think to trudge"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000020",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " well How dost thou my good fellow CLOWN Truly sir the better for my foes and the worse for my friends DUKE Just the contrary the better for thy friends CLOWN No sir the worse DUKE How can that be CLOWN Marry sir they praise me and make an ass of me Now my foes tell me plainly I am an ass so that by my foes sir I profit in the knowledge of myself and by my friends I am abused So that conclusions to be as kisses if your four negatives make your two affirmatives why then the worse for my friends and the better for my foes DUKE Why this is excellent C"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000021",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " play a merchants part And venture madly on a desperate mart TRANIO Twas a commodity lay fretting by you Twill bring you gain or perish on the seas BAPTISTA The gain I seek is quiet in the match GREMIO No doubt but he hath got a quiet catch But now Baptista to your younger daughter Now is the day we long have looked for I am your neighbour and was suitor first TRANIO And I am one that love Bianca more Than words can witness or your thoughts can guess GREMIO Youngling thou canst not love so dear as I TRANIO Greybeard thy love doth freeze"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000022",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " is able to overtake seventeen years old It were a goot motion if we leave our pribbles and prabbles and desire a marriage between Master Abraham and Mistress Anne Page SHALLOW Did her grandsire leave her seven hundred pound EVANS Ay and her father is make her a petter penny SHALLOW I know the young gentlewoman she has good gifts EVANS Seven hundred pounds and possibilities is goot gifts SHALLOW Well let us see honest Master Page Is Falstaff there EVANS Shall I tell you a lie I do despise a liar as I do despise one that is false or as I despise one that is"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000023",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Bid farewell to your sisters CORDELIA The jewels of our father with washd eyes Cordelia leaves you I know you what you are And like a sister am most loath to call Your faults as they are namd Love well our father To your professed bosoms I commit him But yet alas stood I within his grace I would prefer him to a better place So farewell to you both REGAN Prescribe not us our duties GONERIL Let your study Be to content your lord who hath receivd you At fortunes alms You have obedience scanted And well are worth the want that you have wanted CORDELIA Time"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000024",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " with womens voices Strive to speak big and clap their female joints In stiff unwieldy arms against thy crown Thy very beadsmen learn to bend their bows Of doublefatal yew against thy state Yea distaffwomen manage rusty bills Against thy seat Both young and old rebel And all goes worse than I have power to tell KING RICHARD Too well too well thou tellst a tale so ill Where is the Earl of Wiltshire Where is Bagot What is become of Bushy Where is Green That they have let the dangerous enemy Measure our confines with such peaceful steps If we prevail their heads shall pay for it I warrant"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000025",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " that I were away For youll prove perjured if you make me stay The King reads the paper BEROWNE To Rosaline Did not I dance with you in Brabant once ROSALINE Did not I dance with you in Brabant once BEROWNE I know you did ROSALINE How needless was it then To ask the question BEROWNE You must not be so quick ROSALINE Tis long of you that spur me with such questions BEROWNE Your wits too hot it speeds too fast twill tire ROSALINE Not till it leave the rider in the mire BEROWNE What time o day"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000026",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " rather had eleven die nobly for their country than one voluptuously surfeit out of action Enter a Gentlewoman GENTLEWOMAN Madam the Lady Valeria is come to visit you VIRGILIA Beseech you give me leave to retire myselfVOLUMNIA Indeed you shall not Methinks I hear hither your husbands drum See him pluck Aufidius down by th hair As children from a bear the Volsces shunning him Methinks I see him stamp thus and call thus Come on you cowards You were got in fear Though you were born in Rome His bloody brow With his mailed hand then wiping"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000027",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Our general has sworn you out of reprieve and pardon MENENIUS Sirrah if thy captain knew I were here he would use me with estimation SECOND WATCH Come my captain knows you not MENENIUS I mean thy general FIRST WATCH My general cares not for you Back I say go lest I let forth your half pint of blood Back Thats the utmost of your having Back MENENIUS Nay but fellow fellow Enter Coriolanus with Aufidius CORIOLANUS Whats the matter MENENIUS Now you companion Ill say an errand for you You shall know now that I am in estimation you shall perceive that"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000028",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " her a thousand ways She treads the path that she untreads again 908 Her more than haste is mated with delays Like the proceedings of a drunken brain Full of respects yet naught at all respecting In hand with all things naught at all effecting Here kenneld in a brake she finds a hound 913 And asks the weary caitiff for his master And there another licking of his wound Gainst venomd sores the only sovereign plaster 916 And here she meets another sadly scowling To whom she speaks and he replies with howling When he hath ceasd his illresounding noise Another flapmouthd"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000029",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " passd through not without much content In many singularities but we saw not That which my daughter came to look upon The statue of her mother PAULINA As she livd peerless So her dead likeness I do well believe Excels whatever yet you lookd upon Or hand of man hath done therefore I keep it Lonely apart But here it is prepare To see the life as lively mockd as ever Still sleep mockd death Behold and say tis well Paulina undraws a curtain and discovers Hermione standing as a statue I like your silence it the more shows off Your wonder but yet speak First you my liege Comes it"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000030",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Pray you content What Oswald ho To the Fool You sir more knave than fool after your master FOOL Nuncle Lear nuncle Lear tarry and take the fool with thee A fox when one has caught her And such a daughter Should sure to the slaughter If my cap would buy a halter So the fool follows after Exit GONERIL This man hath had good counselA hundred knights Tis politic and safe to let him keep At point a hundred knights yes that on every dream Each buzz each fancy each complaint dislike He may enguard his dotage with their powers And hold our lives in mercy Oswald I say AL"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000031",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " lad Ill make one An I do not call me villain and baffle mePRINCE I see a good amendment of life in thee from praying to pursetaking FALSTAFF Why Hal tis my vocation Hal tis no sin for a man to labour in his vocation Enter Poins PoinsNow shall we know if Gadshill have set a match O if men were to be saved by merit what hole in hell were hot enough for him This is the most omnipotent villain that ever cried Stand to a true man PRINCE Good morrow Ned POINS Good morrow sweet HalWhat says Monsieur Rem"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000032",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " all my powers address your love and might To honour Helen and to be her knight Exit HERMIA Starting Help me Lysander help me Do thy best To pluck this crawling serpent from my breast Ay me for pity What a dream was here Lysander look how I do quake with fear Methought a serpent eat my heart away And you sat smiling at his cruel prey Lysander What removed Lysander lord What out of hearing Gone No sound no word Alack where are you Speak and if you hear Speak of all loves I swoon almost with fear No Then I well perceive you are not nigh Either death or you"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000033",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " hearts not whipped out of his trade Exit ESCALUS Come hither to me Master Elbow Come hither Master Constable How long have you been in this place of constable ELBOW Seven year and a half sir ESCALUS I thought by the readiness in the office you had continued in it sometime You say seven years together ELBOW And a half sir ESCALUS Alas it hath been great pains to you They do you wrong to put you so oft upont Are there not men in your ward sufficient to serve it ELBOW Faith sir few of any wit in such matters As they are chosen they are glad"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000034",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " and I would have you served with the best FALSTAFF Will you tell me Master Shallow how to choose a man Care I for the limb the thews the stature bulk and big assemblance of a man Give me the spirit Master Shallow Heres Wart You see what a ragged appearance it is He shall charge you and discharge you with the motion of a pewterers hammer come off and on swifter than he that gibbets on the brewers bucket And this same halffaced fellow Shadow give me this man He presents no mark to the enemy The foeman may with as great aim level at the edge"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000035",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " What woman in the city do I name When that I say the citywoman bears The cost of princes on unworthy shoulders Who can come in and say that I mean her When such a one as she such is her neighbour Or what is he of basest function That says his bravery is not on my cost Thinking that I mean him but therein suits His folly to the mettle of my speech There then How then what then Let me see wherein My tongue hath wronged him If it do him right Then he hath wronged himself If he be free Why then my taxing like a wildgoose flies Unclaimed of any man But who comes"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000036",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " with his soul heaven if it be thy will Exit Enter young Clifford YOUNG CLIFFORD Shame and confusion All is on the rout Fear frames disorder and disorder wounds Where it should guard O war thou son of hell Whom angry heavens do make their minister Throw in the frozen bosoms of our part Hot coals of vengeance Let no soldier fly He that is truly dedicate to war Hath no selflove nor he that loves himself Hath not essentially but by circumstance The name of valour Sees his dead father O let the vile world end And the premised flames of the last day Knit earth and heaven together Now let the general trumpet"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000037",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " ivory conduits coral cisterns filling One justly weeps the other takes in hand No cause but company of her drops spilling Their gentle sex to weep are often willing Grieving themselves to guess at others smarts And then they drown their eyes or break their hearts For men have marble women waxen minds And therefore are they formed as marble will The weak oppressed th impression of strange kinds Is formed in them by force by fraud or skill Then call them not the authors of their ill No more than wax shall be accounted evil Wherein is stamped the semblance of a devil Their smoothness like a goodly champaign plain"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000038",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " forbid thee shall the Duke Instantly know and of that letter too This seems a fair deserving and must draw me That which my father loses no less than all The younger rises when the old doth fall Exit SCENE IV A part of the Heath with a Hovel Storm continues Enter Lear Kent and Fool KENT Here is the place my lord good my lord enter The tyranny of the open nights too rough For nature to endure LEAR Let me alone KENT Good my lord enter here LEAR Wilt break my heart KENT I had rather break mine own Good my lord enter LEAR Thou thinkst tis much that this contentious storm"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000039",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " heaven performd That is to be the champion of our church What since thou sworst is sworn against thyself And may not be performed by thyself For that which thou hast sworn to do amiss Is not amiss when it is truly done And being not done where doing tends to ill The truth is then most done not doing it The better act of purposes mistook Is to mistake again though indirect Yet indirection thereby grows direct And falsehood falsehood cures as fire cools fire Within the scorched veins of one newburnd It is religion that doth make vows kept But thou hast sworn against religion By what thou swearst against"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000040",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " th hands Who now are here taking their leaves of me Who am prepared against your territories Though not for Rome itself CORIOLANUS You bless me gods AUFIDIUS Therefore most absolute sir if thou wilt have The leading of thine own revenges take Th one half of my commission and set down As best thou art experienced since thou knowst Thy countrys strength and weaknessthine own ways Whether to knock against the gates of Rome Or rudely visit them in parts remote To fright them ere destroy But come in Let me commend thee first to those that shall Say yea to thy desires A thousand welcomes And more a"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000041",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " great reasonable great Marry for my part I think the Duke hath lost never a man but one that is like to be executed for robbing a church one Bardolph if your Majesty know the man His face is all bubukles and whelks and knobs and flames o fire and his lips blows at his nose and it is like a coal of fire sometimes plue and sometimes red but his nose is executed and his fires out KING HENRY We would have all such offenders so cut off and we give express charge that in our marches through the country there be nothing compelld from the villages nothing taken but paid for none of the"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000042",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ONTES How Away with that audacious lady Antigonus I chargd thee that she should not come about me I knew she would ANTIGONUS I told her so my lord On your displeasures peril and on mine She should not visit you LEONTES What canst not rule her PAULINA From all dishonesty he can In this Unless he take the course that you have done Commit me for committing honourtrust it He shall not rule me ANTIGONUS La you now you hear When she will take the rein I let her run But shell not stumble PAULINA Good my liege I come And I beseech you"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000043",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " kind aunt of Gloucester Now for my life shes wandering to the Tower On pure hearts love to greet the tender Prince Daughter well met ANNE God give your Graces both A happy and a joyful time of day QUEEN ELIZABETH As much to you good sister Whither away ANNE No farther than the Tower and as I guess Upon the like devotion as yourselves To gratulate the gentle Princes there QUEEN ELIZABETH Kind sister thanks well enter all together Enter Brakenbury And in good time here the Lieutenant comes Master Lieutenant pray you by your leave How doth the Prince and my young son of York BRA"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000044",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " peril to my soul It is no sin at all but charity ANGELO Pleased you to dot at peril of your soul Were equal poise of sin and charity ISABELLA That I do beg his life if it be sin Heaven let me bear it You granting of my suit If that be sin Ill make it my morn prayer To have it added to the faults of mine And nothing of your answer ANGELO Nay but hear me Your sense pursues not mine Either you are ignorant Or seem so crafty and thats not good ISABELLA Let me be ignorant and in nothing good But graciously to know I am no better"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000045",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " By whom Aeneas AENEAS Troilus by Menelaus TROILUS Let Paris bleed tis but a scar to scorn Paris is gord with Menelaus horn Alarum AENEAS Hark what good sport is out of town today TROILUS Better at home if would I might were may But to the sport abroad Are you bound thither AENEAS In all swift haste TROILUS Come go we then together Exeunt SCENE II Troy A street Enter Cressida and her man Alexander CRESSIDA Who were those went by ALEXANDER Queen Hecuba and Helen"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000046",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " and not our tongues RICHARD Your eyes drop millstones when fools eyes fall tears I like you lads About your business straight Go go dispatch BOTH MURDERERS We will my noble lord Exeunt SCENE IV London A Room in the Tower Enter Clarence and Keeper KEEPER Why looks your Grace so heavily today CLARENCE O I have passed a miserable night So full of fearful dreams of ugly sights That as I am a Christian faithful man I would not spend another such a night Though twere to buy a world of happy days So full of dismal terror was the time KEEPER What was your dream my lord I"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000047",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " retires There ant shall please you a foolish mild man an honest man look you and soon dashed He is a marvellous good neighbour faith and a very good bowler but for Alisander alas you see how tisa little oerparted But there are Worthies acoming will speak their mind in some other sort PRINCESS Stand aside good Pompey Enter Holofernes the Pedant as Judas and Moth the Boy as Hercules HOLOFERNES Great Hercules is presented by this imp Whose club killed Cerberus that threeheaded canus And when he was a babe a child a shrimp Thus did"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000048",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " side will mock another the other too CORNWALL If you see vengeance FIRST SERVANT Hold your hand my lord I have servd you ever since I was a child But better service have I never done you Than now to bid you hold REGAN How now you dog FIRST SERVANT If you did wear a beard upon your chin Id shake it on this quarrel What do you mean CORNWALL My villain Draws and runs at him FIRST SERVANT Nay then come on and take the chance of anger Draws They fight Cornwall is wounded REGAN To another servant Give me thy sword A peasant stand up thus Snatches a sword comes"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000049",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " more suns than one LUCIUS What boots it thee to call thyself a sun MARCUS Romes emperor and nephew break the parle These quarrels must be quietly debated The feast is ready which the careful Titus Hath ordained to an honourable end For peace for love for league and good to Rome Please you therefore draw nigh and take your places SATURNINUS Marcus we will Trumpets sounding enter Titus like a cook placing the dishes with Young Lucius and others and Lavinia with a veil over her face TITUS Welcome my lord welcome dread queen Welcome ye warlike Goths welcome Lucius And"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000050",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " the French Kings sister To wife for Edward If this news be true Poor queen and son your labour is but lost For Warwick is a subtle orator And Lewis a prince soon won with moving words By this account then Margaret may win him For shes a woman to be pitied much Her sighs will make a battry in his breast Her tears will pierce into a marble heart The tiger will be mild whiles she doth mourn And Nero will be tainted with remorse To hear and see her plaints her brinish tears Ay but shes come to beg Warwick to give She on his left side craving aid for Henry He on his"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000051",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " time of the moon than at other some is it notJAILER She is continually in a harmless distemper sleeps little altogether without appetite save often drinking dreaming of another world and a better and what broken piece of matter soeer shes about the name Palamon lards it that she farces every business withal fits it to every question Enter Jailers Daughter Look where she comes you shall perceive her behaviour DAUGHTER I have forgot it quite The burden on t was Downa downa and penned by no worse man than Geraldo Emilias schoolmaster Hes as fantastical too as ever he may go upons legs"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000052",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " he is he cannot but be wise But pardon father Nestor were your days As green as Ajax and your brain so temperd You should not have the eminence of him But be as Ajax AJAX Shall I call you father NESTOR Ay my good son DIOMEDES Be ruld by him Lord Ajax ULYSSES There is no tarrying here the hart Achilles Keeps thicket Please it our great general To call together all his state of war Fresh kings are come to Troy Tomorrow We must with all our main of power stand fast And heres a lordcome knights from east to west And cull their flower Ajax shall cope"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000053",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " my sport and profit I hate the Moor And it is thought abroad that twixt my sheets He has done my office I know not if t be true But I for mere suspicion in that kind Will do as if for surety He holds me well The better shall my purpose work on him Cassios a proper man Let me see now To get his place and to plume up my will In double knavery How how Lets see After some time to abuse Othellos ear That he is too familiar with his wife He hath a person and a smooth dispose To be suspected framd to make women false The Moor is of a free"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000054",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " too And let me have them very well perfumd For she is sweeter than perfume itself To whom they go to What will you read to her LUCENTIO Whateer I read to her Ill plead for you As for my patron stand you so assurd As firmly as yourself were still in place Yea and perhaps with more successful words Than you unless you were a scholar sir GREMIO O this learning what a thing it is GRUMIO O this woodcock what an ass it is PETRUCHIO Peace sirrah HORTENSIO Grumio mum God save you Signior Gremio GREMIO And"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000055",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " that is the humour of it but adieu PISTOL Let housewifery appear Keep close I thee command HOSTESS Farewell adieu Exeunt SCENE IV France The Kings palace Flourish Enter the French King the Dauphin the Dukes of Berry and Brittany the Constable and others FRENCH KING Thus comes the English with full power upon us And more than carefully it us concerns To answer royally in our defences Therefore the Dukes of Berry and of Brittany Of Brabant and of Orleans shall make forth And you Prince Dauphin with all swift dispatch To line and new repair our towns of war With"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000056",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ff and the long Marry I wad full fain heard some question tween you tway FLUELLEN Captain Macmorris I think look you under your correction there is not many of your nation MACMORRIS Of my nation What ish my nation Ish a villain and a bastard and a knave and a rascal What ish my nation Who talks of my nation FLUELLEN Look you if you take the matter otherwise than is meant Captain Macmorris peradventure I shall think you do not use me with that affability as in discretion you ought to use me look you being as good a man as yourself"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000057",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " her honourable name To make a bastard and a slave of me The world will say he is not Talbots blood That basely fled when noble Talbot stood TALBOT Fly to revenge my death if I be slain JOHN TALBOT He that flies so will neer return again TALBOT If we both stay we both are sure to die JOHN TALBOT Then let me stay and father do you fly Your loss is great so your regard should be My worth unknown no loss is known in me Upon my death the French can little boast In yours they will in you all hopes are lost Flight cannot stain the honour you have won"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000058",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " VALENTINE To be in love where scorn is bought with groans Coy looks with heartsore sighs one fading moments mirth With twenty watchful weary tedious nights If haply won perhaps a hapless gain If lost why then a grievous labour won However but a folly bought with wit Or else a wit by folly vanquished PROTEUS So by your circumstance you call me fool VALENTINE So by your circumstance I fear youll prove PROTEUS Tis love you cavil at I am not Love VALENTINE Love is your master for he masters you And he that is so yoked by a"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000059",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " has a grim appearance and thy face Bears a command int Though thy tackles torn Thou showst a noble vessel Whats thy name CORIOLANUS Prepare thy brow to frown Knowst thou me yet AUFIDIUS I know thee not Thy name CORIOLANUS My name is Caius Martius who hath done To thee particularly and to all the Volsces Great hurt and mischief thereto witness may My surname Coriolanus The painful service The extreme dangers and the drops of blood Shed for my thankless country are requited But with that surname a good memory And witness of the malice and displeasure Which thou"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000060",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Garden Scene II A Room in Leonatos House Scene III A Street Scene IV A Room in Leonatos House Scene V Another Room in Leonatos House ACT IV Scene I The Inside of a Church Scene II A Prison ACT V Scene I Before Leonatos House Scene II Leonatos Garden Scene III The Inside of a Church Scene IV A Room in Leonatos House Dramatis Person DON PEDRO Prince of Arragon DON JOHN his bastard Brother CLAUDIO a young Lord of Florence BENEDICK a young Lord of Padua LEONATO Governor of Messina ANTONIO his Brother BALTHASAR Servant to Don Pedro BORACHIO follower"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000061",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "RESS QUICKLY This is my doing now Nay said I will you cast away your child on a fool and a physician Look on Master Fenton This is my doing FENTON I thank thee and I pray thee once tonight Give my sweet Nan this ring Theres for thy pains MISTRESS QUICKLY Now Heaven send thee good fortune Exit Fenton A kind heart he hath A woman would run through fire and water for such a kind heart But yet I would my master had Mistress Anne or I would Master Slender had her or in sooth I would Master Fenton had her I will do what I can for them all three for so"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000062",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " singing love sometime through the nose as if you snuffed up love by smelling love with your hat penthouselike oer the shop of your eyes with your arms crossed on your thinbelly doublet like a rabbit on a spit or your hands in your pocket like a man after the old painting and keep not too long in one tune but a snip and away These are compliments these are humours these betray nice wenches that would be betrayed without these and make them men of notedo you note methat most are affected to theseARMADO How hast thou purchased this experience MOTH By my penny of observation ARMADO But Ob"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000063",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " I give my daughter to him and will make Her portion equal his FLORIZEL O that must be I th virtue of your daughter one being dead I shall have more than you can dream of yet Enough then for your wonder But come on Contract us fore these witnesses SHEPHERD Come your hand And daughter yours POLIXENES Soft swain awhile beseech you Have you a father FLORIZEL I have but what of him POLIXENES Knows he of this FLORIZEL He neither does nor shall POLIXENES Methinks a father Is at the nuptial of his son a guest That best becomes the"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000064",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " only life Revive look up or I will die with theeHelp help Call help Enter Capulet CAPULET For shame bring Juliet forth her lord is come NURSE Shes dead deceasd shes dead alack the day LADY CAPULET Alack the day shes dead shes dead shes dead CAPULET Ha Let me see her Out alas Shes cold Her blood is settled and her joints are stiff Life and these lips have long been separated Death lies on her like an untimely frost Upon the sweetest flower of all the field NURSE O lamentable day LADY CAPULET"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000065",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " the sensible Benedicks head CLAUDIO Yea and text underneath Here dwells Benedick the married man BENEDICK Fare you well boy you know my mind I will leave you now to your gossiplike humour you break jests as braggarts do their blades which God be thanked hurt not My lord for your many courtesies I thank you I must discontinue your company Your brother the bastard is fled from Messina you have among you killed a sweet and innocent lady For my Lord Lackbeard there he and I shall meet and till then peace be with him Exit DON PEDRO He is in earnest CLAUDIO In most"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000066",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " killed the deer FIRST LORD Sir it was I JAQUES Lets present him to the Duke like a Roman conqueror and it would do well to set the deers horns upon his head for a branch of victory Have you no song forester for this purpose SECOND LORD Yes sir JAQUES Sing it Tis no matter how it be in tune so it make noise enough SONG SECOND LORD Sings What shall he have that killed the deer His leather skin and horns to wear Then sing him home The rest shall bear this burden Take thou no scorn to wear the horn It was a crest ere thou wast born Thy fathers father wore it And"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000067",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " acts are queens PERDITA O Doricles Your praises are too large But that your youth And the true blood which peeps fairly through t Do plainly give you out an unstained shepherd With wisdom I might fear my Doricles You wood me the false way FLORIZEL I think you have As little skill to fear as I have purpose To put you to t But come our dance I pray Your hand my Perdita So turtles pair That never mean to part PERDITA Ill swear for em POLIXENES This is the prettiest lowborn lass that ever Ran on the greensward Nothing she does or seems But sm"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000068",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " From so divine a temple to commix With winds that sailors rail at GUIDERIUS I do note That grief and patience rooted in him both Mingle their spurs together ARVIRAGUS Grow patience And let the stinking elder grief untwine His perishing root with the increasing vine BELARIUS It is great morning Come away Whos there Enter Cloten CLOTEN I cannot find those runagates that villain Hath mockd me I am faint BELARIUS Those runagates Means he not us I partly know him tis Cloten the son o th Queen I fear some ambush I saw him not these many"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000069",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Would not my lords return to me again After they heard young Arthur was alive BASTARD They found him dead and cast into the streets An empty casket where the jewel of life By some damnd hand was robbd and taen away KING JOHN That villain Hubert told me he did live BASTARD So on my soul he did for aught he knew But wherefore do you droop Why look you sad Be great in act as you have been in thought Let not the world see fear and sad distrust Govern the motion of a kingly eye Be stirring as the time be fire with fire Threaten the threatner and"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000070",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " the like This is the pit and this the eldertree Look sirs if you can find the huntsman out That should have murdered Bassianus here AARON My gracious lord here is the bag of gold Showing it SATURNINUS To Titus Two of thy whelps fell curs of bloody kind Have here bereft my brother of his life Sirs drag them from the pit unto the prison There let them bide until we have devised Some neverheardof torturing pain for them TAMORA What are they in this pit O wondrous thing How easily murder is discovered TITUS High emperor upon my feeble knee"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000071",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " the just gods gainsay That any drop thou borrowdst from thy mother My sacred aunt should by my mortal sword Be drained Let me embrace thee Ajax By him that thunders thou hast lusty arms Hector would have them fall upon him thus Cousin all honour to thee AJAX I thank thee Hector Thou art too gentle and too free a man I came to kill thee cousin and bear hence A great addition earned in thy death HECTOR Not Neoptolemus so mirable On whose bright crest Fame with her loudst Oyes Cries This is he could promise to himself A thought of added honour torn from Hector AENEAS There is expect"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000072",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "orgon The other way s a Mars To Mardian Bid you Alexas Bring me word how tall she is Pity me Charmian But do not speak to me Lead me to my chamber Exeunt SCENE VI Near Misenum Flourish Enter Pompey and Menas at one door with drum and trumpet at another Caesar Lepidus Antony Enobarbus Maecenas Agrippa with Soldiers marching POMPEY Your hostages I have so have you mine And we shall talk before we fight CAESAR Most meet That first we come to words and therefore have we Our written purposes before us sent Which if thou hast considered"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000073",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " that our fathers would applaud our loves To seal our happiness with their consents O heavenly Julia ANTONIO How now What letter are you reading there PROTEUS Mayt please your lordship tis a word or two Of commendations sent from Valentine Delivered by a friend that came from him ANTONIO Lend me the letter Let me see what news PROTEUS There is no news my lord but that he writes How happily he lives how well beloved And daily graced by the Emperor Wishing me with him partner of his fortune ANTONIO And how stand you affected to his wish PROTEUS As one relying on your"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000074",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Gracious so please you We will bestow ourselvesTo Ophelia Read on this book That show of such an exercise may colour Your lonelinessWe are oft to blame in this Tis too much provd that with devotions visage And pious action we do sugar oer The devil himself KING Aside O tis too true How smart a lash that speech doth give my conscience The harlots cheek beautied with plastering art Is not more ugly to the thing that helps it Than is my deed to my most painted word O heavy burden POLONIUS I hear him coming Lets withdraw my lord Exeunt King and Pol"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000075",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " for heaven Enter behind Prince Henry and Poins disguised as drawers FALSTAFF Peace good Doll do not speak like a deathshead do not bid me remember mine end DOLL Sirrah what humour s the Prince of FALSTAFF A good shallow young fellow he would have made a good pantler he would ha chipped bread well DOLL They say Poins has a good wit FALSTAFF He a good wit Hang him baboon His wits as thick as Tewksbury mustard theres no more conceit in him than is in a mallet DOLL Why does the Prince love him so then FALSTAFF"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000076",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " forty sir BARDOLPH Go to stand aside FEEBLE By my troth I care not A man can die but once We owe God a death Ill neer bear a base mind An t be my destiny so an t be not so No mans too good to serves prince and let it go which way it will he that dies this year is quit for the next BARDOLPH Well said thart a good fellow FEEBLE Faith Ill bear no base mind Enter Falstaff and the Justices FALSTAFF Come sir which men shall I have SHALLOW Four of which you please BARDOLPH Sir a word with"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000077",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Winchester with their Servingmen MAYOR See the coast cleard and then we will depart Good God these nobles should such stomachs bear I myself fight not once in forty year Exeunt SCENE IV Orleans Enter on the walls a Master Gunner and his Boy MASTER GUNNER Sirrah thou knowst how Orleans is besieged And how the English have the suburbs wonBOY Father I know and oft have shot at them Howeer unfortunate I missd my aim MASTER GUNNER But now thou shalt not Be thou ruled by me Chief mastergunner am I of this town Something I must do to procure me grace The Pr"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000078",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " go about Therefore great France My mourning and important tears hath pitied No blown ambition doth our arms incite But love dear love and our agd fathers right Soon may I hear and see him Exeunt SCENE V A Room in Gloucesters Castle Enter Regan and Oswald REGAN But are my brothers powers set forth OSWALD Ay madam REGAN Himself in person there OSWALD Madam with much ado Your sister is the better soldier REGAN Lord Edmund spake not with your lord at home OSWALD No madam REGAN What might import my sisters letter to him OSWALD I"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000079",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "air Pray you make haste Exeunt Rosencrantz and Guildenstern And England if my love thou holdst at aught As my great power thereof may give thee sense Since yet thy cicatrice looks raw and red After the Danish sword and thy free awe Pays homage to usthou mayst not coldly set Our sovereign process which imports at full By letters conjuring to that effect The present death of Hamlet Do it England For like the hectic in my blood he rages And thou must cure me Till I know tis done Howeer my haps my joys were neer begun Exit SCENE IV A plain"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000080",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " sequence thus MARCUS I think she means that there were more than one Confederate in the fact Ay more there was Or else to heaven she heaves them for revenge TITUS Lucius what book is that she tosseth so YOUNG LUCIUS Grandsire tis Ovids Metamorphosis My mother gave it me MARCUS For love of her thats gone Perhaps she culled it from among the rest TITUS Soft So busily she turns the leaves Help her What would she find Lavinia shall I read This is the tragic tale of Philomel And treats of Tereus treason"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000081",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " on you fat and greasy citizens Tis just the fashion Wherefore do you look Upon that poor and broken bankrupt there Thus most invectively he pierceth through The body of the country city court Yea and of this our life swearing that we Are mere usurpers tyrants and whats worse To fright the animals and to kill them up In their assigned and native dwellingplace DUKE SENIOR And did you leave him in this contemplation SECOND LORD We did my lord weeping and commenting Upon the sobbing deer DUKE SENIOR Show me the place I love to cope him in these sullen fits For then hes full of"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000082",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " sweet That the sense aches at thee Would thou hadst neer been born DESDEMONA Alas what ignorant sin have I committed OTHELLO Was this fair paper this most goodly book Made to write whore upon What committed Committed O thou public commoner I should make very forges of my cheeks That would to cinders burn up modesty Did I but speak thy deeds What committed Heaven stops the nose at it and the moon winks The bawdy wind that kisses all it meets Is hushd within the hollow mine of earth And will not hear it What committed Impudent strumpet DESDEMONA"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000083",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "ait majestical and his general behaviour vain ridiculous and thrasonical He is too picked too spruce too affected too odd as it were too peregrinate as I may call it NATHANIEL A most singular and choice epithet Draws out his tablebook HOLOFERNES He draweth out the thread of his verbosity finer than the staple of his argument I abhor such fanatical phantasimes such insociable and pointdevise companions such rackers of orthography as to speak dout sine b when he should say doubt det when he should pronounce debtd e b t not d e t He clep"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000084",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " command you in his Highness name to repair to your several dwellingplaces and not to wear handle or use any sword weapon or dagger henceforward upon pain of death GLOUCESTER Cardinal Ill be no breaker of the law But we shall meet and break our minds at large WINCHESTER Gloucester we will meet to thy cost be sure Thy heartblood I will have for this days work MAYOR Ill call for clubs if you will not away This Cardinals more haughty than the devil GLOUCESTER Mayor farewell Thou dost but what thou mayst WINCHESTER Abominable Gloucester guard thy head For I intend to have it ere"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000085",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " knows He cannot so precisely weed this land As his misdoubts present occasion His foes are so enrooted with his friends That plucking to unfix an enemy He doth unfasten so and shake a friend So that this land like an offensive wife That hath enraged him on to offer strokes As he is striking holds his infant up And hangs resolved correction in the arm That was upreard to execution HASTINGS Besides the King hath wasted all his rods On late offenders that he now doth lack The very instruments of chastisement So that his power like to a fangless lion May offer but not hold ARCHB"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000086",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " Caesar It will inflame you it will make you mad Tis good you know not that you are his heirs For if you should O what would come of it FOURTH CITIZEN Read the will Well hear it Antony You shall read us the will Caesars will ANTONY Will you be patient Will you stay awhile I have oershot myself to tell you of it I fear I wrong the honourable men Whose daggers have stabbd Caesar I do fear it FOURTH CITIZEN They were traitors Honourable men CITIZENS The will The testament SECOND CITIZEN They were villains murderers The will Read the"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000087",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " good will is showed thought come too short The actor may plead pardon Ill none now Give me mine angle well to the river There My music playing far off I will betray Tawnyfinned fishes My bended hook shall pierce Their slimy jaws and as I draw them up Ill think them every one an Antony And say Ah ha Youre caught CHARMIAN Twas merry when You wagered on your angling when your diver Did hang a salt fish on his hook which he With fervency drew up CLEOPATRA That timeO times I laughed him out of patience and that night I laughed him into patience and next"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000088",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " so long live no sorrow But killd itself much sooner POLIXENES Dear my brother Let him that was the cause of this have power To take off so much grief from you as he Will piece up in himself PAULINA Indeed my lord If I had thought the sight of my poor image Would thus have wrought youfor the stone is mine Id not have showd it LEONTES Do not draw the curtain PAULINA No longer shall you gaze ont lest your fancy May think anon it moves LEONTES Let be let be Would I were dead but that methinks already What was he that did make it See my lord Would"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000089",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " his man with a drum and sandbag and Prentices drinking to him 1 NEIGHBOUR Here neighbour Horner I drink to you in a cup of sack and fear not neighbour you shall do well enough 2 NEIGHBOUR And here neighbour heres a cup of charneco 3 NEIGHBOUR And heres a pot of good double beer neighbour Drink and fear not your man HORNER Let it come i faith and Ill pledge you all and a fig for Peter 1 PRENTICE Here Peter I drink to thee and be not afraid 2 PRENTICE Be merry Peter and fear not thy master"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000090",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " SOLDIER No sir I warrant you FIRST LORD But what linseywoolsey has thou to speak to us again FIRST SOLDIER Een such as you speak to me FIRST LORD He must think us some band of strangers i the adversarys entertainment Now he hath a smack of all neighbouring languages therefore we must every one be a man of his own fancy not to know what we speak one to another so we seem to know is to know straight our purpose choughs language gabble enough and good enough As for you interpreter you must seem very politic But couch ho Here he comes to beguile two hours in a sleep and then to return"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000091",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " bound we are not ourselves When nature being oppressd commands the mind To suffer with the body Ill forbear And am fallen out with my more headier will To take the indisposd and sickly fit For the sound man Looking on Kent Death on my state Wherefore Should he sit here This act persuades me That this remotion of the Duke and her Is practice only Give me my servant forth Go tell the Duke ands wife Id speak with them Now presently bid them come forth and hear me Or at their chamber door Ill beat the drum Till it cry sleep to death GLOUCESTER I would have all well betwix"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000092",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " have ESCALUS This comes off well Heres a wise officer ANGELO Go to What quality are they of Elbow is your name Why dost thou not speak Elbow POMPEY He cannot sir Hes out at elbow ANGELO What are you sir ELBOW He sir A tapster sir parcel bawd one that serves a bad woman whose house sir was as they say plucked down in the suburbs and now she professes a hothouse which I think is a very ill house too ESCALUS How know you that ELBOW My wife sir whom I detest before heaven and your honour ESC"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000093",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " a wench of excellent discourse Pretty and witty wild and yet too gentle There will we dine This woman that I mean My wife but I protest without desert Hath oftentimes upbraided me withal To her will we to dinnerGet you home And fetch the chain by this I know tis made Bring it I pray you to the Porpentine For theres the house That chain will I bestow Be it for nothing but to spite my wife Upon mine hostess there Good sir make haste Since mine own doors refuse to entertain me Ill knock elsewhere to see if theyll disdain me ANGELO Ill meet you at that place some hour hence"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000094",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " an action of battery against him if there be any law in Illyria Though I struck him first yet its no matter for that SEBASTIAN Let go thy hand SIR TOBY Come sir I will not let you go Come my young soldier put up your iron you are well fleshed Come on SEBASTIAN I will be free from thee What wouldst thou now If thou darst tempt me further draw thy sword Draws SIR TOBY What what Nay then I must have an ounce or two of this malapert blood from you Draws Enter Olivia OLIVIA Hold Toby On thy life I charge thee hold SIR"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000095",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " off And pay the debt I never promised By how much better than my word I am By so much shall I falsify mens hopes And like bright metal on a sullen ground My reformation glittring oer my fault Shall show more goodly and attract more eyes Than that which hath no foil to set it off Ill so offend to make offence a skill Redeeming time when men think least I will Exit SCENE III The Same A Room in the Palace Enter King Henry Northumberland Worcester Hotspur Sir Walter Blunt and others KING My blood hath been too cold and temperate Unapt to stir at these indignities And you"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000096",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " whispers that canst make A cripple flourish with his crutch and cure him Before Apollo that mayst force the king To be his subjects vassal and induce Stale gravity to dance The polled bachelor Whose youth like wanton boys through bonfires Have skipped thy flame at seventy thou canst catch And make him to the scorn of his hoarse throat Abuse young lays of love What godlike power Hast thou not power upon To Phbus thou Addst flames hotter than his the heavenly fires Did scorch his mortal son thine him The huntress All moist and cold some say began to throw Her bow away and sigh Take to"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000097",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " not be by the persuasion of his new feasting FIRST FRIEND I should think so He hath sent me an earnest inviting which many my near occasions did urge me to put off but he hath conjured me beyond them and I must needs appear SECOND FRIEND In like manner was I in debt to my importunate business but he would not hear my excuse I am sorry when he sent to borrow of me that my provision was out FIRST FRIEND I am sick of that grief too as I understand how all things go SECOND FRIEND Every man heres so What would he have borrowed you FIRST FRIEND A thousand pieces SECOND FRIEND A thousand pieces FIRST FRIEND What of you"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000098",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " alive A fish he smells like a fish a very ancient and fishlike smell a kind of not of the newest PoorJohn A strange fish Were I in England now as once I was and had but this fish painted not a holiday fool there but would give a piece of silver there would this monster make a man any strange beast there makes a man When they will not give a doit to relieve a lame beggar they will lay out ten to see a dead Indian Leggd like a man and his fins like arms Warm o my troth I do now let loose my opinion hold it no longer this is no fish but an islander that hath"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "session_000099",
+      "payloads": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "MAN Never greater Nor Ill assure you better taken sir SECOND GENTLEMAN May I be bold to ask what that contains That paper in your hand FIRST GENTLEMAN Yes tis the list Of those that claim their offices this day By custom of the coronation The Duke of Suffolk is the first and claims To be High Steward next the Duke of Norfolk He to be Earl Marshal You may read the rest SECOND GENTLEMAN I thank you sir Had I not known those customs I should have been beholding to your paper But I beseech you whats become of Katherine The Princess Dowager How goes her business FIRST GENT"
+            }
+          ],
+          "model": "meta-llama/Llama-3.1-8B-Instruct",
+          "stream": true,
+          "max_completion_tokens": 3000,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      ]
+    }
+  ]
+}
