@@ -47,7 +47,15 @@ import pandas as pd
 
 from capdrift.analysis.e0 import load_reference, load_steps
 from capdrift.sim.engine import Capacity, Engine, EngineConfig, OpenLoop, Request, request_rows
-from capdrift.sim.policy import ModelCapacity, NowcastCapacity, OracleCapacity, ReactiveCapacity, SLOPolicy
+from capdrift.sim.policy import (
+    ModelCapacity,
+    NowcastCapacity,
+    OracleCapacity,
+    PackServeCapacity,
+    ReactiveCapacity,
+    ScalarReactiveCapacity,
+    SLOPolicy,
+)
 from capdrift.sim.replay import SLOS, _disturbance_windows, capacity_traces
 
 # E0c engine and workload (configs/e0/05_near_saturation.yaml)
@@ -59,11 +67,19 @@ CPU_ON_PF = 1.198  # prefill slowdown with the CPU load on (L021)
 WARMUP_S = 20.0  # requests sent in the first and last 20 s are not scored
 
 MARGINS = (-0.1, 0.0, 0.1, 0.2)  # targets = SLO x (1 - margin)
+DEFAULT_VARIANTS = ("fcfs", "model", "reactive", "nowcast", "oracle")
+VARIANT_ORDER = ("fcfs", "model", "reactive", "reactive_scalar", "packserve", "nowcast", "oracle")
+RIVALS = ("reactive_scalar", "packserve")  # single-factor estimators the two-factor one is compared with
+REFERENCE_ONLY = ("nowcast", "oracle")  # not realisable: never the best baseline
 GRID = {
     "fcfs": [{}],
     "model": [{"margin": m, "kv_reserve": k} for m in MARGINS for k in (False, True)],
     "reactive": [{"margin": m, "kv_reserve": k, "tau_s": tau}
                  for m in MARGINS for k in (False, True) for tau in (0.25, 1.0, 4.0)],
+    "reactive_scalar": [{"margin": m, "kv_reserve": k, "tau_s": tau}
+                        for m in MARGINS for k in (False, True) for tau in (0.25, 1.0, 4.0)],
+    "packserve": [{"margin": m, "kv_reserve": k, "weight": w}  # PackServe uses weight 0.02
+                  for m in MARGINS for k in (False, True) for w in (0.02, 0.1, 0.3)],
     "nowcast": [{"margin": m, "kv_reserve": k} for m in MARGINS for k in (False, True)],
     "oracle": [{"margin": m, "kv_reserve": k} for m in MARGINS for k in (False, True)],
 }  # fmt: skip
@@ -106,6 +122,15 @@ def telegraph_trace(mean_dwell_s: float, duration_s: float, seed: int, lo: float
     return Trace(f"telegraph_{mean_dwell_s:g}s", s, np.ones(n))
 
 
+def independent_trace(mean_dwell_s: float, duration_s: float, seed: int, hi_dec: float = 1.2,
+                      hi_pf: float = 1.2) -> Trace:  # fmt: skip
+    """s_dec and s_pf switch independently (two telegraph processes): the case a single
+    capacity factor cannot represent."""
+    d = telegraph_trace(mean_dwell_s, duration_s, seed, 1.0, hi_dec).s_dec
+    p = telegraph_trace(mean_dwell_s, duration_s, seed + 1000, 1.0, hi_pf).s_dec
+    return Trace(f"independent_{mean_dwell_s:g}s", d, p)
+
+
 def measured_trace(run: Path, beta: dict[str, float]) -> Trace:
     tr = capacity_traces(load_steps(run), beta, 1.0)
     s_dec = tr["s_dec"].to_numpy(float)
@@ -145,19 +170,33 @@ def workload(rate: float, duration_s: float, seed: int) -> list[Request]:
 # ---------- one simulation ----------
 
 
+def make_info(variant: str, params: dict[str, Any], beta: dict[str, float], cap: Capacity) -> ModelCapacity:
+    """The capacity information a policy variant gets (policy.py)."""
+    return {"model": lambda: ModelCapacity(),
+            "reactive": lambda: ReactiveCapacity(beta, params.get("tau_s", 1.0)),
+            "reactive_scalar": lambda: ScalarReactiveCapacity(beta, params.get("tau_s", 1.0)),
+            "packserve": lambda: PackServeCapacity(beta, params.get("weight", 0.02)),
+            "nowcast": lambda: NowcastCapacity(cap),
+            "oracle": lambda: OracleCapacity(cap)}[variant]()  # fmt: skip
+
+
+def attach_policy(eng: Engine, cap: Capacity, beta: dict[str, float], variant: str, params: dict[str, Any],
+                  slo: str) -> SLOPolicy | None:  # fmt: skip
+    """Attach the variant's SLO policy to the engine (none for fcfs: stock vLLM)."""
+    if variant == "fcfs":
+        return None
+    ttft, tpot = SLOS[slo]
+    pol = SLOPolicy(beta, ttft, tpot, make_info(variant, params, beta, cap), params.get("margin", 0.0),
+                    params.get("kv_reserve", False))  # fmt: skip
+    pol.attach(eng)
+    return pol
+
+
 def simulate(trace: Trace, beta: dict[str, float], reqs: list[Request], variant: str,
              params: dict[str, Any], slo: str) -> tuple[pd.DataFrame, dict[str, Any]]:  # fmt: skip
     cap = trace.capacity(beta)
     eng = Engine(EngineConfig(kv_blocks=KV_BLOCKS), cap)
-    pol = None
-    if variant != "fcfs":
-        ttft, tpot = SLOS[slo]
-        info = {"model": lambda: ModelCapacity(),
-                "reactive": lambda: ReactiveCapacity(beta, params.get("tau_s", 1.0)),
-                "nowcast": lambda: NowcastCapacity(cap),
-                "oracle": lambda: OracleCapacity(cap)}[variant]()  # fmt: skip
-        pol = SLOPolicy(beta, ttft, tpot, info, params.get("margin", 0.0), params.get("kv_reserve", False))
-        pol.attach(eng)
+    pol = attach_policy(eng, cap, beta, variant, params, slo)
     eng.run(OpenLoop(reqs))
     df = pd.DataFrame(request_rows(eng.finished + eng.rejected, eng.cfg.delta_out_ms))
     extra = {"preemptions": eng.n_preemptions, "steps": len(eng.step_log),
@@ -201,7 +240,8 @@ def _job(args: tuple) -> dict[str, Any]:
 
 
 def run_pilot(traces: list[Trace], beta: dict[str, float], loads: list[float], slos: list[str],
-              tune_seeds: list[int], eval_seeds: list[int], workers: int = 4) -> pd.DataFrame:  # fmt: skip
+              tune_seeds: list[int], eval_seeds: list[int], workers: int = 4,
+              variants: tuple[str, ...] = DEFAULT_VARIANTS) -> pd.DataFrame:  # fmt: skip
     t_start = time.time()
     defs = {name: SLOS[name] for name in slos}
     with ProcessPoolExecutor(workers) as ex:
@@ -209,7 +249,7 @@ def run_pilot(traces: list[Trace], beta: dict[str, float], loads: list[float], s
         print(f"saturation (req/s): {sat}  [{time.time() - t_start:.0f} s]", flush=True)
         jobs = [(tr, beta, ld, ld * sat[tr.name], s, slo, v, p, defs)
                 for tr in traces for ld in loads for slo in slos for s in tune_seeds
-                for v, grid in GRID.items() for p in grid]  # fmt: skip
+                for v in variants for p in GRID[v]]  # fmt: skip
         tune = pd.DataFrame(list(ex.map(_job, jobs, chunksize=4)))
         print(f"tuning: {len(jobs)} simulations [{time.time() - t_start:.0f} s]", flush=True)
         best = (tune.groupby(["trace", "load", "slo", "variant", "params"])["attain"].mean()
@@ -235,14 +275,18 @@ def summarise(res: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for (tr, ld, slo), g in ev.groupby(["trace", "load", "slo"], sort=False):
         piv = g.pivot_table(index="seed", columns="variant", values="attain")
-        base = [v for v in ("fcfs", "model", "reactive") if v in piv]
+        base = [v for v in piv.columns if v not in REFERENCE_ONLY]
         best_base = piv[base].mean().idxmax()
-        gain = piv["oracle"] - piv[best_base]
+        gain = piv["oracle"] - piv[best_base] if "oracle" in piv else piv[best_base] * math.nan
         row = {"trace": tr, "load": ld, "slo": slo, "rate": float(g["rate"].iloc[0])}
-        for v in ("fcfs", "model", "reactive", "nowcast", "oracle"):
-            if v in piv:
-                row[v] = float(piv[v].mean())
-                row[f"{v}_params"] = g[g["variant"] == v]["params"].iloc[0]
+        for v in piv.columns:
+            row[v] = float(piv[v].mean())
+            row[f"{v}_params"] = g[g["variant"] == v]["params"].iloc[0]
+        for v in RIVALS:  # the two-factor estimator against single-factor rivals, paired by seed
+            if "reactive" in piv and v in piv:
+                d = piv["reactive"] - piv[v]
+                row.update({f"two_factor_vs_{v}": float(d.mean()), f"two_factor_vs_{v}_min": float(d.min()),
+                            f"two_factor_vs_{v}_max": float(d.max())})  # fmt: skip
         if "nowcast" in piv:  # share of the oracle's gain that needs a forecast, not a better nowcast
             row["forecast_gain"] = float((piv["oracle"] - piv["nowcast"]).mean())
             row["nowcast_gain"] = float((piv["nowcast"] - piv[best_base]).mean())
@@ -253,36 +297,59 @@ def summarise(res: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _f(x: Any, fmt: str = ".3f") -> str:
+    return "–" if x is None or (isinstance(x, float) and math.isnan(x)) else format(x, fmt)
+
+
 def render(summary: pd.DataFrame, sat: dict[str, float], meta: dict[str, Any]) -> str:
-    out = ["# E1 pilot: information oracle against reactive scheduling (simulated)", ""]
+    out = ["# E1: information oracle against reactive scheduling (simulated)", ""]
     out.append(f"Settings: {json.dumps(meta)}")
     out.append("")
     out.append("Saturation throughput per trace (FCFS under overload, req/s): "
                + ", ".join(f"{k} {v:.2f}" for k, v in sat.items()))  # fmt: skip
     out.append("")
+    vs = [v for v in VARIANT_ORDER if v in summary.columns]
+    real = [v for v in vs if v not in REFERENCE_ONLY]
+    rivals = [v for v in RIVALS if f"two_factor_vs_{v}" in summary.columns]
+    has_fc = "forecast_gain" in summary.columns
     for slo in summary["slo"].unique():
         ttft, tpot = SLOS[slo]
         out.append(f"## SLO {slo} (TTFT <= {ttft:g} ms, TPOT <= {tpot:g} ms)")
         out.append("")
         out.append("Attainment (met SLO / sent, rejections count as failures), mean over the evaluation "
-                   "seeds. Gain: oracle minus the best of fcfs, model and reactive, paired by seed "
+                   f"seeds. Gain: oracle minus the best of {', '.join(real)}, paired by seed "
                    "(min to max over seeds).")  # fmt: skip
         out.append("")
-        out.append("| trace | load | rate | fcfs | model | reactive | nowcast | oracle | best baseline "
-                   "| oracle gain | gain range | of which forecast |")  # fmt: skip
-        out.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
-        for r in summary[summary["slo"] == slo].itertuples():
-            out.append(f"| {r.trace} | {r.load:.2f} | {r.rate:.2f} | {r.fcfs:.3f} | {r.model:.3f} | "
-                       f"{r.reactive:.3f} | {r.nowcast:.3f} | {r.oracle:.3f} | {r.best_baseline} | "
-                       f"{r.oracle_gain:+.3f} | {r.gain_min:+.3f} to {r.gain_max:+.3f} | {r.forecast_gain:+.3f} |")  # fmt: skip
+        cols = ["trace", "load", "rate", *vs, "best baseline", "oracle gain", "gain range"]
+        cols += ["of which forecast"] if has_fc else []
+        out.append("| " + " | ".join(cols) + " |")
+        out.append("|" + "---|" * len(cols))
+        for r in summary[summary["slo"] == slo].to_dict("records"):
+            cells = [r["trace"], f"{r['load']:.2f}", f"{r['rate']:.2f}", *[_f(r.get(v)) for v in vs],
+                     r["best_baseline"], _f(r["oracle_gain"], "+.3f"),
+                     f"{_f(r['gain_min'], '+.3f')} to {_f(r['gain_max'], '+.3f')}"]  # fmt: skip
+            cells += [_f(r.get("forecast_gain"), "+.3f")] if has_fc else []
+            out.append("| " + " | ".join(cells) + " |")
         out.append("")
+        if rivals:
+            out.append("Two-factor estimator (reactive) minus each single-factor rival, paired by seed "
+                       "(mean, min to max):")  # fmt: skip
+            out.append("")
+            out.append("| trace | load | " + " | ".join(f"vs {v}" for v in rivals) + " |")
+            out.append("|---|---|" + "---|" * len(rivals))
+            for r in summary[summary["slo"] == slo].to_dict("records"):
+                cells = [f"{_f(r[f'two_factor_vs_{v}'], '+.3f')} ({_f(r[f'two_factor_vs_{v}_min'], '+.3f')} to "
+                         f"{_f(r[f'two_factor_vs_{v}_max'], '+.3f')})" for v in rivals]  # fmt: skip
+                out.append(f"| {r['trace']} | {r['load']:.2f} | " + " | ".join(cells) + " |")
+            out.append("")
     out.append("## Chosen settings (on the tuning seed)")
     out.append("")
-    out.append("| trace | load | slo | model | reactive | nowcast | oracle |")
-    out.append("|---|---|---|---|---|---|---|")
-    for r in summary.itertuples():
-        out.append(f"| {r.trace} | {r.load:.2f} | {r.slo} | {r.model_params} | {r.reactive_params} "
-                   f"| {r.nowcast_params} | {r.oracle_params} |")  # fmt: skip
+    ps = [v for v in vs if v != "fcfs"]
+    out.append("| trace | load | slo | " + " | ".join(ps) + " |")
+    out.append("|---|---|---|" + "---|" * len(ps))
+    for r in summary.to_dict("records"):
+        out.append(f"| {r['trace']} | {r['load']:.2f} | {r['slo']} | "
+                   + " | ".join(str(r.get(f"{v}_params", "–")) for v in ps) + " |")  # fmt: skip
     return "\n".join(out) + "\n"
 
 
@@ -296,6 +363,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--slos", nargs="*", default=["server", "interactive"])
     ap.add_argument("--slo", action="append", default=[], metavar="NAME:TTFT_MS:TPOT_MS",
                     help="define an extra SLO (repeatable), e.g. tpot35:500:35; list it in --slos")
+    ap.add_argument("--independent", type=float, nargs="*", default=[],
+                    help="mean dwell times (s) of traces whose s_dec and s_pf switch independently")
+    ap.add_argument("--variants", nargs="*", default=list(DEFAULT_VARIANTS), choices=list(VARIANT_ORDER))
     ap.add_argument("--no-flat", action="store_true", help="leave out the flat control trace")
     ap.add_argument("--tune-seeds", type=int, nargs="*", default=[0])
     ap.add_argument("--eval-seeds", type=int, nargs="*", default=[1, 2, 3])
@@ -311,11 +381,13 @@ def main(argv: list[str] | None = None) -> None:
     beta = load_reference(a.reference)["beta_ms"]
     traces = [] if a.no_flat else [flat_trace(a.duration)]
     traces += [telegraph_trace(T, a.duration, seed=7) for T in a.telegraph]
+    traces += [independent_trace(T, a.duration, seed=7) for T in a.independent]
     traces += [measured_trace(r, beta) for r in a.runs]
-    res = run_pilot(traces, beta, a.loads, a.slos, a.tune_seeds, a.eval_seeds, a.workers)
+    res = run_pilot(traces, beta, a.loads, a.slos, a.tune_seeds, a.eval_seeds, a.workers, tuple(a.variants))
     sat = res[res["phase"] == "eval"].groupby("trace", sort=False)["saturation"].first().to_dict()
     summary = summarise(res)
     meta = {"loads": a.loads, "tune_seeds": a.tune_seeds, "eval_seeds": a.eval_seeds, "kv_blocks": KV_BLOCKS,
+            "variants": a.variants,
             "traces": {t.name: {"duration_s": t.duration, "s_dec_mean": round(float(t.s_dec.mean()), 3),
                                 "s_pf_mean": round(float(t.s_pf.mean()), 3)} for t in traces}}  # fmt: skip
     text = render(summary, sat, meta)

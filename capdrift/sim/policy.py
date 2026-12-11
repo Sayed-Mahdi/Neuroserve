@@ -66,6 +66,9 @@ class ModelCapacity:
     def begin(self, t: float) -> None:
         """Called at each decision, at time t."""
 
+    def batch(self, n_decode: int) -> None:
+        """Called at each decision with the decode batch size the prediction is for."""
+
     def factors(self, t: float) -> tuple[float, float]:
         return self.sd, self.sp
 
@@ -132,6 +135,57 @@ class NowcastCapacity(ModelCapacity):
 
     def begin(self, t: float) -> None:
         self.sd, self.sp = self.cap.factors(t)
+
+
+class ScalarReactiveCapacity(ModelCapacity):
+    """One EMA factor for the whole step (observed / modelled step time), applied to the
+    memory-bound and compute-bound parts alike: the usual single-factor correction.
+    Same time constant and outlier rule as ReactiveCapacity."""
+
+    name = "reactive_scalar"
+
+    def __init__(self, beta_ms: dict[str, float], tau_s: float = 1.0, outlier: float = 2.5):
+        super().__init__(1.0, 1.0)
+        self._two = ReactiveCapacity(beta_ms, tau_s, outlier)  # reuse its update rule
+        self.cost = self._two.cost
+
+    def observe(self, st: Step) -> None:
+        mem, cmp = self.cost.base_ms(st.prefill_tokens, st.decode_reqs, st.decode_kv, st.prefill_pairs)
+        s = self._two._update("dec", self.sd, st.elapsed_ms / (mem + cmp), st.t_end)
+        self.sd = self.sp = s
+
+
+class PackServeCapacity(ModelCapacity):
+    """PackServe-style correction (arXiv 2609.33224, §5.3): one multiplicative EMA factor
+    per decode batch-size segment (segments bounded by vLLM's CUDA-graph capture sizes),
+    updated with weight 0.02 per pure-decode step from the measured-to-modelled ratio,
+    ratios and factors clipped. It scales the decode (memory-bound) term only; prefill
+    cost stays the profiled model's."""
+
+    name = "packserve"
+    CAPTURE = (1, 2, 4) + tuple(range(8, 513, 8))
+
+    def __init__(self, beta_ms: dict[str, float], weight: float = 0.02,
+                 clip_ratio: tuple[float, float] = (0.5, 2.0),
+                 clip_factor: tuple[float, float] = (0.5, 2.0)):  # fmt: skip
+        super().__init__(1.0, 1.0)
+        self.cost = Capacity(beta_ms)
+        self.w, self.cr, self.cf = weight, clip_ratio, clip_factor
+        self.f = np.ones(len(self.CAPTURE))
+
+    def _seg(self, n: int) -> int:
+        return min(int(np.searchsorted(self.CAPTURE, max(n, 1))), len(self.CAPTURE) - 1)
+
+    def batch(self, n_decode: int) -> None:
+        self.sd = float(self.f[self._seg(n_decode)])
+
+    def observe(self, st: Step) -> None:
+        if st.prefill_tokens or not st.decode_reqs:
+            return  # pure-decode steps only
+        mem, _ = self.cost.base_ms(0, st.decode_reqs, st.decode_kv, 0)
+        r = min(max(st.elapsed_ms / mem, self.cr[0]), self.cr[1])
+        k = self._seg(st.decode_reqs)
+        self.f[k] = min(max(self.f[k] + self.w * (r - self.f[k]), self.cf[0]), self.cf[1])
 
 
 class _Integral:
@@ -249,6 +303,7 @@ class SLOPolicy:
             else:
                 queued += q.prompt - q.computed
                 ctx_all += q.prompt
+        info.batch(len(running) + 1)
         hit = eng.prefix_hit(r)
         need = r.known - hit
         c1 = min(need, budget)

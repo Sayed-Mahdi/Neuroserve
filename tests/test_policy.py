@@ -133,3 +133,41 @@ def test_information_variants_tie_on_a_flat_trace():
     assert out["model"] == out["reactive"] == out["nowcast"] == out["oracle"]
     fcfs, _ = e1.simulate(tr, beta, reqs(), "fcfs", {}, "interactive")
     assert e1.score(fcfs, "interactive", 10.0, 110.0)["attain"] < out["model"]["attain"]
+
+
+def test_single_factor_estimators():
+    """reactive_scalar moves both factors together; packserve learns per batch-size
+    segment from pure-decode steps only and leaves prefill at the model's cost."""
+    from capdrift.sim.policy import PackServeCapacity, ScalarReactiveCapacity
+
+    beta = {"intercept": 20.0, "prefill_tokens": 0.2}
+    sc = ScalarReactiveCapacity(beta, tau_s=0.5)
+    for k in range(20):  # decode steps at 1.2x
+        sc.observe(Step(t_start=k * 0.1, elapsed_ms=24.0, entries=[], decode_reqs=4))
+    assert sc.sd == sc.sp and abs(sc.sd - 1.2) < 0.02
+
+    ps = PackServeCapacity(beta, weight=0.5)
+    for k in range(30):
+        ps.observe(Step(t_start=k * 0.1, elapsed_ms=24.0, entries=[], decode_reqs=4))  # segment of 4
+        ps.observe(Step(t_start=k * 0.1, elapsed_ms=100.0, entries=[], prefill_tokens=300, decode_reqs=4))  # ignored
+    ps.batch(3)  # padded to 4
+    assert abs(ps.sd - 1.2) < 0.01 and ps.sp == 1.0
+    ps.batch(16)  # never observed
+    assert ps.sd == 1.0
+
+
+def test_leave_one_run_out_tuning():
+    import pandas as pd
+
+    from capdrift.sim.e1_replay import loro
+
+    rows = []
+    for run, label in (("a_r1", "a"), ("a_r2", "a"), ("b_r1", "b")):
+        for params, att in (('{"margin": 0.0}', 0.5), ('{"margin": 0.1}', 0.6)):
+            if run == "a_r1":  # its own best is margin 0, the repeat's is margin 0.1
+                att = 0.9 if params == '{"margin": 0.0}' else 0.1
+            rows.append({"run": run, "label": label, "slo": "server", "variant": "model", "params": params,
+                         "attain": att, "goodput_per_s": 1.0, "rejected": 0.0, "ttft_p90": 1.0, "tpot_p90": 1.0})
+    ev = loro(pd.DataFrame(rows)).set_index("run")
+    assert ev.loc["a_r1", "params"] == '{"margin": 0.1}' and ev.loc["a_r1", "attain"] == 0.1  # chosen on a_r2
+    assert ev.loc["a_r1", "tuned_on"] == "repeats" and ev.loc["b_r1", "tuned_on"] == "other runs"

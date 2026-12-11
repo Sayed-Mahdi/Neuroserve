@@ -35,6 +35,10 @@ capdrift-predict = "capdrift.analysis.predict:main"
 capdrift-power-repro = "capdrift.power_protocol:main"
 capdrift-sim = "capdrift.sim.replay:main"
 capdrift-e1 = "capdrift.sim.e1:main"
+capdrift-estimators = "capdrift.analysis.estimators:main"
+capdrift-bursts = "capdrift.bursts:main"
+capdrift-causal = "capdrift.analysis.causal:main"
+capdrift-e1-replay = "capdrift.sim.e1_replay:main"
 
 [build-system]
 requires = ["hatchling"]
