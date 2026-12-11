@@ -95,13 +95,13 @@ def test_parse_line_ignores_noise():
 
 
 def test_power_stability_gate():
-    t = np.arange(0, 100, 0.05)
+    t = np.arange(0, 300, 0.05)
     steady = pd.DataFrame({"t_wall": T0 + t, "power_limit_w": 120.0})
     assert power_stability(steady)["stable"] is True
-    jump = steady.assign(power_limit_w=np.where(t >= 40, 120.0, 35.0))
+    jump = steady.assign(power_limit_w=np.where(t >= 120, 120.0, 35.0))
     s = power_stability(jump)
     assert s["stable"] is False and s["same_regime"] is False
-    assert [r["ceiling_w"] for r in s["regimes"]] == [35.0, 120.0] and s["regimes"][1]["from_s"] == 40.0
+    assert [r["ceiling_w"] for r in s["regimes"]] == [35.0, 120.0] and s["regimes"][1]["from_s"] == 120.0
     assert power_stability(pd.DataFrame())["stable"] is None
 
 
@@ -158,3 +158,24 @@ def test_power_stability_flags_a_different_limit_than_the_reference():
 
 def test_battery_fraction_is_reported_as_percent():
     assert hoststate.derive({"battery_percent": 0.55})["battery_percent"] == 55.0
+
+
+def test_memory_state_effect_recovers_a_planted_ratio():
+    from capdrift.analysis.e0 import calibrate, memory_state_effect
+
+    rng = np.random.default_rng(0)
+    n = 4000
+    t = T0 + np.arange(n) * 0.03
+    fast = (np.arange(n) // 500) % 2 == 0  # state alternates every 500 steps
+    dec = rng.integers(1, 33, n).astype(float)
+    kv = dec * 300
+    base = 20 + 0.1 * dec + 0.0002 * kv
+    steps = pd.DataFrame({"t_wall": t, "prefill_tokens": 0.0, "decode_reqs": dec, "sum_decode_kv_tokens": kv,
+                          "sum_prefill_kv_tokens": 0.0, "elapsed_ms": base * np.where(fast, 1.0, 1.2)})
+    tel = pd.DataFrame({"t_wall": t, "mem_clock_mhz": np.where(fast, 11001.0, 9001.0), "sm_clock_mhz": 1800.0,
+                        "power_limit_w": 120.0, "pstate": 2, "temp_c": 60})
+    eff = memory_state_effect(steps, tel)
+    assert eff["reference_mem_clock_mhz"] == 11001.0 and abs(eff["weighted_ratio"] - 1.2) < 0.01
+    cal = calibrate(steps, tel, reference_state=True)
+    assert cal["reference_state"]["frac_kept"] == 0.5 and cal["residual_cv"] < 1e-6
+    assert abs(cal["beta_ms"]["intercept"] - 20) < 1e-6

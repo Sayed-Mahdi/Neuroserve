@@ -380,3 +380,71 @@ changes. Whether it changes vLLM step time or SLOs is untested.
   ceiling as best performance, and the Windows default the machine returns to),
   battery ≥ 95 %, cool start (≤ 45 °C). Calibration is short enough (≈ 6 min)
   to stay in the unmodulated range seen in steps 01–03; the gate checks this.
+
+### L017 · 2026-12-11 · observation (first real-model data; n = 1 run): during serving, the GPU switches between two memory-clock states, and decode steps are ~18 % slower in the slower one
+Run: `runs/20261211T011829Z_e0_calibration_r1` (Llama-3.1-8B-Instruct, vLLM 0.35.0,
+6 calibration phases, 451 s). Host measured throughout: AC, balanced, charging
+84 → 92 % (the plan said ≥ 95 %; started at 83–84 %). GPU idle 38–40 °C at start.
+
+**The calibration gate refused the run**, correctly: one power regime (ceiling 120 W,
+host state constant), but the enforced limit was below the ceiling **45.6 % of the
+time** (min 85.4 W). The matmul probes on the same machine and configuration a day
+earlier (L016, steps 01–03) had 0 %. Dips appeared already at 49–51 °C, and the
+limit also moved during vLLM start-up while the GPU was idle, so this is not only
+heat. Untested candidate: CPU load from vLLM and AIPerf, which run on the same
+laptop, taking part of a shared CPU/GPU budget (the matmul probe used almost no
+CPU). Battery charging is a second candidate.
+
+**What changes step time is the memory clock, not the SM clock.** Each vLLM step
+joined to the nearest NVML sample. Pure-decode steps ran in two states: P2 with
+memory at **11001 MHz** (66.8 % of decode steps) and P4 with memory at **9001 MHz**
+(33.0 %). Same work, matched on decode batch size and decode KV tokens
+(`memory_state_effect`; 9 cells with ≥ 20 steps in both states):
+
+| decode reqs | decode KV tokens | n slow / n fast | step time, 9001 / 11001 MHz |
+| --- | --- | --- | --- |
+| 1 | ≤ 2k | 59 / 2026 | 1.204 |
+| 2–4 | 5–10k | 52 / 160 | 1.189 |
+| 5–8 | ≤ 2k | 296 / 173 | 1.195 |
+| 5–8 | 2–5k | 773 / 462 | 1.190 |
+| 9–16 | 20–50k | 609 / 243 | 1.187 |
+| 17–32 | 5–10k | 527 / 740 | 1.178 |
+| 17–32 | 10–20k | 32 / 152 | 1.235 |
+| 17–32 | 20–50k | 132 / 682 | 1.166 |
+| 33–64 | 20–50k | 68 / 406 | 1.166 |
+
+Weighted mean **1.185**; the memory-clock ratio is 11001 / 9001 = 1.222. In the slow
+state the SM clock was *higher* (median 1965 vs 1755 MHz), and within the fast
+state SM clock and step time are uncorrelated (r = −0.05, n = 1756 steps at batch
+~32). Consistency check: batch-1 decode reads ~16 GB of weights per step: 16 GB /
+23.27 ms ≈ 690 GB/s in the fast state, ≈ 570 GB/s in the slow state; that is
+memory-bound decode, and it also shows `elapsed_ms` is plausible GPU time for this
+model (cf. the open caveat in L009, which concerned a 0.5B model).
+The slow state coincides with a lowered limit (median limit 110 W in P4 vs 119 W
+in P2) but not perfectly (decode_c1 ran in P2 at 110–115 W).
+
+**Status:** one run, one machine, one evening. It is the first measurement in
+this project of **capacity changing by ~18 % during LLM serving, in discrete
+state switches, with no thermal throttle flag**, and with the state directly
+visible in NVML (memory clock / P-state). It bears on H1 (capacity drift exists
+and is observable) and on H1b (it hits memory-bound decode through the memory
+clock, not the SM clock, the opposite of the SM-clock focus in the original plan).
+Not yet shown: that it recurs (repeats 2 and 3), what triggers it, how long states
+last, whether a scheduler could anticipate it, or any SLO effect.
+
+**Method change: reference-state calibration.** A cool start does not prevent the
+switching, so "s = 1 over the whole calibration run" is false here. `capdrift-e0
+--calibrate` now (a) refuses only if the *regime* changed (power source/mode, or
+the ceiling over 60-s windows; the earlier 10-s window counted modulation as regime
+changes), and (b) when the limit was modulated, fits the cost model **only on
+steps in the reference state**: the fastest memory-clock state holding ≥ 20 % of
+steps, at the limit ceiling. s(t) is then measured relative to that state. This
+run: 3254 of 8693 steps kept (37.4 %), residual CV **0.036**; intercept 23.19 ms,
+0.064 ms per decode request, 0.20 ms per prefill token. Coverage gap: kept steps
+reach only 38 concurrent decode requests, so the model is extrapolated beyond
+that. `memory_state_effect` is now reported with every calibration.
+New test `test_memory_state_effect_recovers_a_planted_ratio`; 28 tests pass.
+
+**Next:** calibration repeats 2 and 3 (same configuration, battery ≥ 95 %) to see
+whether the two states, their shares and the 1.18 ratio recur; then compare the
+three reference-state fits (`--compare`).

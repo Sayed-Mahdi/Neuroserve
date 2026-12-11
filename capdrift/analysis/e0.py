@@ -154,11 +154,11 @@ def design_matrix(steps: pd.DataFrame, names: list[str] | None = None):
 
 
 def power_stability(tel: pd.DataFrame, run: Path | None = None, reference: dict | None = None,
-                    window_s: float = 10.0, max_below_frac: float = 0.01) -> dict[str, Any]:  # fmt: skip
+                    window_s: float = 60.0, max_below_frac: float = 0.01) -> dict[str, Any]:  # fmt: skip
     """Was the machine the same machine for the whole run?
 
     Two kinds of change in the enforced power limit are distinguished (LOG L016):
-    - a **regime change**: the limit's ceiling moves (35, 70, 120 W on the laptop,
+    - a **regime change**: the ceiling (max over 60-s windows) moves (35, 70, 120 W on the laptop,
       with power source; seen within ~0.25 s of plugging in or unplugging). The run
       mixes two machines: never a calibration reference.
     - **modulation** below the ceiling: the platform lowers the limit for seconds
@@ -215,23 +215,92 @@ def power_stability(tel: pd.DataFrame, run: Path | None = None, reference: dict 
     return out
 
 
-def calibrate(steps: pd.DataFrame, tel: pd.DataFrame | None = None) -> dict[str, Any]:
+def join_state(steps: pd.DataFrame, tel: pd.DataFrame) -> pd.DataFrame:
+    """Each step with the nearest NVML sample's memory clock, P-state, limit and SM clock."""
+    cols = [c for c in ("mem_clock_mhz", "sm_clock_mhz", "pstate", "power_limit_w", "temp_c") if c in tel]
+    t = tel[["t_wall", *cols]].dropna(subset=["t_wall"]).sort_values("t_wall")
+    s = steps.drop(columns=[c for c in cols if c in steps]).sort_values("t_wall")
+    return pd.merge_asof(s, t, on="t_wall", direction="nearest")
+
+
+def reference_mem_clock(j: pd.DataFrame, min_frac: float = 0.2) -> float | None:
+    """The fastest memory-clock state that holds at least `min_frac` of the steps."""
+    if "mem_clock_mhz" not in j or j["mem_clock_mhz"].isna().all():
+        return None
+    share = j["mem_clock_mhz"].value_counts(normalize=True)
+    ok = share[share >= min_frac]
+    return float(ok.index.max()) if len(ok) else None
+
+
+def memory_state_effect(steps: pd.DataFrame, tel: pd.DataFrame) -> dict[str, Any]:
+    """Step time of pure-decode steps by memory-clock state, at matched batch size and KV length (LOG L017).
+
+    Same work, different state: the ratio is a direct, model-free measure of how much
+    a state change costs, before any cost model is fitted.
+    """
+    if tel is None or tel.empty or "mem_clock_mhz" not in tel:
+        return {"note": "no memory-clock telemetry"}
+    j = join_state(steps, tel)
+    j = j[j["prefill_tokens"] == 0]
+    ref = reference_mem_clock(j)
+    out: dict[str, Any] = {"reference_mem_clock_mhz": ref,
+                           "share_of_decode_steps": {str(k): round(float(v), 3) for k, v in
+                                                     j["mem_clock_mhz"].value_counts(normalize=True).items()}}  # fmt: skip
+    rows = []
+    kv_bins = [-1, 2_000, 5_000, 10_000, 20_000, 50_000, 1e12]
+    for b, g in j.groupby([pd.cut(j["decode_reqs"], [0, 1, 4, 8, 16, 32, 64, 128, 1024]),
+                           pd.cut(j["sum_decode_kv_tokens"], kv_bins)], observed=True):  # fmt: skip
+        med = g.groupby("mem_clock_mhz")["elapsed_ms"].agg(["size", "median"])
+        med = med[med["size"] >= 20]
+        if ref in med.index:
+            for m, r in med.iterrows():
+                if m != ref:
+                    rows.append({"decode_reqs": str(b[0]), "decode_kv_tokens": str(b[1]), "mem_clock_mhz": float(m), "n": int(r["size"]),
+                                 "n_ref": int(med.loc[ref, "size"]),
+                                 "step_time_ratio_vs_ref": round(float(r["median"] / med.loc[ref, "median"]), 3)})  # fmt: skip
+    out["matched_comparisons"] = rows
+    if rows:
+        w = np.array([min(r["n"], r["n_ref"]) for r in rows], float)
+        out["weighted_ratio"] = round(float(np.average([r["step_time_ratio_vs_ref"] for r in rows], weights=w)), 3)
+    return out
+
+
+def calibrate(steps: pd.DataFrame, tel: pd.DataFrame | None = None,
+              reference_state: bool = False) -> dict[str, Any]:  # fmt: skip
     """Fit the step cost model on a calibration run, assuming constant capacity (s = 1).
 
     The assumption is checked, not trusted: the SM clock spread and the residual
     spread during calibration are reported, and a calibration with a drifting
     clock should be rejected and repeated.
+
+    With `reference_state`, only steps taken in one hardware state are used: the
+    fastest memory-clock state with >= 20 % of steps, at the power-limit ceiling.
+    s = 1 then means "this state", and s(t) in later runs is relative to it. Used
+    when the platform switches states during serving (LOG L017), which a cool
+    start does not prevent.
     """
+    out: dict[str, Any] = {}
+    if reference_state:
+        if tel is None or tel.empty:
+            raise SystemExit("reference-state calibration needs telemetry")
+        j = join_state(steps, tel)
+        ref = reference_mem_clock(j)
+        ceiling = float(tel["power_limit_w"].quantile(0.99))
+        keep = (j["mem_clock_mhz"] == ref) & (j["power_limit_w"] >= ceiling - 2.0)
+        out["reference_state"] = {"mem_clock_mhz": ref, "power_limit_w_at_least": ceiling - 2.0,
+                                  "steps_kept": int(keep.sum()), "steps_total": int(len(j)),
+                                  "frac_kept": round(float(keep.mean()), 3)}  # fmt: skip
+        steps = j[keep].reset_index(drop=True)
     X, names = design_matrix(steps)
     y = steps["elapsed_ms"].to_numpy()
     beta, *_ = np.linalg.lstsq(X, y, rcond=None)
     resid = y / np.clip(X @ beta, 1e-6, None)
-    out = {
+    out.update({
         "beta_ms": dict(zip(names, beta.tolist(), strict=False)),
         "residual_cv": float(np.std(resid) / np.mean(resid)),
         "steps": int(len(steps)),
         "ranges": {c: [float(steps[c].min()), float(steps[c].max())] for c in STEP_FEATURES},
-    }
+    })  # fmt: skip
     if tel is not None and not tel.empty and "sm_clock_mhz" in tel:
         clk = tel["sm_clock_mhz"].dropna()
         clk = clk[(tel["t_wall"] >= steps["t_wall"].min()) & (tel["t_wall"] <= steps["t_wall"].max())]
@@ -624,6 +693,9 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--reference", type=Path, help="calibration run dir or calibration.json")
     p.add_argument("--calibrate", action="store_true",
                    help="fit the cost model on this run (assumes stable capacity) and stop")  # fmt: skip
+    p.add_argument("--reference-state", action="store_true",
+                   help="fit only on steps in the fastest common memory-clock state at the limit ceiling "
+                        "(automatic when the limit was modulated)")  # fmt: skip
     p.add_argument("--allow-unstable-power", action="store_true",
                    help="calibrate even if the power limit or host power state changed (not for E0)")  # fmt: skip
     p.add_argument("--compare", type=Path, nargs="+", metavar="CAL_RUN",
@@ -641,12 +713,15 @@ def main(argv: list[str] | None = None) -> None:
         (a.run / "analysis").mkdir(exist_ok=True)
         tel = load_telemetry(a.run)
         stab = power_stability(tel, a.run)
-        if stab["stable"] is False and not a.allow_unstable_power:
+        steps = load_steps(a.run)
+        if stab.get("same_regime") is False and not a.allow_unstable_power:
             print(json.dumps(stab, indent=2))
-            raise SystemExit("power regime changed, or the platform lowered the power limit for more "
-                             "than 1% of the calibration run: repeat it from a cool start in a verified "
-                             "configuration (or --allow-unstable-power)")
-        cal = calibrate(load_steps(a.run), tel)
+            raise SystemExit("power regime changed during the calibration run (power source/mode or "
+                             "limit ceiling): repeat it in a verified configuration")
+        # Modulation within the regime (state switching during serving, L017): fit on one state.
+        use_ref = a.reference_state or (stab.get("calibration_grade") is False and not a.allow_unstable_power)
+        cal = calibrate(steps, tel, reference_state=use_ref)
+        cal["memory_state_effect"] = memory_state_effect(steps, tel)
         cal["power_stability"] = stab
         cal["versions"] = versions()
         (a.run / "analysis" / "calibration.json").write_text(json.dumps(cal, indent=2))
