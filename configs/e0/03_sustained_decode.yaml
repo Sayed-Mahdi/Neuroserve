@@ -5,8 +5,10 @@ name: e0a_sustained_decode
 conditions: {power_source: "${POWER_SOURCE}", power_mode: "${POWER_MODE}", ambient_note: "${AMBIENT}"}
 model: {name: "${MODEL}"}
 seed_base: 300
+# KV cache fixed at 3 GiB = 24,576 tokens (LOG L022): with --gpu-memory-utilization the
+# KV size varied between runs (22,016 to 26,624 tokens), which changes queueing near saturation.
 vllm:
-  args: [--max-model-len, 8192, --gpu-memory-utilization, 0.80, --max-num-seqs, 128]
+  args: [--max-model-len, 8192, --kv-cache-memory, 3221225472, --max-num-seqs, 128]
 telemetry: {interval_ms: 50}
 aiperf:
   args: [--endpoint-type, chat, --streaming,

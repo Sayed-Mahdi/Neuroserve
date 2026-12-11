@@ -11,8 +11,10 @@ name: e0_cpu_coupling_pinned
 conditions: {power_source: "${POWER_SOURCE}", power_mode: "${POWER_MODE}", ambient_note: "${AMBIENT}"}
 model: {name: "${MODEL}"}
 seed_base: 900
+# KV cache fixed at 3 GiB = 24,576 tokens (LOG L022): with --gpu-memory-utilization the
+# KV size varied between runs (22,016 to 26,624 tokens), which changes queueing near saturation.
 vllm:
-  args: [--max-model-len, 8192, --gpu-memory-utilization, 0.80, --max-num-seqs, 128]
+  args: [--max-model-len, 8192, --kv-cache-memory, 3221225472, --max-num-seqs, 128]
 telemetry: {interval_ms: 50}
 cpu_affinity: {vllm: "0-7", aiperf: "8-11", disturbance: "12-23"}
 disturbance: {mode: periodic, kind: cpu, workers: 0, duration_s: 660, period_s: 120, on_s: 60, offset_s: 60}

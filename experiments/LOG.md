@@ -700,3 +700,25 @@ calibration noise-floor wording is corrected per L020.
 
 **Next:** back to the main line. The capacity-prediction failure analysis starts from
 the case above, then the oracle experiment (§6) with a strong reactive baseline.
+
+## L022 — 2026-12-11 — Start of E0 proper: the saturation sweep is redesigned before running
+
+The remaining E0 runs (protocol §4.2: sweep, then 70/85/95 % of the knee, then the
+disturbances) are needed both for the E0 gate and to validate the E1 simulator.
+Before the first one, two problems were found in the configs. Neither has been run yet.
+
+1. **The sweep's rates would mostly measure overload.** The calibration runs saturated
+   at 0.98 req/s (mixed phase: prompts 1500 ± 1000, outputs 200; TTFT 11.9 s) and at
+   2.42 req/s (prompts 512, outputs 256; TTFT 19.4 s). For the E0c workload (prompts
+   1024 ± 512, outputs 256 ± 128), about 19 requests fit in the KV cache at once
+   (24,576 / 1280 tokens), so the knee should be near 1.2–1.6 req/s. The planned rates
+   of 1–12 req/s would have put 6 of 8 phases in deep overload, with long drains. New
+   rates: 0.5, 0.75, 1.0, 1.15, 1.3, 1.45, 1.6, 1.8 and 2.0 req/s, with 120 s phases.
+   This is an estimate written down before the measurement; the sweep decides.
+2. **The KV cache size varied between runs.** With `--gpu-memory-utilization 0.80`,
+   vLLM sized the KV cache from the memory it measured after warm-up: 22,016 tokens in
+   calibration r1 and 26,624 in the CPU-coupling run. Near saturation this changes how
+   many requests run at once, so it would confound comparisons. All E0 configs from 02
+   on now use `--kv-cache-memory 3221225472` (3 GiB = 24,576 tokens at 128 KiB per
+   token). The cost model is unaffected: it depends on batch composition, not on cache
+   size.
