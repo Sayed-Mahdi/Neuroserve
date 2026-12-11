@@ -722,3 +722,97 @@ Before the first one, two problems were found in the configs. Neither has been r
    on now use `--kv-cache-memory 3221225472` (3 GiB = 24,576 tokens at 128 KiB per
    token). The cost model is unaffected: it depends on batch composition, not on cache
    size.
+
+## L023 — 2026-12-11 — Capacity-prediction failure analysis on the existing runs
+
+**Tool:** `capdrift-predict` (`capdrift/analysis/predict.py`). Results:
+`experiments/analysis/capacity_prediction_L023/`.
+
+**Data:** calibration r1–r3 and CPU-coupling r1, about 28 min of serving. Capacity is
+binned at 1 s against r1's reference cost model. Only bins with ≥ 10 steps count:
+continuous serving, not the bursty long-prompt phase.
+
+**Method:**
+- Every predictor is causal and forecasts the **mean capacity over the next h s**
+  (1, 5, 10 and 30 s), the horizon over which an admitted request runs.
+- Learned predictors are trained leave-one-run-out.
+- All predictors are scored on the same bins.
+- Errors are split by regime: a memory-state switch in the last second, a switch within
+  the horizon, a scheduled disturbance edge, a workload phase change, or steady.
+
+**1. Memory-state switches cause most of the error.** At h = 10 s, persistence has an
+MAE of 2.9 %:
+- 66 % of the error comes from switches within the horizon (22 % of the time);
+- 18 % from switches in the last second (9 % of the time);
+- 13 % from steady periods (61 % of the time; MAE 0.6 %).
+
+At h = 30 s, future switches account for 77 % of the error.
+
+**2. Upper bound for forecasting switches.** A non-causal *state oracle* knows the
+future memory state but not the future level. It cuts the error by 24, 56, 61 and 73 %
+at 1, 5, 10 and 30 s. At 5–30 s it flags every slowdown of ≥ 10 % ahead, with precision
+0.79–0.89.
+
+**3. Causal predictors gain little.** Skill relative to persistence (MAE, pooled):
+
+| predictor | 1 s | 5 s | 10 s | 30 s |
+| --- | --- | --- | --- | --- |
+| EMA (smoothing chosen on training runs) | 0 % | +2 % | +3 % | +5 % |
+| state nowcast (NVML state + remembered level per state) | −25 % | −7 % | −3 % | 0 % |
+| state share (recent slow-state share × per-state levels) | −31 % | −1 % | +6 % | 0 % |
+| raw telemetry (the L021 model, trained across runs) | −57 % | −28 % | −18 % | +5 % |
+| structured telemetry (limit, SM clock, state, prefill) | −129 % | −70 % | −37 % | −9 % |
+
+The raw telemetry model is a better *detector* of coming slowdowns of ≥ 10 % (recall
+0.58 at 10 s and 0.86 at 30 s, precision 0.60–0.63, versus recall ≤ 0.21 for EMA).
+It pays for this with 2–4× the error in steady periods.
+
+**4. Why the state nowcast does not help.**
+- With a step every ~30 ms, a 1 s median of step times flips to the new state within
+  the same bin, as fast as an NVML reading confirmed over 0.5 s.
+- States often flip back within seconds. During serving, uninterrupted stretches had a
+  median of 1.5–5.5 s for the fast state and 2–19 s for the slow state in r1–r3; 36–71 %
+  lasted ≤ 3 s. In the coupling run, one slow stretch lasted 543 s.
+
+Betting on the current state therefore overshoots when it reverts.
+
+**5. The power limit gives no lead (F3 for this signal).** Of 43 switches to the slow
+state in r1–r3, 7 had a limit drop of ≥ 5 W in the 2 s before. Limit drops were followed
+by a switch within 2 s in 4–10 % of cases, about the base rate of switches (4–10 % per
+2 s).
+
+**6. Candidate lead: prefill bursts (association only).**
+- 73 % of switches to the slow state during serving (32 of 44) had ≥ 500 prefill tokens
+  in the preceding second, against 24 % of random serving moments in the fast state. At
+  ≥ 57 °C, where 39 of the switches happened: 82 % against 37 %.
+- Consistent per run: 14/18, 6/7 and 12/18. The coupling-run switch (at the CPU edge)
+  had none.
+- Switches back to the fast state are also enriched, but less: 48 % against 27 %.
+- The power headroom (limit − power) carries no information: the GPU is at its limit in
+  ~90 % of serving seconds.
+- Confound: in the calibration runs, the prefill-heavy phases come late and together.
+
+If causal, the scheduler's own prefill admission triggers the ~19 % decode slowdown.
+That is a lever for the scheduler (H1b) and a partly predictable capacity change. Next
+test: the saturation sweep and E0c data, where prefills arrive at random. A controlled
+prefill-burst test only if the association holds there.
+
+**7. Predictable disturbance.** On the coupling run, knowing the CPU schedule lowers the
+error from 0.73 % to 0.65 % at 10 s and from 1.31 % to 0.96 % at 30 s. Absolute errors
+are small.
+
+**8. The L021 failure recurs across runs.** Trained on the calibration runs, the raw
+telemetry model scores 1.5–3.5 % on the coupling run, against 0.3–1.3 % for persistence.
+The learned mapping does not transfer between workloads.
+
+**Implications for E1:**
+- The forecasting opportunity is concentrated in memory-state switches. A perfect switch
+  forecast would remove most of the prediction error; current telemetry does not provide
+  one; recent prefill is the one candidate signal.
+- Whether this costs SLOs is the E1 question: the oracle-versus-reactive gap in the
+  simulator, at 70–100 % of saturation.
+
+**Caveats:** 4 runs and 28 min, mostly calibration sweeps with phase changes. The same
+tool will be rerun on the sweep and E0c data. A tool limitation was found and fixed
+during the analysis: the end-of-bin state now needs 0.5 s of identical NVML readings,
+because single-sample flickers had flipped it (as in L018).
