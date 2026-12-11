@@ -1157,3 +1157,487 @@ oracle is what only a forecast can gain.
 4. Achievement: put a causal predictor (L023's best) into the policy as a fifth kind of
    information. Measure how much of the interactive gain it closes.
 5. Later: TIE and vLLM priority as baselines.
+
+## L026 — 2026-12-11 — Separate prefill and decode capacity factors against single-factor correction (item 4)
+
+**Tool:** `capdrift-estimators` (`capdrift/analysis/estimators.py`). Rival estimators in
+`capdrift/sim/policy.py`:
+- `ScalarReactiveCapacity`: one EMA factor for the whole step;
+- `PackServeCapacity`: one decode factor per CUDA-graph batch-size segment, updated on
+  pure-decode steps only, with prefill at the model's cost, after PackServe (arXiv 2609.33224).
+
+The same estimators are E1 variants in `capdrift/sim/e1.py` (`reactive_scalar`, `packserve`),
+which also adds synthetic traces where s_dec and s_pf switch independently (`--independent`).
+
+Results:
+- `experiments/analysis/estimators_real_L026/` (real step logs, 5 runs, regenerated after the
+  sweep);
+- `experiments/analysis/e1_estimators_L026/` (simulator).
+
+Commands:
+
+```
+capdrift-estimators --reference runs/20261211T011829Z_e0_calibration_r1 \
+  --runs runs/20261211T011829Z_e0_calibration_r1 runs/20261211T013031Z_e0_calibration_r2 \
+         runs/20261211T014055Z_e0_calibration_r3 runs/20261211T020644Z_e0_cpu_coupling_r1 \
+         runs/20261211T203338Z_e0_saturation_sweep_r1 \
+  --out experiments/analysis/estimators_real_L026
+capdrift-e1 --reference runs/20261211T011829Z_e0_calibration_r1 \
+  --runs runs/20261211T011829Z_e0_calibration_r1 runs/20261211T013031Z_e0_calibration_r2 \
+         runs/20261211T014055Z_e0_calibration_r3 runs/20261211T020644Z_e0_cpu_coupling_r1 \
+  --telegraph 20 --independent 20 60 --loads 0.5 0.7 0.85 0.95 \
+  --variants fcfs model reactive reactive_scalar packserve nowcast oracle \
+  --out experiments/analysis/e1_estimators_L026
+```
+
+**Purpose.** Item 4 of the review: do our separate prefill and decode capacity models (H1b)
+help compared with existing approaches? The strongest existing approach is PackServe's
+per-batch-size EMA correction of decode time.
+
+**Method.**
+1. Each run's step log is replayed in order through every estimator. An estimator sees a
+   step only two steps after it ends, as under vLLM's async scheduling.
+2. Two predictions are scored:
+   - the next step's time, by step class, memory state and CPU-load window;
+   - the total time of the next 8, 64 or 256 steps with their real batch compositions, which
+     is what an admission decision needs.
+3. Error is predicted/actual − 1. MdAPE is the median absolute error.
+4. Two references:
+   - `binned` uses the run's own per-second factors (not causal): the noise floor;
+   - `packserve_cal` is PackServe with its prefill cost scaled by the run's own median prefill
+     factor. That calibration is in-sample, so it is generous to the rival.
+
+**Results.**
+1. **Implied factors by memory state** (median over steps):
+
+   | run | s_dec fast / slow | s_pf fast / slow |
+   |---|---|---|
+   | calibration r1 | 1.000 / 1.189 | 1.050 / 0.999 |
+   | calibration r2 | 1.007 / 1.177 | 1.059 / 1.078 |
+   | calibration r3 | 1.012 / 1.195 | 1.046 / 1.093 |
+   | CPU coupling | 1.011 / 1.216 | 0.728 / 0.683 |
+   | saturation sweep | 1.008 / 1.190 | 1.026 / 0.997 |
+
+   - The slow memory state slows decode by ×1.17–1.20 in every run.
+   - It moves prefill by ×0.94–1.05, with no consistent sign.
+   - The CPU load moves prefill: s_pf is 0.531 with the load off and 0.760 with it on
+     (162-token steps).
+2. **MdAPE averaged over all groups** (%):
+
+   | estimator | cal r1 | cal r2 | cal r3 | coupling | sweep |
+   |---|---|---|---|---|---|
+   | model (static) | 5.68 | 9.10 | 8.97 | 13.53 | 6.83 |
+   | reactive, two-factor, τ = 1 s | 1.80 | 1.77 | 2.05 | **1.23** | 2.17 |
+   | reactive_scalar, τ = 1 s | 2.91 | 2.74 | 2.99 | 7.01 | 4.39 |
+   | packserve, w = 0.1 | 2.35 | 3.66 | 3.63 | 4.78 | 2.06 |
+   | packserve_cal, w = 0.1 | 2.01 | 1.85 | 2.08 | 1.86 | **2.00** |
+   | binned (floor) | 0.70 | 0.59 | 0.65 | 0.68 | 0.63 |
+
+3. **Where the estimators differ.**
+   - Decode steps: PackServe is best everywhere. On the sweep it scores 0.8 % against 2.3 % for
+     the two-factor EMA, whose decode factor is also moved by the prefill steps it shares.
+   - Prefill steps: the scalar correction fails (9.3 % on the sweep, 13.2 % in the slow state,
+     31 % in the coupling run): it charges the decode slowdown to prefill.
+   - Next-step prefill: the two-factor model beats `packserve_cal` by 0.9–1.9 points on the
+     calibration runs. It is 0.4 points worse on the sweep, and 3.5 points better in the
+     coupling run (4.1 % against 7.6 %), the only run where prefill capacity drifts on its own.
+   - Prefill-heavy 64-step horizons, which are what admission needs: the two-factor model beats
+     `packserve_cal` by 1.0 point or more in none of the 5 runs. It is worse by 0.1–0.7 on the
+     calibration runs and better by 0.6 on the sweep.
+4. **Scheduling value in the simulator** (attainment, mean of 3 seeds, seed SD about 0.02):
+   - **Server SLO:** no variant differs from another by more than 0.005.
+   - **Interactive SLO, two-factor minus scalar:** mean +0.002 on the measured traces; +0.013
+     on the independent-switching traces.
+   - **Interactive SLO, two-factor minus PackServe:** +0.016 on the measured traces; +0.024 on
+     the independent ones. This favours the two-factor model, because the simulator's true
+     decode cost has one factor per second and no batch-size-dependent misfit, which is what
+     PackServe's segments learn.
+   - **On the real sweep replay (L028):** two-factor minus PackServe is −0.01 to −0.02 at the
+     interactive SLO.
+
+**Interpretation.**
+- Two factors beat one scalar factor. A scalar correction is the wrong baseline, however: an
+  existing per-batch-size decode correction with a once-calibrated prefill scale does as well
+  or better.
+- Tracking prefill capacity over time pays only when prefill capacity drifts on its own: here,
+  under CPU load.
+- The two-factor model is therefore not a contribution (DECISION_CRITERIA.md criterion B fails).
+  It stays as a component.
+- The measurement behind H1b, that the two phases respond differently to the memory state, is
+  real and is kept as characterisation.
+
+**Limits.**
+- `packserve_cal` is calibrated in-sample.
+- The prefill and decode split relies on the r1 cost model: its intercept (23.1 ms) and its
+  small-chunk misfit (s_pf < 1 in decode-heavy runs) move both factors.
+- The lag of two steps approximates async scheduling.
+- Scheduling value comes from the simulator and one real replay.
+
+**Failures and corrections:** `PREFILL_MIN` was 256 tokens in the first version. The coupling
+run's prefills are 162 tokens, so that run had no prefill group. It was lowered to 128 and
+everything was re-run; the 256-token results were not kept.
+
+**Next:** close track B, unless new runs show prefill drifting on its own (DECISION_CRITERIA.md
+§3).
+
+## L027 — 2026-12-11 — Does prefill scheduling trigger the slow memory state? A natural experiment on the sweep, and a randomised test (item 2)
+
+**Tools.**
+- `capdrift-bursts` (`capdrift/bursts.py`): randomised injector of prefill-only requests. It is
+  launched by the runner from a config's `bursts:` section.
+- `capdrift-causal` (`capdrift/analysis/causal.py`): the burst analysis with the
+  pre-registered criteria of DECISION_CRITERIA.md §4. It also has an `--arrivals` mode, the
+  natural experiment on open-loop runs.
+- Tests: `tests/test_bursts.py` and `tests/test_causal.py`:
+  - a planted effect is found and a null is not;
+  - Fisher's test and the logistic fit are checked against known values.
+- The fake engine gained `/v1/completions`, so the runner can be tested end to end.
+
+**Configs and results.**
+- Configs: `configs/e0/10_prefill_bursts.yaml` and `11_prefill_bursts_chunk512.yaml`.
+- Result: `experiments/analysis/causal_sweep_L027/` (`report.md`, `arrivals.csv`, `contrast.csv`),
+  from:
+
+```
+capdrift-causal runs/20261211T203338Z_e0_saturation_sweep_r1 --arrivals \
+  --out experiments/analysis/causal_sweep_L027
+```
+
+**Purpose.**
+- L023 found that prefill bursts and the slow memory state (9001 MHz, decode about 18 %
+  slower) occur together. That association is confounded by load, temperature and time.
+- Item 2 asks whether the scheduler's own decisions cause the switch. If they do, capacity is
+  partly endogenous, which a replay of measured capacity cannot capture.
+
+**Natural experiment (data available now).**
+- **Design.**
+  - The sweep's arrivals are Poisson, so their times do not depend on the GPU's state.
+  - Each arrival with no other arrival in the previous 2 s is compared with random moments
+    meeting the same condition.
+  - Outcome: the GPU leaves the state it held for the 1 s before t0 (stable for at least 1 s)
+    within W seconds.
+- **Results** (fast at t0; 46 arrivals against 1068 random moments):
+
+  | window | arrival | random moment | risk ratio | Fisher p |
+  |---|---|---|---|---|
+  | 1 s | 15/46 = 0.33 | 65/1068 = 0.06 | 5.4 | 1.6e-7 |
+  | 2 s | 0.43 | 0.14 | 3.0 | 3.7e-6 |
+  | 5 s | 0.65 | 0.31 | 2.1 | 6.3e-6 |
+
+  - The same holds for loads ≤ 1.3 req/s: 0.25 against 0.03 at 1 s, p = 9.6e-7.
+  - **Slow at t0:** an arrival does not bring the fast state back: 0.10 against 0.15 at 1 s,
+    and 0.43 against 0.54 at 5 s (p = 0.19).
+- **Dose.**
+  - Among all arrivals, prompt length has no effect: 536–1649 tokens across quartiles; odds
+    ratio per 1000 tokens 0.9–1.5, not significant, with rate fixed effects and temperature.
+  - One test out of six reaches p = 0.04: OR 4.2 at ≤ 1.3 req/s, 5 s window. That does not
+    survive the multiplicity.
+  - The placebo (the same outcome in the W seconds before the arrival) is null throughout.
+
+**Interpretation.**
+- An arrival into a quiet GPU in the fast state raises the hazard of switching to the slow
+  state three- to five-fold within 1–2 s. How big its prompt is does not matter.
+- This is evidence of a cause that comes with arrivals, but the treatment is a bundle:
+  - HTTP and tokenization work on the CPU;
+  - the scheduler step;
+  - the prefill;
+  - one more request in every decode step that follows.
+- The absent dose effect fits a threshold or event trigger better than an energy one.
+
+**The randomised test (config 10), revised after the natural experiment.**
+1. **Background:** light steady decode, concurrency 4, 128-token prompts, 3000-token outputs,
+   60 minutes. It gives few prefills of its own, and at this load the GPU is mostly in the fast
+   state (sweep at 0.5 req/s: 83 % fast).
+2. **Events:** random times, at least 8 s apart (mean 15 s), about 240 in all. Each event's arm
+   is drawn in balanced shuffled blocks:
+   - sham (nothing sent);
+   - tiny16 (16 tokens, almost no prefill: separates request handling from GPU work);
+   - b512, b2k and b8k (512, 2000 and 8000 tokens);
+   - paced8k (8 × 1000 tokens, 0.5 s apart: the same work, spread out).
+3. **Requests:** random token ids, `max_tokens = 1`, so no decode load is added.
+4. **Config 11** is the same with a 512-token prefill budget and the same seeds, hence the same
+   event schedule.
+5. **Optional arm:** the memory clock locked with `nvidia-smi -lmc` (DECISION_CRITERIA.md D1).
+6. A dry run produced 240 events, 40 per arm.
+
+**Limits.**
+- One run, and 46 quiet arrivals in the fast state.
+- The windows and the "quiet" definition were chosen by us. They are fixed now, before the
+  randomised data.
+- Arrivals cluster at high load, which is why only quiet arrivals are compared with random
+  moments.
+
+**Failures and corrections.**
+- `arm_table` raised a KeyError when a state had no events. It now returns an empty table.
+- Lint fixes: `zip(strict=True)` and unused loop variables.
+- The first burst design had no tiny arm, ran 30 minutes, and used a background that kept the
+  GPU mostly in the slow state. It was revised after the natural experiment, before any burst
+  run.
+
+**Next:** run config 10 twice and config 11 once; judge them by DECISION_CRITERIA.md §4–5.
+
+## L028 — 2026-12-11 — Saturation sweep: knee, simulator validation on unseen data, and E1 on real arrivals and capacity (item 1)
+
+**Data.**
+- Run `runs/20261211T203338Z_e0_saturation_sweep_r1` (commit f081001).
+- Conditions: on AC, Windows "balanced", desk about 22 °C. Llama-3.1-8B-Instruct; KV cache
+  3 GiB (384 blocks of 64 tokens); 2048-token budget.
+- Load: nine open-loop Poisson phases of 120 s, 0.5 to 2.0 req/s, with the E0c workload.
+- Records: 1310 requests, 30,886 timed steps, 27,427 telemetry samples.
+- The power limit was below its 120 W ceiling 27 % of the time (minimum 85 W), so this run is
+  not calibration grade (`capdrift-e0` power check).
+
+**Tools and outputs.**
+
+| Tool | What it produced | Output folder |
+|---|---|---|
+| `capdrift-e0` | The run's own analysis | `runs/…/analysis/` |
+| `capdrift-sim validate` | Simulator validation | `experiments/analysis/sim_validation_sweep_L028/` |
+| `capdrift-e1-replay` (`capdrift/sim/e1_replay.py`) | E1 on the run's own arrivals and capacity, scored per phase | `experiments/analysis/e1_replay_sweep_L028/{in_sample,leave_one_phase_out}/` |
+
+`engine_limits` now derives the block count from the KV size when vLLM, started with
+`--kv-cache-memory`, logs no block count.
+
+```
+capdrift-e0 runs/20261211T203338Z_e0_saturation_sweep_r1 --reference runs/20261211T011829Z_e0_calibration_r1
+capdrift-sim validate runs/20261211T203338Z_e0_saturation_sweep_r1 \
+  --reference runs/20261211T011829Z_e0_calibration_r1 --out experiments/analysis/sim_validation_sweep_L028
+capdrift-e1-replay runs/20261211T203338Z_e0_saturation_sweep_r1 --reference runs/20261211T011829Z_e0_calibration_r1 \
+  --per-phase --tune in-sample --fast-memory --out experiments/analysis/e1_replay_sweep_L028/in_sample
+capdrift-e1-replay runs/20261211T203338Z_e0_saturation_sweep_r1 --reference runs/20261211T011829Z_e0_calibration_r1 \
+  --per-phase --tune loro --fast-memory --out experiments/analysis/e1_replay_sweep_L028/leave_one_phase_out
+```
+
+**1. Knee.** Per phase, measured under vLLM FCFS, over all of each phase's requests (the E1
+replay below scores a trimmed window, so its "measured" column differs slightly):
+
+| rate (req/s) | server attainment | interactive attainment | TTFT p90 (ms) | TPOT p50 (ms) | slow-memory share of time | KV used, max | mean running | temperature, mean (°C) |
+|---|---|---|---|---|---|---|---|---|
+| 0.5 | 1.000 | 0.827 | 426 | 28.0 | 0.17 | 0.40 | 3.4 | 57.8 |
+| 0.75 | 1.000 | 0.116 | 458 | 33.6 | 0.59 | 0.65 | 5.7 | 62.8 |
+| 1.0 | 1.000 | 0.009 | 446 | 37.3 | 0.70 | 0.76 | 8.4 | 65.1 |
+| 1.15 | 1.000 | 0.102 | 500 | 39.8 | 0.72 | 0.87 | 10.2 | 65.9 |
+| 1.3 | 1.000 | 0.014 | 539 | 41.6 | 0.74 | 0.92 | 12.6 | 66.5 |
+| 1.45 | 0.926 | 0.006 | 1414 | 45.9 | 0.68 | 1.00 | 15.2 | 67.0 |
+| 1.6 | 0.317 | 0.000 | 7477 | 47.7 | 0.48 | 1.00 | 17.1 | 67.5 |
+| 1.8 | 0.180 | 0.000 | 14929 | 48.8 | 0.52 | 1.00 | 17.6 | 68.1 |
+| 2.0 | 0.113 | 0.009 | 30775 | 49.0 | 0.52 | 1.00 | 17.6 | 68.0 |
+
+- **How the extra columns were measured.** Slow share: the fraction of 50 ms telemetry samples
+  at 9001 MHz between a phase's first and last send. KV used and running requests: from the
+  step log.
+- **Knee.**
+  - Server attainment crosses 0.9 at about 1.46 req/s and 0.5 at about 1.56 req/s. The knee is
+    about 1.5 req/s.
+  - E0c rates: 70 %, 85 % and 95 % of the knee are 1.05, 1.28 and 1.43 req/s.
+  - Above the knee, KV is full and queueing takes over.
+- **The interactive class collapses already at 0.75 req/s.** TPOT p50 passes 30 ms as the
+  batch grows and the slow-memory share jumps from 0.17 to 0.59.
+- **Phase order.** The phases run in increasing order, so load, temperature and time are
+  confounded in this table.
+
+**2. Simulator validation on data it was not fitted to** (cost model from calibration r1;
+capacity traces from this run):
+- **Server attainment:** matches in every phase; the largest error is 0.011, at 1.6 req/s.
+- **TTFT p90:** within 5 %, for example 1414 measured against 1347 simulated at 1.45 req/s,
+  and 30,775 against 30,793 at 2.0 req/s.
+- **TPOT:** within about 1–2 ms.
+- **Interactive attainment:** within 0.035.
+- **Preemptions:** 213 simulated against 130 in vLLM's log, so the simulator overcounts them.
+  Recomputed prefill is up to 3 % high at 1.8–2.0 req/s. Neither moves attainment here.
+- **Ablations** (scalar capacity, constant capacity, synchronous scheduling, no stalls): none
+  is outside the spread.
+- **What is circular.** With one run there is no spread, so the summary table's "within" counts
+  are 0/0. TPOT agreement is partly by construction, because the capacity comes from the same
+  run's step times. What is tested is the queueing, KV and preemption dynamics behind TTFT and
+  attainment.
+
+**3. E1 on real arrivals and capacity** (per phase; attainment, rejections count as failures):
+- **Server SLO.**
+  - Information-oracle gain over the best realisable variant: mean −0.000 in-sample (min
+    −0.002) and −0.002 with leave-one-phase-out tuning (min −0.016). Never positive.
+  - The SLO-aware policy is far better than FCFS above the knee:
+
+    | rate (req/s) | FCFS | SLO-aware policy |
+    |---|---|---|
+    | 1.6 | 0.28 | 0.90–0.91 |
+    | 1.8 | 0.13 | 0.86–0.88 |
+    | 2.0 | 0.05 | 0.80–0.81 |
+
+  - Simulated FCFS over the whole run matches the measurement: 0.626 against 0.626.
+- **Interactive SLO.**
+  - Oracle gain: mean +0.032 in-sample (max +0.086, at 1.45 req/s) and +0.046 with
+    leave-one-phase-out tuning (max +0.107, at 1.6 req/s). It is 0.000 in 2–3 of 9 phases.
+  - The best realisable variant is the PackServe-style estimator in 6 of 9 phases.
+  - The two-factor model minus PackServe is negative in 7 of 9 phases.
+- **The nowcast trails the reactive estimators.** The nowcast (the true current factors) is
+  sometimes worse than they are, for example 0.297 against 0.341 at 1.0 req/s. The memory state
+  flips every 1–3 s, while a request decodes for about 9 s. An EMA estimates the mean capacity
+  over that lifetime better than the instantaneous value does. So the oracle minus the best
+  realisable variant is the relevant gap, not oracle minus nowcast.
+- **Forecastability.** Telemetry again adds nothing (`capdrift-e0`): mean absolute error
+  changes by −3.0 %, −0.3 %, −3.1 % and −3.2 % at 1, 5, 10 and 30 s against the best of
+  persistence and the EMA. The capacity's autocorrelation e-folds in 2 s.
+
+**Interpretation.**
+- For the E1 gate (DECISION_CRITERIA.md §2), the server class has nothing to gain from
+  foresight.
+- The interactive class has +0.03 to +0.05. That is about the size of the seed noise in the
+  pilot (0.02), and of the per-phase sampling noise with 40–200 requests per phase. Nothing
+  known at decision time forecasts it.
+- Our expectation is that A1 fails or passes narrowly and A2 fails. E0c repeats decide.
+
+**Limits.**
+- One realisation: no run-to-run spread.
+- Short phases (120 s, scored over 100 s).
+- In-sample or leave-one-phase-out tuning across phases at different loads.
+- The sweep is not E0c: the gate needs E0c's 30-minute runs, with heat-up and repeats.
+
+**Failures and corrections.**
+1. `engine_limits` failed on this run ("KV cache size not found"), as described under Tools,
+   and was fixed.
+2. The per-phase units first carried the label "repeats". Phases at different loads are not
+   repeats, so they are now tuned on "other units", and the test was updated.
+3. On the closed-loop calibration runs (not this run), the policy's attainment looked far
+   below FCFS. That is real but not comparable: a rejection frees a closed-loop user, who sends
+   another request. The report now adds goodput (requests meeting the SLO per second) for
+   closed-loop units; there, the policy is ahead.
+
+**Next:** E0c at 1.05, 1.28 and 1.43 req/s, three repeats each.
+
+## L029 — 2026-12-11 — Prevention oracle: controlling the memory state is worth far more than forecasting it; assessment and decision criteria (items 3, 5, 6)
+
+**Tool:**
+- `capdrift-e1-replay --fast-memory` (`fast_memory`, `fast_memory_factors` and
+  `prevention_table` in `capdrift/sim/e1_replay.py`);
+- `--slo NAME:TTFT:TPOT` for extra SLOs;
+- test `test_fast_memory_counterfactual_removes_only_the_slow_share`.
+
+Results: the `prevention` section of each report in `experiments/analysis/e1_replay_sweep_L028/`
+(commands in L028), plus `prevention_tpot_sensitivity/`:
+
+```
+capdrift-e1-replay runs/20261211T203338Z_e0_saturation_sweep_r1 --reference runs/20261211T011829Z_e0_calibration_r1 \
+  --per-phase --tune in-sample --fast-memory --slo tpot35:500:35 --slo tpot40:500:40 --slo tpot50:500:50 \
+  --slos tpot35 tpot40 tpot50 --out experiments/analysis/e1_replay_sweep_L028/prevention_tpot_sensitivity
+```
+
+**Purpose.** Item 3 asks whether we can prevent the slowdown instead of predicting it. Before
+designing any prevention, bound what it could be worth: the control counterpart of the
+information oracle.
+
+**Method (prevention oracle).**
+1. Each 1 s bin of the sweep's capacity trace spent a share q of its steps in the slow memory
+   state. Its factors are divided by 1 + q(r − 1), with the run's own slow/fast ratios:
+   r_dec = 1.181 and r_pf = 0.972. Prefill is slightly faster in the slow state.
+2. The same arrivals are then replayed on this "memory always fast" capacity. Every variant is
+   tuned again on it.
+3. Nothing is charged for keeping the memory fast: no delay to prefills, no power taken from
+   the cores beyond the measured prefill ratio. The gains are upper bounds.
+
+**Results** (attainment; gain = fast-memory replay minus measured-capacity replay, mean over
+the 9 phases, maximum in brackets):
+
+| SLO | FCFS gain | best-policy gain | information-oracle gain, for comparison |
+|---|---|---|---|
+| server (2 s / 100 ms) | +0.042 (+0.313 at 1.6 req/s) | +0.007 in-sample, +0.011 leave-one-phase-out (+0.033) | −0.000 / −0.002 |
+| interactive (500 ms / 30 ms) | +0.072 (+0.388 at 0.75 req/s) | **+0.173** in-sample, **+0.186** leave-one-phase-out (+0.308) | +0.032 / +0.046 |
+| 500 ms / 35 ms | +0.154 (+0.560 at 1.0 req/s) | **+0.115** (+0.209) | +0.001 |
+| 500 ms / 40 ms | +0.169 (+0.631 at 1.3 req/s) | **+0.063** (+0.114) | −0.001 |
+| 500 ms / 50 ms | +0.041 (+0.193 at 1.45 req/s) | +0.005 (+0.020) | −0.003 |
+
+- Under FCFS, a fast memory clock moves each SLO's attainment cliff up by about one load step.
+  For example, at 40 ms and 1.3 req/s attainment rises from 0.15 to 0.78.
+- With an SLO-aware policy, the gain is largest at TPOT targets of 30–40 ms, up to about 40 %
+  above the slow-state decode floor of 28.2 ms. At 50 ms it is gone.
+
+**Observation on the mechanism** (telemetry, sweep, between the first and last send):
+
+| memory clock | SM clock (median) | power | power limit | samples |
+|---|---|---|---|---|
+| 9001 MHz | 2032 MHz | 119.4 W | 120 W | 12,950 |
+| 11001 MHz | 1822 MHz | 119.7 W | 120 W | 10,828 |
+
+- Mean power is within about 1 W of the limit in every phase, even at 0.5 req/s.
+- The GPU is power-bound throughout. The slow memory state moves about 11 % more clock to the
+  cores at the same power: a trade of memory bandwidth for compute that favours prefill and
+  costs decode.
+- It fits the natural experiment (L027): new work arrives, and the firmware shifts the budget
+  toward the cores and is slow to shift it back.
+- It also predicts that a memory-clock lock costs little: prefill was only 3 % slower in the
+  fast state. If the lock is accepted, criterion D1 may land on "lock free".
+
+**Back-of-envelope for prevention (a hypothesis to test, not a result).**
+- **Model.** Two states, with transitions fitted by eye to the sweep at about 1 req/s:
+  - spontaneous switching to slow: about 0.03 per second;
+  - a switch triggered by an arrival into the fast state: about 0.22 per arrival;
+  - return to fast: about 0.15 per second.
+- **Prediction.** It gives a slow share of 62 % at 1 req/s; 67–72 % was observed.
+- **Coalescing.** Admitting prefills together every T seconds gives:
+
+  | T | slow share | decode faster by | TTFT cost |
+  |---|---|---|---|
+  | 2 s | about 48 % | about 2.5 % | about T/2 |
+  | 4 s | about 36 % | about 4.5 % | about T/2 |
+
+- **The conflict.** Such delays are incompatible with a 500 ms TTFT target. Prevention by
+  coalescing can only pay where TTFT has slack and TPOT binds.
+- **Pacing.** Pacing within a burst should not help if dose does not matter. The paced8k arm
+  tests this.
+
+**Assessment of the six directions** (independent view, recorded so it can be checked later):
+1. **E1 on real near-saturation traces.**
+   - The replay tooling is done and validated on the sweep.
+   - The server class shows no information gap; the interactive class shows +0.03 to +0.05.
+   - The formal gate needs E0c repeats. The expected verdict is that H1 fails at the server SLO
+     and is marginal and not forecastable at the interactive one.
+2. **Causality.** The natural experiment points to a cause that arrives with requests.
+   Randomisation (config 10) is needed. The power-budget observation gives a concrete mechanism
+   to test.
+3. **Prevention.** It has the largest ceiling found so far: about 5× the information oracle at
+   the interactive SLO, and still large where foresight is worth nothing (35–40 ms). Three
+   things are unknown:
+   - whether a schedule can capture it, especially near saturation, where the GPU never idles;
+   - its TTFT cost;
+   - whether a clock lock gives it away for free.
+4. **Separate prefill and decode models.** No advantage over a PackServe-style estimator
+   (L026). Not a contribution.
+5. **Literature.** PACER (MI300X) sets memory-clock states with privileged control. ThermE and
+   real-time thermal-aware scheduling shape work to preserve a hardware state. The general idea
+   is not new. What may be new:
+   - randomised identification of a scheduling-triggered memory-clock switch in LLM serving;
+   - prevention with no clock privilege;
+   - evaluation against both oracles and a lock baseline.
+
+   See RESEARCH_DIRECTION.md §9.3.
+6. **Criteria.** Written before the data: DECISION_CRITERIA.md, tracks A–E and a decision map.
+
+**Which direction has the most potential.** Endogenous capacity (H4, RESEARCH_DIRECTION.md §9.2):
+- **Why.**
+  - It is the only direction whose measured ceiling is well above the noise. It holds across
+    TPOT targets from 30 to 40 ms.
+  - It changes what the scheduler is for: steering the hardware's state, not just admitting
+    requests.
+  - We found no prior work that does it without clock privileges for LLM serving.
+- **The two most likely ways it dies.**
+  - The cause is not the GPU work (C1b fails), or the slow state cannot be avoided under load
+    (D2 fails).
+  - A clock lock gives the same gain for free (D1).
+
+  Both are cheap to test, about 2 h of laptop time, and come first in DECISION_CRITERIA.md §8.
+
+**Limits.**
+- One run.
+- The counterfactual assumes the fast state's factors would hold under any load. It ignores
+  temperature and any power headroom effect of keeping memory fast.
+- The two-state prevention model is fitted by eye.
+- Nothing here has been tested on a second GPU.
+
+**Next** (in this order; DECISION_CRITERIA.md §8):
+1. Clock-lock check.
+2. Config 10, repeat 1.
+3. E0c, one repeat per load.
+4. Config 10, repeat 2, and config 11.
+5. E0c, repeats 2 and 3.
+6. Then: fit the state-transition hazards from configs 10 and 11, add a memory state that
+   responds to the schedule to the simulator, and only then design a prevention policy (D3).

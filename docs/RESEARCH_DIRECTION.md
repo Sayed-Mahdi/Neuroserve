@@ -1,7 +1,9 @@
 # Research direction: critical review and hypothesis
 
-*Status: approved direction, December 2026, amended by the requirements in Section 7. Nothing here
-has been measured yet. Every claim about other work comes from the papers' own abstracts and
+*Status: approved direction, December 2026, amended by the requirements in Section 7. Sections 0–6
+were written before any measurement; Section 9 (11 December 2026) records what the first
+measurements changed, proposes H4, and positions it against prior work. The go/pivot criteria
+are in [DECISION_CRITERIA.md](DECISION_CRITERIA.md). Every claim about other work comes from the papers' own abstracts and
 summaries; read the papers before relying on any number. The measurement procedure is in
 [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md).*
 
@@ -234,6 +236,15 @@ KV pressure and preemption:
 Frequency, power and thermal:
 - throttLL'eM — https://arxiv.org/abs/2408.05235
 - GreenLLM — https://arxiv.org/abs/2508.16449
+- VoltanaLLM — https://arxiv.org/abs/2509.04827 (added 2026-12-11)
+- Phase-Decoupled, Model-Calibrated Power Control for Disaggregated LLM Serving — https://arxiv.org/abs/2609.11133 (added 2026-12-11)
+- PACER: GPU Excursion Management for ML Workloads — https://arxiv.org/abs/2611.17206 (added 2026-12-11)
+- ThermE — https://arxiv.org/abs/2610.00267 (added 2026-12-11)
+- Smoothing the Ramp, Not the Peak — https://arxiv.org/abs/2608.01250 (added 2026-12-11)
+- POLCA (power oversubscription in LLM cloud providers) — https://arxiv.org/abs/2308.12908 (added 2026-12-11)
+- TAPAS (thermal- and power-aware scheduling for LLM inference in the cloud) — https://arxiv.org/abs/2501.02600 (added 2026-12-11)
+- Survey of thermal-aware scheduling (incl. proactive avoidance of dynamic thermal management) — https://arxiv.org/abs/2310.00854 (added 2026-12-11)
+- Found but not yet read: DynamoLLM, EcoInfer, DualScale (phase-aware DVFS for energy); RT-TAS (EMSOFT 2019, thermal-aware real-time scheduling on CPU-GPU platforms); NVIDIA workload power profiles and Max-Q settings for inference
 - HeatCache — https://arxiv.org/abs/2609.12449
 - ETCInfer — https://arxiv.org/abs/2609.15230
 - TAWS — https://dl.acm.org/doi/10.1145/3757892.3757906
@@ -248,3 +259,105 @@ Single-GPU and edge serving:
 
 Engine interface:
 - vLLM scheduler configuration (`scheduler_cls`) — https://docs.vllm.ai/api/vllm/config/scheduler.html
+
+## 9. What the first measurements changed (11 December 2026)
+
+Evidence: LOG L017–L029 and the analyses under `experiments/analysis/`. One GPU (RTX 5090
+Laptop, WSL2), one model (Llama-3.1-8B-Instruct), mostly single runs. Read every number as
+provisional until the repeats in [DECISION_CRITERIA.md](DECISION_CRITERIA.md) are in.
+
+### 9.1 Findings that bear on the hypothesis
+
+1. **The drift is mostly one discrete thing.** During serving, the memory clock switches between
+   11001 MHz and 9001 MHz.
+   - Decode steps are 17–20 % slower in the slow state, in all five runs.
+   - Prefill moves by a few percent, with no consistent sign.
+   - The power limit also moves: 85–120 W, below its ceiling for 27 % of the sweep. A CPU load on the
+     host slows the compute-bound part (L021).
+2. **Forecasting the drift is worth little.**
+   - Replaying the sweep's own arrivals and capacity, the information oracle beats the best
+     realisable scheduler by about 0 at the server SLO.
+   - At the interactive SLO the margin is +0.03 to +0.05 attainment (at most +0.11). It falls to
+     about 0 once the TPOT target is 35 ms or looser.
+   - Telemetry does not improve on persistence or an EMA of step times at any horizon from 1 to
+     30 s (L023 and the sweep).
+3. **Separate prefill and decode factors are not an advantage** over a PackServe-style correction
+   (L026).
+4. **The slow state is partly caused by the work the engine is given.** In the sweep's open-loop
+   traffic:
+   - an arrival into a quiet GPU in the fast state was followed by a switch to the slow state
+     within 1 s in 33 % of cases, against 6 % at random moments (L027);
+   - the prompt length did not matter.
+
+   This is an association with an exogenous cause (Poisson arrivals), not yet a randomised
+   result.
+5. **Holding the memory clock fast would be worth far more than knowing when it changes.**
+   - Replaying the sweep with the slow state taken out (nothing charged for keeping it out), the
+     best realisable policy gains +0.17 to +0.19 attainment at the interactive SLO, five times the
+     information oracle.
+   - At TPOT 35 ms: +0.12, where the information oracle gains 0.00.
+   - At 40 ms: +0.06 (information: 0.00). At 50 ms: +0.005 (L029).
+   - Under vLLM's own FCFS, the fast memory clock moves the attainment cliff by about one load
+     step: at TPOT 40 ms and 1.3 req/s, attainment rises from 0.15 to 0.78.
+
+Section 0 framed the clock as "a disturbance the scheduler cannot control but may be able to
+anticipate". Findings 2, 4 and 5 challenge both halves of that sentence.
+
+### 9.2 Candidate hypothesis H4: endogenous capacity
+
+> **H4.** On power-limited GPUs, the vendor's power-management firmware changes the memory clock
+> in response to the work the serving engine issues. Capacity is then partly a consequence of the
+> schedule, not only an external disturbance. A scheduler that shapes when and how work is issued,
+> without privileged clock control, can keep the GPU in its fast state. It can then raise SLO
+> goodput by more than any predictor of the slowdown, and more than the run-to-run spread.
+
+How H4 fails is set out in DECISION_CRITERIA.md (tracks C, D and E). The doubts we hold now:
+
+- **TTFT headroom.** Holding prefills back costs TTFT. The interactive class (TTFT ≤ 500 ms) leaves
+  little room. A prevention scheme that needs seconds of coalescing can only pay off where TTFT
+  has slack and TPOT binds: server-like TTFT with a TPOT target of 35–40 ms, where the ceiling is
+  still +0.06 to +0.12.
+- **Saturated GPUs.** The natural experiment covers arrivals into quiet periods. Near saturation
+  the GPU never idles, and we do not know whether any schedule keeps the fast state there.
+- **Other drivers of the governor.** The governor may also respond to things a scheduler cannot
+  touch: temperature, or the laptop's own power-sharing between CPU and GPU (L016, L021). Then the
+  part of the slow share that arrivals explain may be small.
+- **A one-line fix.** If locking the memory clock (`nvidia-smi -lmc`) works and costs nothing, it
+  removes the problem where it can be applied. That limits H4 to settings without that privilege.
+- **Platform.** The switching may be specific to laptop GDDR7, this driver, or WSL2. Many
+  datacenter GPUs keep their memory clock fixed. PACER reports discrete memory-clock states on
+  MI300X, so the behaviour is at least not unique to this laptop.
+
+### 9.3 Closest prior work, and where H4 would differ
+
+Every description below comes from the papers' own text (abstract and method sections); none of
+the results has been reproduced.
+
+| Work | What it does | Actuator | Objective | Difference from H4 |
+|---|---|---|---|---|
+| **PACER** (arXiv 2611.17206), AMD MI300X | Firmware power management under electrical design limits causes kernel-level variation. PACER fixes a graphics-frequency cap and one of three memory-clock states per batched-token bucket, applied once per scheduler epoch: +3–12 % performance, within 3 % of an oracle | Privileged clock limits | Performance | **Closest.** Same observation (memory-clock states vary with load and matter for inference) at scheduler-epoch granularity. H4 uses no clock control: the schedule is the only lever, on a GPU where the operator may not hold clock privileges. H4 must beat or match a clock lock where one exists (criterion D1) |
+| **ThermE** (2610.00267), edge SoC | Predicts the shared thermal headroom that prefill and decode consume, and picks actions that trade serving quality now against headroom later. Vendor governors, it notes, "react only near hardware throttling thresholds without knowledge of request state or upcoming work" | DVFS and serving actions | Sustained serving quality | **Closest in spirit:** the work issued consumes a hardware resource that later limits capacity. Thermal headroom moves over tens of seconds; H4 concerns a discrete, sub-second memory-clock state on a discrete GPU, with no DVFS actuator |
+| **Smoothing the Ramp, Not the Peak** (2608.01250) | Chunked prefill lowers the power ramp rate but not peak power; consequences at grid scale | Scheduling budget | Characterisation | Shows that the schedule shapes the power trace. It does not study clocks or latency SLOs. Config 11 (512-token budget) tests the same lever against the memory clock |
+| **Phase-decoupled power control** (2609.11133), GreenLLM (2508.16449), VoltanaLLM (2509.04827), throttLL'eM (2408.05235) | Clock windows or power caps per phase (prefill, decode) under latency guards | Privileged clocks and power caps | Energy | They set the clocks. H4 takes the clock policy as given and shapes the load it sees |
+| **POLCA** (2308.12908), **TAPAS** (2501.02600) | Power oversubscription; thermal- and power-aware placement in LLM clusters | Placement, caps | Cluster capacity | Different scale (cluster, not one engine's step stream) |
+| **Thermal-aware real-time scheduling** (survey 2310.00854; RT-TAS, EMSOFT 2019) | Schedule tasks so the hardware does not trigger dynamic thermal management | Task order and timing | Deadlines | **The general idea is classical:** shape the workload so the hardware does not throttle. H4 cannot claim it. What could be new is the trigger (memory-clock switching by a power governor during LLM serving), its randomised identification, and an evaluation of SLO goodput bounded by information and prevention oracles, against a privileged-lock baseline |
+| **PackServe** (2609.33224), SlidingServe (2606.05933) | SLO-aware scheduling with online correction of a latency model | Admission, chunking | SLO goodput | Reactive correction is a solved component (our L026 agrees). Prior work treats GPU speed as something to estimate, not something the schedule changes |
+
+### 9.4 What would and would not count
+
+These would make H4 a contribution:
+1. Randomised evidence that the engine's own work triggers the slowdown (track C).
+2. A scheduling policy that recovers a material part of the prevention ceiling net of its TTFT
+   cost, on hardware, beyond the spread (D3, D4).
+3. A comparison with the privileged clock lock (D1).
+4. A second GPU (track E).
+
+These would not:
+- an association;
+- a gain in simulation only;
+- a gain that a clock lock gives for free wherever it can be applied;
+- a laptop-only effect presented as general.
+
+The fallbacks H2 and H3 (Section 4) remain. A measurement paper is a further fallback: it would
+report the causal identification, the information and prevention oracles, and the estimator
+comparison.

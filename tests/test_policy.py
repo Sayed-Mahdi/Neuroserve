@@ -170,4 +170,15 @@ def test_leave_one_run_out_tuning():
                          "attain": att, "goodput_per_s": 1.0, "rejected": 0.0, "ttft_p90": 1.0, "tpot_p90": 1.0})
     ev = loro(pd.DataFrame(rows)).set_index("run")
     assert ev.loc["a_r1", "params"] == '{"margin": 0.1}' and ev.loc["a_r1", "attain"] == 0.1  # chosen on a_r2
-    assert ev.loc["a_r1", "tuned_on"] == "repeats" and ev.loc["b_r1", "tuned_on"] == "other runs"
+    assert ev.loc["a_r1", "tuned_on"] == "repeats" and ev.loc["b_r1", "tuned_on"] == "other units"
+
+
+def test_fast_memory_counterfactual_removes_only_the_slow_share():
+    from capdrift.sim.e1_replay import fast_memory_factors
+
+    s_dec, s_pf = np.array([1.0, 1.18, 1.09]), np.array([1.0, 0.97, 0.985])
+    q = np.array([0.0, 1.0, 0.5])  # share of each bin's steps in the slow state
+    d, p = fast_memory_factors(s_dec, s_pf, q, r_dec=1.18, r_pf=0.97)
+    assert np.allclose(d, 1.0) and np.allclose(p, 1.0)
+    d, p = fast_memory_factors(s_dec, s_pf, np.zeros(3), r_dec=1.18, r_pf=0.97)
+    assert np.array_equal(d, s_dec) and np.array_equal(p, s_pf)  # no slow share: unchanged

@@ -1,15 +1,23 @@
 # E2-causal (LOG L027): does admitting prefill work cause the switch to the slow
 # memory state (P4, 9001 MHz, decode ~19 % slower)? L023 found an association only.
 #
-# Background: steady decode, concurrency 8, 128-token prompts, 1024-token outputs,
-# 40 min (little prefill of its own). Interventions (capdrift/bursts.py): prefill-only
-# requests (random token ids, max_tokens 1) at random times, at least 8 s apart (mean
-# 15 s), first after 60 s. Each event's arm is drawn at random (balanced blocks):
+# Design after the sweep (LOG L027): in open-loop traffic an arriving request made the GPU
+# leave the fast state within 1 s 5x as often as a random moment (33 % vs 6 %), whatever
+# its prompt length (500-2000 tokens). This run randomizes the intervention.
+#
+# Background: light steady decode, concurrency 4, 128-token prompts, 3000-token outputs,
+# 60 min: few prefills of its own (a new request every ~20 s) and, at this load, mostly
+# the fast state (sweep at 0.5 req/s: 84 % fast). Interventions (capdrift/bursts.py):
+# prefill-only requests (random token ids, max_tokens 1) at random times, at least 8 s
+# apart (mean 15 s), first after 60 s. Each event's arm is drawn at random (balanced blocks):
 #   sham     nothing sent (control)
-#   burst2k  1 x 2000 tokens  (one full chunk)
-#   burst8k  1 x 8000 tokens  (four full chunks back to back)
-#   paced8k  8 x 1000 tokens, 0.5 s apart (same work as burst8k, spread out: prevention arm)
-# About 155 events, about 39 per arm. Run it twice (--repeat 1 and 2); config 11 is the
+#   tiny16   1 x 16 tokens: a request with almost no prefill (separates request handling,
+#            tokenization and HTTP from GPU prefill work)
+#   b512     1 x 512 tokens (one quarter chunk: is there a dose threshold?)
+#   b2k      1 x 2000 tokens (one full chunk)
+#   b8k      1 x 8000 tokens (four full chunks back to back)
+#   paced8k  8 x 1000 tokens, 0.5 s apart (same work as b8k, spread out: prevention arm)
+# About 236 events, about 39 per arm. Run it twice (--repeat 1 and 2); config 11 is the
 # same with a 512-token prefill budget (same seeds, so the same event schedule).
 # Optional third arm: the same config with the memory clock locked (admin PowerShell on
 # Windows: nvidia-smi -lmc 11001,11001; undo: nvidia-smi -rmc). Record if it is refused.
@@ -21,10 +29,10 @@ seed_base: 1000
 vllm:
   args: [--max-model-len, 8192, --kv-cache-memory, 3221225472, --max-num-seqs, 128]
 telemetry: {interval_ms: 50}
-bursts: {duration_s: 2400, arms: "sham:0x0,burst2k:1x2000,burst8k:1x8000,paced8k:8x1000@0.5",
+bursts: {duration_s: 3600, arms: "sham:0x0,tiny16:1x16,b512:1x512,b2k:1x2000,b8k:1x8000,paced8k:8x1000@0.5",
          mean_gap_s: 15, min_gap_s: 8, offset_s: 60}
 aiperf:
-  args: [--endpoint-type, chat, --streaming, --concurrency, 8,
-         --synthetic-input-tokens-mean, 128, --output-tokens-mean, 1024,
-         --benchmark-duration, 2400, --benchmark-grace-period, inf, --request-timeout-seconds, 300,
+  args: [--endpoint-type, chat, --streaming, --concurrency, 4,
+         --synthetic-input-tokens-mean, 128, --output-tokens-mean, 3000,
+         --benchmark-duration, 3600, --benchmark-grace-period, inf, --request-timeout-seconds, 300,
          --export-level, records]

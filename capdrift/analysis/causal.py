@@ -115,6 +115,33 @@ def _state(mhz: float) -> str:
     return "slow" if mhz < SLOW_MAX_MHZ else "fast"
 
 
+def _runs_with_state(tel: pd.DataFrame) -> pd.DataFrame:
+    runs = clock_runs(tel)
+    runs["state"] = runs["value"].map(_state)
+    runs["dur"] = runs["end"] - runs["start"]
+    return runs
+
+
+def state_at(tel: pd.DataFrame, t0: float, pre_s: float) -> str:
+    """fast / slow if the memory clock was constant over [t0 - pre_s, t0], else unstable."""
+    pre = tel[(tel["t_wall"] >= t0 - pre_s) & (tel["t_wall"] <= t0)]["mem_clock_mhz"].dropna()
+    vals = set(pre.round().astype(int))
+    return _state(vals.pop()) if len(vals) == 1 else "unstable"
+
+
+def first_switch(runs: pd.DataFrame, t0: float, state0: str, stable_s: float, max_s: float) -> float:
+    """Delay from t0 to the first stretch of the other state lasting >= stable_s."""
+    if state0 not in ("fast", "slow"):
+        return math.nan
+    other = "slow" if state0 == "fast" else "fast"
+    cand = runs[(runs["start"] > t0) & (runs["state"] == other) & (runs["dur"] >= stable_s - 0.06)]
+    if len(cand):
+        d = float(cand["start"].iloc[0]) - t0
+        if d <= max_s:
+            return d
+    return math.nan
+
+
 def event_table(run: Path, pre_s: float = 1.0, stable_s: float = 1.0, max_s: float = 20.0) -> pd.DataFrame:
     recs = read_jsonl(run / "bursts.jsonl")
     evs = pd.DataFrame([r for r in recs if r.get("type") == "event"])
@@ -122,9 +149,7 @@ def event_table(run: Path, pre_s: float = 1.0, stable_s: float = 1.0, max_s: flo
         raise SystemExit(f"no burst events in {run}")
     reqs = pd.DataFrame([r for r in recs if r.get("type") == "request"])
     tel = load_telemetry(run)
-    runs = clock_runs(tel)
-    runs["state"] = runs["value"].map(_state)
-    runs["dur"] = runs["end"] - runs["start"]
+    runs = _runs_with_state(tel)
     tt = tel["t_wall"].to_numpy()
     steps = load_steps(run)
     st_t = steps["t_wall"].to_numpy() - RECORD_LAG_S if len(steps) else np.array([])
@@ -135,17 +160,8 @@ def event_table(run: Path, pre_s: float = 1.0, stable_s: float = 1.0, max_s: flo
     for i, e in enumerate(evs.itertuples()):
         t0 = float(e.t_wall)
         nxt = float(t_ev[i + 1]) if i + 1 < len(t_ev) else math.inf
-        pre = tel[(tel["t_wall"] >= t0 - pre_s) & (tel["t_wall"] <= t0)]["mem_clock_mhz"].dropna()
-        vals = set(pre.round().astype(int))
-        state0 = _state(vals.pop()) if len(vals) == 1 else "unstable"
-        delay = math.nan
-        if state0 in ("fast", "slow"):
-            other = "slow" if state0 == "fast" else "fast"
-            cand = runs[(runs["start"] > t0) & (runs["state"] == other) & (runs["dur"] >= stable_s - 0.06)]
-            if len(cand):
-                d = float(cand["start"].iloc[0]) - t0
-                if d <= max_s:
-                    delay = d
+        state0 = state_at(tel, t0, pre_s)
+        delay = first_switch(runs, t0, state0, stable_s, max_s)
         r = reqs[reqs["event"] == e.event] if len(reqs) else reqs
         sent = int(r["tokens_sent"].sum()) if len(r) else 0
         t_end = float(r["t_done"].max()) if len(r) else t0
@@ -165,6 +181,151 @@ def event_table(run: Path, pre_s: float = 1.0, stable_s: float = 1.0, max_s: flo
                                    if len(before) >= 5 and len(after) >= 5 else math.nan)  # fmt: skip
         rows.append(row)
     return pd.DataFrame(rows)
+
+
+# ---------- natural experiment: open-loop arrivals ----------
+
+
+def arrival_table(run: Path, pre_s: float = 1.0, stable_s: float = 1.0, windows=(1.0, 2.0, 5.0)) -> pd.DataFrame:
+    """One row per request of the run's open-loop phases: in Poisson traffic the arrival
+    times and prompt lengths are drawn independently of the GPU state, so each arrival
+    is a randomly timed prefill of random size (intent to treat: prefix-cache hits
+    reduce the work actually done). Outcome: a switch out of the state at arrival
+    within W s. Placebo: the same outcome over the W s *before* the arrival, for the
+    state W + pre_s before it; a prompt that has not arrived yet cannot cause it."""
+    from capdrift.sim.replay import load_phases
+
+    tel = load_telemetry(run)
+    runs = _runs_with_state(tel)
+    tt = tel["t_wall"].to_numpy()
+    rows = []
+    for ph in load_phases(run):
+        if ph.mode != "open" or ph.req.empty:
+            continue
+        rec = ph.req[ph.req["prompt"].notna()].sort_values("t_send")
+        sends = rec["t_send"].to_numpy()
+        for r in rec.itertuples():
+            t0 = float(r.t_ack) if r.t_ack == r.t_ack else float(r.t_send)
+            st = state_at(tel, t0, pre_s)
+            d = first_switch(runs, t0, st, stable_s, max(windows))
+            row = {"run": run.name, "phase": ph.name, "rate": ph.rate, "t0": t0, "prompt": int(r.prompt),
+                   "state0": st, "delay_s": d,
+                   "others_prev_2s": int(((sends >= t0 - 2.0) & (sends < float(r.t_send))).sum()),
+                   "others_next_2s": int(((sends > float(r.t_send)) & (sends <= t0 + 2.0)).sum())}  # fmt: skip
+            for w in windows:
+                row[f"switch_{w:g}s"] = bool(np.isfinite(d) and d <= w)
+                tp = t0 - w
+                stp = state_at(tel, tp, pre_s)
+                dp = first_switch(runs, tp, stp, stable_s, w)
+                row[f"placebo_state_{w:g}s"] = stp
+                row[f"placebo_switch_{w:g}s"] = bool(np.isfinite(dp) and dp <= w)
+            j = int(np.clip(np.searchsorted(tt, t0), 0, len(tt) - 1))
+            row["temp_c"] = float(tel["temp_c"].iloc[j]) if "temp_c" in tel else math.nan
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def arrival_effect(ar: pd.DataFrame, state0: str = "fast", w: float = 2.0, placebo: bool = False,
+                   max_rate: float | None = None) -> dict[str, Any]:  # fmt: skip
+    """Switch risk by prompt-length quartile, and a logistic slope per 1000 prompt tokens
+    with phase (rate) fixed effects and temperature."""
+    scol = f"placebo_state_{w:g}s" if placebo else "state0"
+    ycol = f"placebo_switch_{w:g}s" if placebo else f"switch_{w:g}s"
+    d = ar[(ar[scol] == state0) & ar["temp_c"].notna()]
+    if max_rate is not None:
+        d = d[d["rate"] <= max_rate]
+    if len(d) < 30 or d[ycol].nunique() < 2:
+        return {"n": len(d), "events": int(d[ycol].sum()) if len(d) else 0}
+    q = pd.qcut(d["prompt"], 4, labels=False, duplicates="drop")
+    by_q = d.groupby(q).agg(prompt_median=("prompt", "median"), n=(ycol, "size"), risk=(ycol, "mean"))
+    rates = sorted(d["rate"].unique())
+    X = [np.ones(len(d)), d["prompt"].to_numpy(float) / 1000.0]
+    X += [(d["rate"] == r).to_numpy(float) for r in rates[1:]]
+    tz = d["temp_c"].to_numpy(float)
+    X.append((tz - tz.mean()) / (tz.std() or 1.0))
+    b, se = logistic(np.column_stack(X), d[ycol].to_numpy(float), ridge=0.1)
+    lo_q, hi_q = by_q.iloc[0], by_q.iloc[-1]
+    k_lo, n_lo = int(round(lo_q.risk * lo_q.n)), int(lo_q.n)
+    k_hi, n_hi = int(round(hi_q.risk * hi_q.n)), int(hi_q.n)
+    return {"n": len(d), "events": int(d[ycol].sum()), "base_risk": float(d[ycol].mean()),
+            "or_per_1000_tokens": float(math.exp(b[1])), "or_lo": float(math.exp(b[1] - 1.96 * se[1])),
+            "or_hi": float(math.exp(b[1] + 1.96 * se[1])), "p": math.erfc(abs(b[1] / se[1]) / math.sqrt(2)),
+            "quartiles": by_q.reset_index(drop=True).round(4).to_dict("records"),
+            "top_vs_bottom_quartile_p": fisher_two_sided(k_hi, n_hi - k_hi, k_lo, n_lo - k_lo)}  # fmt: skip
+
+
+def arrival_contrast(run: Path, quiet_s: float = 2.0, n_random: int = 1500, seed: int = 0,
+                     pre_s: float = 1.0, stable_s: float = 1.0, max_s: float = 5.0) -> pd.DataFrame:  # fmt: skip
+    """Arrivals against random moments, in open-loop phases. Both kinds of moment are
+    taken only if no request arrived in the `quiet_s` before, so the two differ in one
+    thing: whether a request (its prefill) arrives now. Under Poisson arrivals both are
+    independent of the GPU state."""
+    from capdrift.sim.replay import load_phases
+
+    tel = load_telemetry(run)
+    runs = _runs_with_state(tel)
+    rng = np.random.default_rng(seed)
+    rows = []
+    for ph in load_phases(run):
+        if ph.mode != "open" or ph.req.empty or ph.t_load_start is None:
+            continue
+        sends = np.sort(ph.req["t_send"].to_numpy())
+        moments = [("random", t) for t in rng.uniform(ph.t_load_start + 10, ph.t_load_end - 6, n_random)]
+        moments += [("arrival", t) for t in sends]
+        for kind, t in moments:
+            prev = sends[(sends >= t - quiet_s) & (sends < t)]
+            if len(prev):
+                continue
+            st = state_at(tel, t, pre_s)
+            rows.append({"run": run.name, "phase": ph.name, "rate": ph.rate, "kind": kind, "t0": float(t),
+                         "state0": st, "delay_s": first_switch(runs, t, st, stable_s, max_s)})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
+def contrast_table(ct: pd.DataFrame, windows=(1.0, 2.0, 5.0), max_rate: float | None = None) -> pd.DataFrame:
+    d = ct if max_rate is None else ct[ct["rate"] <= max_rate]
+    rows = []
+    for st in ("fast", "slow"):
+        g = d[d["state0"] == st]
+        a, r = g[g["kind"] == "arrival"], g[g["kind"] == "random"]
+        for w in windows:
+            ka, kr = int((a["delay_s"] <= w).sum()), int((r["delay_s"] <= w).sum())
+            na, nr = len(a), len(r)
+            rows.append({"state0": st, "window_s": w, "rates": "all" if max_rate is None else f"<= {max_rate:g}",
+                         "arrival": f"{ka}/{na}", "risk_arrival": ka / na if na else math.nan,
+                         "random": f"{kr}/{nr}", "risk_random": kr / nr if nr else math.nan,
+                         "risk_ratio": (ka / na) / (kr / nr) if na and nr and kr else math.nan,
+                         "fisher_p": fisher_two_sided(ka, na - ka, kr, nr - kr)})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
+def render_arrivals(ar: pd.DataFrame, ct: pd.DataFrame, meta: dict[str, Any]) -> str:
+    out = ["# Natural experiment: open-loop arrivals and the memory-clock state", "", f"Settings: {json.dumps(meta)}", ""]
+    out.append("## 1. A request arrives, or nothing does")
+    out.append("")
+    out.append("Moments with no arrival in the 2 s before; risk of leaving the state held at t0 within W s.")
+    out.append("")
+    out.append(_md(pd.concat([contrast_table(ct), contrast_table(ct, max_rate=1.3)], ignore_index=True)))
+    out.append("## 2. Prompt length of the arriving request (dose)")
+    out.append("")
+    out.append("Logistic slope per 1000 prompt tokens with rate fixed effects and temperature; placebo: the "
+               "same outcome over the W s before the arrival.")  # fmt: skip
+    out.append("")
+    rows = []
+    for st in ("fast", "slow"):
+        for mr in (None, 1.3):
+            for w in (1.0, 2.0, 5.0):
+                for pl in (False, True):
+                    e = arrival_effect(ar, st, w, pl, mr)
+                    q = e.pop("quartiles", [])
+                    rows.append({"state0": st, "rates": "all" if mr is None else f"<= {mr:g}", "window_s": w,
+                                 "placebo": pl, "n": e.get("n"), "base_risk": e.get("base_risk", math.nan),
+                                 "risk_by_prompt_quartile": " / ".join(f"{x['risk']:.2f}" for x in q),
+                                 "or_per_1000": e.get("or_per_1000_tokens", math.nan),
+                                 "or_ci": f"{e.get('or_lo', math.nan):.2f}-{e.get('or_hi', math.nan):.2f}",
+                                 "p": e.get("p", math.nan)})  # fmt: skip
+    out.append(_md(pd.DataFrame(rows)))
+    return "\n".join(out) + "\n"
 
 
 # ---------- comparisons ----------
@@ -252,6 +413,19 @@ def criteria(ev: pd.DataFrame, per_run: dict[str, pd.DataFrame]) -> list[dict[st
                 "risk difference >= 0.15 and Fisher p < 0.01",
                 "value": f"RD {top.risk_diff:+.2f}, p {top.fisher_p:.2g} (n {top.n} vs {int(sham.n.iloc[0])})",
                 "pass": bool(top.risk_diff >= 0.15 and top.fisher_p < 0.01)})  # fmt: skip
+    tiny = big[big["tokens"] <= 64]
+    if len(tiny) and len(big) > len(tiny):
+        ti = tiny.iloc[0]
+        d = ev[(ev["state0"] == "fast") & ev["arm"].isin([ti.arm, top.arm])]
+        col = f"switch_{PRIMARY_W:g}s"
+        kt, nt = int(d[d["arm"] == ti.arm][col].sum()), int((d["arm"] == ti.arm).sum())
+        kb, nb = int(d[d["arm"] == top.arm][col].sum()), int((d["arm"] == top.arm).sum())
+        p_tb = fisher_two_sided(kb, nb - kb, kt, nt - kt)
+        out.append({"id": "C1b", "criterion": f"prefill, not request handling: {top.arm} vs {ti.arm} risk "
+                    "difference >= 0.15, p < 0.01",
+                    "value": f"{kb}/{nb} vs {kt}/{nt}, p {p_tb:.2g}",
+                    "pass": bool(nb and nt and kb / nb - kt / nt >= 0.15 and p_tb < 0.01)})  # fmt: skip
+        big = big[big["tokens"] > 64]
     risks = [float(sham.risk.iloc[0]), *big["risk"].tolist()]
     dr = dose_response(ev, "fast")
     mono = all(b >= a for a, b in zip(risks[:-1], risks[1:], strict=True))
@@ -338,7 +512,21 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--pre-s", type=float, default=1.0, help="constant clock before t0 that defines the state")
     ap.add_argument("--stable-s", type=float, default=1.0, help="shortest new-state stretch that counts")
     ap.add_argument("--out", type=Path, default=None, help="default: <first run>/analysis/causal")
+    ap.add_argument("--arrivals", action="store_true",
+                    help="natural experiment on open-loop runs without bursts (arrivals as random prefills)")
     a = ap.parse_args(argv)
+    if a.arrivals:
+        ar = pd.concat([arrival_table(r, a.pre_s, a.stable_s) for r in a.runs], ignore_index=True)
+        ct = pd.concat([arrival_contrast(r, pre_s=a.pre_s, stable_s=a.stable_s) for r in a.runs], ignore_index=True)
+        meta = {"runs": [r.name for r in a.runs], "pre_s": a.pre_s, "stable_s": a.stable_s, "arrivals": len(ar)}
+        text = render_arrivals(ar, ct, meta)
+        out = a.out or (a.runs[0] / "analysis" / "causal_arrivals")
+        out.mkdir(parents=True, exist_ok=True)
+        ar.to_csv(out / "arrivals.csv", index=False)
+        ct.to_csv(out / "contrast.csv", index=False)
+        (out / "report.md").write_text(text)
+        print(text)
+        return
     per_run = {r.name: event_table(r, a.pre_s, a.stable_s) for r in a.runs}
     ev = pd.concat(per_run.values(), ignore_index=True)
     crit = criteria(ev, per_run)

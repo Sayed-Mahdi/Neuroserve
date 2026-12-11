@@ -16,7 +16,9 @@ is drawn at random:
             it admits prefill, not only by predicting it.
 
 Arms are given as NAME:NxL[@GAP] items, e.g.
-  "sham:0x0,burst2k:1x2000,burst8k:1x8000,paced8k:8x1000@0.5"
+  "sham:0x0,tiny16:1x16,b512:1x512,b2k:1x2000,b8k:1x8000,paced8k:8x1000@0.5"
+(tiny16 is a request with almost no prefill: it separates request handling from
+GPU prefill work)
 (n requests of L prompt tokens, GAP seconds between them; 0x0 sends nothing).
 
 Each request is a /v1/completions call with max_tokens 1 and a prompt of random
@@ -157,7 +159,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--url", default="http://127.0.0.1:8000")
     p.add_argument("--model", required=True)
     p.add_argument("--duration-s", type=float, required=True)
-    p.add_argument("--arms", default="sham:0x0,burst2k:1x2000,burst8k:1x8000,paced8k:8x1000@0.5")
+    p.add_argument("--arms", default="sham:0x0,tiny16:1x16,b512:1x512,b2k:1x2000,b8k:1x8000,paced8k:8x1000@0.5")
     p.add_argument("--mean-gap-s", type=float, default=15.0)
     p.add_argument("--min-gap-s", type=float, default=8.0)
     p.add_argument("--offset-s", type=float, default=60.0, help="no event before this (warm-up)")

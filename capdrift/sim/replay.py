@@ -100,10 +100,14 @@ def engine_limits(run: Path) -> dict[str, Any]:
         r"(\d+) KV cache blocks", text
     )
     blocks = int(m.group(1)) if m else None
-    if kv_tokens is None or blocks is None:
-        raise SystemExit(f"{run}: KV cache size not found in vllm.log")
     cfg = yaml.safe_load((run / "config.yaml").read_text())
     vargs = cfg.get("vllm", {}).get("args", [])
+    if kv_tokens is not None and blocks is None:
+        # --kv-cache-memory: vLLM logs only the size in tokens. Its blocks are 64 tokens
+        # for this model (earlier runs: 22,016 tokens = 344 blocks) unless --block-size says otherwise.
+        blocks = kv_tokens // int(_arg(vargs, "--block-size") or 64)
+    if kv_tokens is None or blocks is None:
+        raise SystemExit(f"{run}: KV cache size not found in vllm.log")
     return {
         "kv_tokens": kv_tokens,
         "kv_blocks": blocks,
