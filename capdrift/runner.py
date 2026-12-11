@@ -233,6 +233,20 @@ def run(
     manifest["commands"] = {"vllm": vllm_cmd, "aiperf": aiperf_cmds, "telemetry": telem_cmd,
                             "cpu_affinity": aff}  # fmt: skip
     dist = cfg.get("disturbance") or {"mode": "none"}
+    dcmd = bcmd = None  # built here so that a dry run lists them too
+    if dist["mode"] != "none":
+        dcmd = [sys.executable, "-m", "capdrift.disturb", "--out",
+                str(run_dir / "disturbance.jsonl"), "--seed", str(seed)]  # fmt: skip
+        for k, v in dist.items():
+            dcmd += [f"--{k.replace('_', '-')}", str(v)]
+        manifest["commands"]["disturbance"] = dcmd
+    bcfg = cfg.get("bursts")
+    if bcfg:  # randomized prefill bursts (capdrift/bursts.py, LOG L027)
+        bcmd = [sys.executable, "-m", "capdrift.bursts", "--out", str(run_dir / "bursts.jsonl"),
+                "--seed", str(seed), "--url", f"http://127.0.0.1:{port}", "--model", cfg["model"]["name"]]  # fmt: skip
+        for k, v in bcfg.items():
+            bcmd += [f"--{k.replace('_', '-')}", str(v)]
+        manifest["commands"]["bursts"] = bcmd
     if dry_run:
         (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
         print(json.dumps(manifest["commands"], indent=2))
@@ -267,23 +281,11 @@ def run(
             )  # fmt: skip
             event("preheat_end")
 
-        if dist["mode"] != "none":
-            dcmd = [sys.executable, "-m", "capdrift.disturb", "--out",
-                    str(run_dir / "disturbance.jsonl"), "--seed", str(seed)]  # fmt: skip
-            for k, v in dist.items():
-                dcmd += [f"--{k.replace('_', '-')}", str(v)]
-            manifest["commands"]["disturbance"] = dcmd
-            dcmd = pin(dcmd, "disturbance")
-            disturb = subprocess.Popen(dcmd)
+        if dcmd:
+            disturb = subprocess.Popen(pin(dcmd, "disturbance"))
             event("disturbance_started")
 
-        bcfg = cfg.get("bursts")
-        if bcfg:  # randomized prefill bursts (capdrift/bursts.py, LOG L027)
-            bcmd = [sys.executable, "-m", "capdrift.bursts", "--out", str(run_dir / "bursts.jsonl"),
-                    "--seed", str(seed), "--url", f"http://127.0.0.1:{port}", "--model", cfg["model"]["name"]]  # fmt: skip
-            for k, v in bcfg.items():
-                bcmd += [f"--{k.replace('_', '-')}", str(v)]
-            manifest["commands"]["bursts"] = bcmd
+        if bcmd:
             bursts = subprocess.Popen(pin(bcmd, "bursts"))
             event("bursts_started")
 

@@ -1641,3 +1641,31 @@ the 9 phases, maximum in brackets):
 5. E0c, repeats 2 and 3.
 6. Then: fit the state-transition hazards from configs 10 and 11, add a memory state that
    responds to the schedule to the simulator, and only then design a prevention policy (D3).
+
+## L030 — 2026-12-11 — Clock-lock check (DECISION_CRITERIA.md D1), first attempt: refused inside WSL2
+
+**What was run.** On the laptop, in the WSL2 shell as the normal user (venv active):
+`nvidia-smi -lmc 11001,11001`.
+
+**Output (verbatim):** "The current user does not have permission to change clocks for GPU
+00000000:01:00.0. Terminating early due to previous errors."
+
+**Meaning.**
+- A serving stack inside WSL2, run as an ordinary user, cannot hold the memory clock. All our
+  runs use that setting, and it is the unprivileged setting H4 targets (RESEARCH_DIRECTION.md
+  §9.2).
+- This does not settle D1. D1's attempt is from an administrator PowerShell on Windows, and that
+  is still to do. If that is accepted, the lock's cost over 1 h is the next measurement.
+
+**Also recorded.**
+- **`pip install -e .` failed in the venv** with PEP 668's "externally-managed-environment".
+  - Cause: `scripts/phase0_check.sh` creates the venv with uv when uv is available, and such a
+    venv has no pip, so `pip` resolved to the system pip.
+  - Nothing is broken. capdrift is installed in editable mode, so pulled code is used
+    directly.
+  - The new commands (`capdrift-causal`, `capdrift-e1-replay`, `capdrift-estimators`,
+    `capdrift-bursts`) appear after `uv pip install -e .`. The runner itself starts the
+    injector with `python -m capdrift.bursts` and does not need them.
+- **Runner fix.** The disturbance and burst commands were built only after the dry run had
+  exited, so a dry run did not show them. They are now built before it. A config with a
+  `bursts:` section can be checked with `--dry-run` before a 1 h run.
