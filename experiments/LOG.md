@@ -816,3 +816,148 @@ The learned mapping does not transfer between workloads.
 tool will be rerun on the sweep and E0c data. A tool limitation was found and fixed
 during the analysis: the end-of-bin state now needs 0.5 s of identical NVML readings,
 because single-sample flickers had flipped it (as in L018).
+
+## L024 — 2026-12-11 — E1 simulator built and validated on the calibration and CPU-coupling runs
+
+**Tool:** `capdrift-sim validate` (`capdrift/sim/engine.py`, `capdrift/sim/replay.py`,
+tests in `tests/test_sim.py`). Results: `experiments/analysis/sim_validation_L024/`.
+
+**Purpose (protocol §6):** the oracle experiment runs in a simulator that replays a real
+run's arrivals and measured capacity. Before any use, the simulator must reproduce stock
+vLLM (FCFS) on the same runs: attainment within the run-to-run spread.
+
+**What is modelled, and the measurement behind each choice:**
+
+1. **vLLM V1 scheduler, FCFS.**
+   - Token budget 2048 per step: the largest step in every run is exactly 2048 tokens.
+   - Running requests are served first, then waiting ones.
+   - A missing KV block preempts the last running request; no request is admitted in a
+     step that preempted.
+   - Check: for two 4130-token prompts the simulator reproduces vLLM's logged chunks
+     exactly: 2048, 2048, 34 + 2014, 2047 + 1 decode, 69 + 1 decode.
+2. **KV cache with prefix caching.**
+   - 64-token blocks; the run's own block count from vllm.log: 344 in r1, 416 in r2, r3
+     and the coupling run.
+   - Freed blocks are reused oldest-freed first, and a request's blocks are freed tail
+     first.
+   - This matters because AIPerf draws prompts from 100 sessions, so prompts repeat
+     within and across phases. For example, the first 32 prompts of the c32 phase are
+     the first 32 of the c8 phase.
+   - Check: prefill tokens computed per phase are within 0.3–9 % of vLLM's.
+   - Check: preemptions over each run are 89, 74 and 79 simulated against 78, 70 and 67
+     in vLLM's own log.
+   - The opposite order (most recently freed reused first) computes 10–37 % too much
+     prefill in mixed_c24.
+3. **Async scheduling, one-step lookahead.** The batch for step k+1 is formed when step k
+   starts.
+   - Evidence at concurrency 1: after a max_tokens stop, TTFT minus the ack delay minus
+     the prefill step leaves 2.2–3.2 ms.
+   - After an EOS stop it leaves 18–26 ms: the scheduler had already queued one more
+     step for the finished request.
+4. **Two capacity traces from the run's step log.**
+   - s_dec(t) scales the memory-bound part: intercept and decode terms.
+   - s_pf(t) scales the compute-bound part: the prefill terms.
+   - A scalar s(t) cannot represent both: under CPU load prefill slowed by 19.8 % and
+     decode by 1.8 % (L021).
+5. **Context term per chunk.** It is charged as chunk × context, scaled so that a
+   2048-token chunk costs what the reference model's linear term gives (see failure 3).
+6. **One-off stalls are replayed.**
+   - There are 2–4 per calibration run, adding 136–271 ms each, on the first prefill
+     step of a new batch shape at a phase start.
+   - Each is added once, to the first simulated prefill step near its time.
+7. **Client (AIPerf).**
+   - Engine arrival is the request's HTTP ack.
+   - A token reaches the client 2.5 ms after its step ends.
+   - Closed loop: the next credit is issued about 1 ms after a request ends, and the
+     request is sent 0.5–2 ms later.
+   - TTFT and TPOT are computed as AIPerf computes them.
+
+**Results, full model:**
+- **Attainment** (MLPerf server and interactive SLOs) is within the run-to-run spread in
+  all 12 phase × SLO comparisons. The largest error is 0.167, in prefill_c2 (server SLO).
+  There the TTFT p90 sits at the 2 s SLO, and measured attainment itself ranges
+  0.64–0.98 across runs.
+- **Completed requests** are within the spread in all 6 phases.
+- **TTFT/TPOT p50 and p90:** 20 of 24 are within the spread. The four outside:
+  - decode_c32 TTFT p50 and p90 (r1 p90: 713 ms simulated against 487 measured);
+  - decode_c8 TTFT p90 (error 64 ms against a 59 ms spread);
+  - prefill_c2 TPOT p50 in r1 (60 against 64 ms).
+
+  The first three come from the synchronized burst at a closed-loop phase start, where
+  all users send at once and the first requests set the p90. In r1's smaller cache, the
+  simulator also kept fewer of the repeated prompts (24 of 32 against 29 of 32).
+- **CPU-coupling run** (one run, so no spread):
+
+  | | simulated | measured |
+  |---|---|---|
+  | TTFT, ON − OFF | +11.8 ms | +10.7 ms |
+  | TPOT, ON − OFF | +1.61 ms | +1.58 ms |
+  | requests completed | 579 | 577 |
+  | interactive attainment | 0.523 | 0.560 |
+
+**Ablations (what each mechanism is worth):**
+
+| variant | attainment within spread | max attainment error | TTFT/TPOT within | requests within | coupling run ON − OFF TTFT / TPOT |
+| --- | --- | --- | --- | --- | --- |
+| full | 12/12 | 0.167 | 20/24 | 6/6 | +11.8 / +1.61 ms |
+| one scalar s(t) | 10/12 | 0.667 | 14/24 | 6/6 | +6.7 / +1.47 ms |
+| constant capacity | 10/12 | 0.357 | 11/24 | 2/6 | +0.1 / −0.01 ms |
+| synchronous scheduling | 12/12 | 0.262 | 18/24 | 6/6 | +10.8 / +1.60 ms |
+| no stall replay | 12/12 | 0.167 | 19/24 | 6/6 | +11.8 / +1.61 ms |
+
+Notes on the ablations:
+- Constant capacity loses the throughput (2/6) and all of the ON/OFF effect. Its TPOT is
+  25.1 ms against 29.4 measured.
+- Synchronous scheduling makes TTFT 30–40 ms too low in decode phases and 250–490 ms too
+  low in prefill_c2.
+
+**Failures and corrections during the build (kept on record):**
+
+1. **No prefix caching at first.**
+   - A long prompt preempted on a full cache was re-admitted with a 2036-token chunk and
+     preempted again, 63 times in a row (r3, mixed_c24).
+   - Result: simulated TPOT p90 196 ms against 64 measured.
+   - vLLM instead finds the preempted request's blocks in its prefix cache. It re-admits
+     the request only when the whole remainder fits.
+2. **s_pf estimated from single-request prefill steps only.**
+   - In decode_c96, nearly every prefill step batches 4–5 requests. One slow first step
+     (300 ms for 546 tokens) therefore set s_pf ≈ 2.3 for several seconds.
+   - Simulated 2047-token steps took 1057 ms against 433–553 measured.
+   - Fixed: multi-request steps are used, with the context charged to a mean-size chunk.
+     Stalls are flagged against both the reference model and the local median.
+3. **The reference model's linear context term overcharges small chunks.**
+   - It charges a small last chunk as if it were large: a 69-token chunk after 4061
+     tokens of context took 47.8 ms but was simulated at 84.5 ms.
+   - Charged per chunk, chunks with context have the same ratio to the model as fresh
+     chunks: 0.94–1.01 against 0.84–1.05, where before it was 0.48.
+4. **Step records lag the GPU by about two decode steps.**
+   - At concurrency 1, the prefill step's record reaches the frontend 55–60 ms after the
+     client already has the first token, and records often arrive in pairs.
+   - So `t_wall` cannot time single steps. The host-gap percentiles in L021 include this
+     delivery jitter; their mean, used in the ITL attribution, is unaffected.
+   - Step–telemetry alignment at 50 ms is off by about two steps. This adds to the
+     attenuation of the 0.05 s window in L021.
+   - The simulator moves records back by 60 ms before binning.
+5. **Unexplained: elapsed time exceeds wall time.**
+   - Over long busy stretches, the sum of elapsed_ms exceeds the wall-clock span by
+     0.1–0.9 ms per step in decode phases, and by up to 11 ms per step in prefill_c2.
+   - The cause is unknown; possibly where the CUDA events sit under async scheduling.
+   - Not modelled: TTFT and TPOT agree within the spread without it.
+
+**Limits to keep in view in E1:**
+- **Capacity is replayed as exogenous.** If the link from prefill bursts to the slow
+  memory state (L023 §6) is causal, a policy that moves prefills also moves capacity,
+  and a replay cannot show that. The association is tested on the sweep data before E1
+  results are interpreted.
+- **s_pf comes from real prefill steps.** Where a counterfactual policy prefills when the
+  real run did not, s_pf is the median of nearby bins (±2 s).
+- **Validated on closed loops only.** The sweep's open-loop phases have Poisson arrivals
+  and attainment between 0 and 1, so they are the decisive validation set. The same
+  command runs on them.
+
+**Next:**
+1. Sweep analysis: the knee, and attainment per rate.
+2. Simulator validation on the sweep's open-loop phases.
+3. E1 policies: FCFS (vLLM), an EMA-corrected predictive admission (PackServe-style), and
+   the information-oracle version of each.
+4. Later: TIE and priority scheduling.

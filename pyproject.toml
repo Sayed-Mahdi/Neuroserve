@@ -33,6 +33,7 @@ capdrift-hoststate = "capdrift.hoststate:main"
 capdrift-power = "capdrift.analysis.power:main"
 capdrift-predict = "capdrift.analysis.predict:main"
 capdrift-power-repro = "capdrift.power_protocol:main"
+capdrift-sim = "capdrift.sim.replay:main"
 
 [build-system]
 requires = ["hatchling"]
