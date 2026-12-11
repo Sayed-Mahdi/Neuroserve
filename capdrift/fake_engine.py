@@ -225,6 +225,24 @@ def make_app(p: Params) -> FastAPI:
 
         return StreamingResponse(gen(), media_type="text/event-stream")
 
+    @app.post("/v1/completions")
+    async def completions(req: Request):
+        """Non-streaming completions. The prompt may be text or a list of token ids
+        (capdrift.bursts sends token ids)."""
+        body = await req.json()
+        prompt = body.get("prompt", "")
+        prompt_tokens = max(1, len(prompt) if isinstance(prompt, list) else len(str(prompt).split()))
+        seq = Seq(prompt_tokens, int(body.get("max_tokens") or 16), asyncio.Queue())
+        eng.waiting.append(seq)
+        n = 0
+        while await seq.queue.get() is not None:
+            n += 1
+        return JSONResponse({"id": f"cmpl-{uuid.uuid4().hex[:12]}", "object": "text_completion",
+                             "model": body.get("model", "fake"),
+                             "choices": [{"index": 0, "text": "x " * n, "finish_reason": "length"}],
+                             "usage": {"prompt_tokens": prompt_tokens, "completion_tokens": n,
+                                       "total_tokens": prompt_tokens + n}})  # fmt: skip
+
     return app
 
 

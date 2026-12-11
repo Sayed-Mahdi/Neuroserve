@@ -241,7 +241,7 @@ def run(
     env = dict(os.environ, CAPDRIFT_STEPLOG=str(run_dir / "steps.jsonl"))
     if fake:
         env["CAPDRIFT_FAKE_TELEMETRY"] = str(run_dir / "telemetry.jsonl")
-    telem = vllm = disturb = None
+    telem = vllm = disturb = bursts = None
     status = "failed"
     poller = hoststate.Poller(run_dir / "host.jsonl", interval_s=5.0)
     manifest["host_state"]["polling"] = host0.get("available", False) and poller.start()
@@ -277,6 +277,16 @@ def run(
             disturb = subprocess.Popen(dcmd)
             event("disturbance_started")
 
+        bcfg = cfg.get("bursts")
+        if bcfg:  # randomized prefill bursts (capdrift/bursts.py, LOG L027)
+            bcmd = [sys.executable, "-m", "capdrift.bursts", "--out", str(run_dir / "bursts.jsonl"),
+                    "--seed", str(seed), "--url", f"http://127.0.0.1:{port}", "--model", cfg["model"]["name"]]  # fmt: skip
+            for k, v in bcfg.items():
+                bcmd += [f"--{k.replace('_', '-')}", str(v)]
+            manifest["commands"]["bursts"] = bcmd
+            bursts = subprocess.Popen(pin(bcmd, "bursts"))
+            event("bursts_started")
+
         rcs = []
         with open(run_dir / "aiperf.log", "w") as alog:
             for i, cmd in enumerate(aiperf_cmds):
@@ -290,6 +300,7 @@ def run(
     finally:
         manifest["exit"] = {
             "disturbance": stop(disturb),
+            "bursts": stop(bursts),
             "vllm": stop(vllm),
             "telemetry": stop(telem),
         }
