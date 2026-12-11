@@ -629,6 +629,11 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--compare", type=Path, nargs="+", metavar="CAL_RUN",
                    help="compare the cost model of repeated calibration runs (noise floor) and stop")  # fmt: skip
     a = p.parse_args(argv)
+    if not a.run.is_dir():
+        raise SystemExit(f"no run directory {str(a.run)!r}: did the run start? (list runs with: ls -td runs/*)")
+    if a.calibrate and len(load_steps(a.run)) < 100:
+        raise SystemExit(f"{a.run} has fewer than 100 timed vLLM steps; the run failed or did not start "
+                         "(see its manifest.json and vllm.log)")
     if a.compare:
         print(json.dumps(compare_calibrations([a.run, *a.compare]), indent=2))
         return
