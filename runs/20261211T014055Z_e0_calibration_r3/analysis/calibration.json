@@ -1,0 +1,125 @@
+{
+  "reference_state": {
+    "mem_clock_mhz": 11001.0,
+    "power_limit_w_at_least": 118.0,
+    "steps_kept": 710,
+    "steps_total": 7651,
+    "frac_kept": 0.093
+  },
+  "beta_ms": {
+    "intercept": 23.449664343184285,
+    "prefill_tokens": 0.19968623100708163,
+    "decode_reqs": 0.08004429439652185,
+    "sum_decode_kv_tokens": 0.00018145283940276813,
+    "sum_prefill_kv_tokens": 0.023009998988118886
+  },
+  "residual_cv": 0.015547540828096491,
+  "steps": 710,
+  "ranges": {
+    "prefill_tokens": [
+      0.0,
+      2018.0
+    ],
+    "decode_reqs": [
+      1.0,
+      40.0
+    ],
+    "sum_decode_kv_tokens": [
+      375.0,
+      26174.0
+    ],
+    "sum_prefill_kv_tokens": [
+      0.0,
+      426.0
+    ]
+  },
+  "sm_clock_cv": 0.30591473199601443,
+  "sm_clock_p5_p95": [
+    180.0,
+    2137.0
+  ],
+  "memory_state_effect": {
+    "reference_mem_clock_mhz": 11001.0,
+    "share_of_decode_steps": {
+      "9001.0": 0.622,
+      "11001.0": 0.378
+    },
+    "matched_comparisons": [
+      {
+        "decode_reqs": "(0, 1]",
+        "decode_kv_tokens": "(-1.0, 2000.0]",
+        "mem_clock_mhz": 9001.0,
+        "n": 501,
+        "n_ref": 1258,
+        "step_time_ratio_vs_ref": 1.179
+      },
+      {
+        "decode_reqs": "(4, 8]",
+        "decode_kv_tokens": "(-1.0, 2000.0]",
+        "mem_clock_mhz": 9001.0,
+        "n": 350,
+        "n_ref": 27,
+        "step_time_ratio_vs_ref": 1.198
+      },
+      {
+        "decode_reqs": "(4, 8]",
+        "decode_kv_tokens": "(2000.0, 5000.0]",
+        "mem_clock_mhz": 9001.0,
+        "n": 1152,
+        "n_ref": 74,
+        "step_time_ratio_vs_ref": 1.194
+      },
+      {
+        "decode_reqs": "(8, 16]",
+        "decode_kv_tokens": "(20000.0, 50000.0]",
+        "mem_clock_mhz": 9001.0,
+        "n": 372,
+        "n_ref": 383,
+        "step_time_ratio_vs_ref": 1.199
+      },
+      {
+        "decode_reqs": "(16, 32]",
+        "decode_kv_tokens": "(10000.0, 20000.0]",
+        "mem_clock_mhz": 9001.0,
+        "n": 157,
+        "n_ref": 188,
+        "step_time_ratio_vs_ref": 1.09
+      },
+      {
+        "decode_reqs": "(32, 64]",
+        "decode_kv_tokens": "(20000.0, 50000.0]",
+        "mem_clock_mhz": 9001.0,
+        "n": 483,
+        "n_ref": 314,
+        "step_time_ratio_vs_ref": 1.143
+      }
+    ],
+    "weighted_ratio": 1.168
+  },
+  "power_stability": {
+    "stable": false,
+    "limit_ceiling_w": 120.0,
+    "limit_min_w": 85.0,
+    "regimes": [
+      {
+        "ceiling_w": 120.0,
+        "from_s": 0.0
+      }
+    ],
+    "frac_time_limit_below_ceiling": 0.7973,
+    "limit_changes": 1358,
+    "host_states_seen": [
+      "('ac', 'balanced')"
+    ],
+    "host_mismatches": [],
+    "same_regime": true,
+    "calibration_grade": false
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.3.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "capdrift_git": "3f8c24781595b9dd8df90699d7375421e0713305"
+  }
+}

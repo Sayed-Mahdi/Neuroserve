@@ -1,0 +1,444 @@
+{
+  "name": "e0_calibration",
+  "repeat": 3,
+  "config_path": "configs/e0/01_calibration.yaml",
+  "variables": {
+    "MODEL": "meta-llama/Llama-3.1-8B-Instruct",
+    "POWER_SOURCE": "ac",
+    "POWER_MODE": "balanced",
+    "AMBIENT": "desk ~22C"
+  },
+  "conditions": {
+    "power_source": "ac",
+    "power_mode": "balanced",
+    "ambient_note": "desk ~22C"
+  },
+  "env": {
+    "git_sha": "3f8c24781595b9dd8df90699d7375421e0713305",
+    "git_dirty": true,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "kernel": "Linux version 6.18.33.2-microsoft-standard-WSL2 (root@f1bbfb02316b) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "vllm_version": "0.35.0",
+    "torch_version": "2.14.0",
+    "pandas_version": "3.1.2",
+    "nvidia-ml-py_version": "13.615.71",
+    "vllm_bin": "/home/sayed/projects/Neuroserve/.venv/bin/vllm",
+    "aiperf_bin": "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+    "aiperf_version": "0.14.0"
+  },
+  "host_state": {
+    "snapshots": [
+      {
+        "available": true,
+        "t_wall": 1796953254.7216218,
+        "query_s": 0.74,
+        "power_line_status": "Online",
+        "battery_charge_status": "High, Charging",
+        "battery_percent": 99.0,
+        "overlay_ac": "00000000-0000-0000-0000-000000000000",
+        "overlay_dc": null,
+        "overlay_effective": "00000000-0000-0000-0000-000000000000",
+        "overlay_actual": "00000000-0000-0000-0000-000000000000",
+        "active_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+        "static": {
+          "manufacturer": "Alienware",
+          "model": "Alienware 18 Area-51 AA18250",
+          "video_controllers": [
+            "NVIDIA GeForce RTX 5090 Laptop GPU | driver 32.0.16.1088",
+            "Intel(R) Graphics | driver 32.0.101.8991"
+          ],
+          "services": [
+            "Alienware SupportAssist Remediation [Running]",
+            "Alienware Client Management Service [Running]",
+            "Dell Connected Service Delivery [Running]",
+            "Dell TechHub [Running]",
+            "NVIDIA FrameView SDK service [Stopped]",
+            "NVIDIA LocalSystem Container [Running]",
+            "NVIDIA Display Container LS [Running]",
+            "Performance Counter DLL Host [Stopped]",
+            "Performance Logs & Alerts [Stopped]",
+            "Dell SupportAssist [Running]",
+            "WMI Performance Adapter [Stopped]"
+          ],
+          "devices": [
+            "NVIDIA GeForce RTX 5090 Laptop GPU [OK]",
+            "NVIDIA Virtual Audio Device (Wave Extensible) (WDM) [OK]",
+            "NVIDIA Platform Controllers and Framework [OK]",
+            "NVIDIA High Definition Audio [OK]"
+          ]
+        },
+        "power_source": "ac",
+        "power_mode": "balanced",
+        "power_mode_from": "effective"
+      },
+      {
+        "available": true,
+        "t_wall": 1796953651.868269,
+        "query_s": 0.9,
+        "power_line_status": "Online",
+        "battery_charge_status": "High, Charging",
+        "battery_percent": 99.0,
+        "overlay_ac": "00000000-0000-0000-0000-000000000000",
+        "overlay_dc": null,
+        "overlay_effective": "00000000-0000-0000-0000-000000000000",
+        "overlay_actual": "00000000-0000-0000-0000-000000000000",
+        "active_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+        "static": {
+          "manufacturer": "Alienware",
+          "model": "Alienware 18 Area-51 AA18250",
+          "video_controllers": [
+            "NVIDIA GeForce RTX 5090 Laptop GPU | driver 32.0.16.1088",
+            "Intel(R) Graphics | driver 32.0.101.8991"
+          ],
+          "services": [
+            "Alienware SupportAssist Remediation [Running]",
+            "Alienware Client Management Service [Running]",
+            "Dell Connected Service Delivery [Running]",
+            "Dell TechHub [Running]",
+            "NVIDIA FrameView SDK service [Stopped]",
+            "NVIDIA LocalSystem Container [Running]",
+            "NVIDIA Display Container LS [Running]",
+            "Performance Counter DLL Host [Stopped]",
+            "Performance Logs & Alerts [Stopped]",
+            "Dell SupportAssist [Running]",
+            "WMI Performance Adapter [Stopped]"
+          ],
+          "devices": [
+            "NVIDIA GeForce RTX 5090 Laptop GPU [OK]",
+            "NVIDIA Virtual Audio Device (Wave Extensible) (WDM) [OK]",
+            "NVIDIA Platform Controllers and Framework [OK]",
+            "NVIDIA High Definition Audio [OK]"
+          ]
+        },
+        "power_source": "ac",
+        "power_mode": "balanced",
+        "power_mode_from": "effective"
+      }
+    ],
+    "mismatches": [],
+    "mismatch_allowed": false,
+    "polling": true,
+    "poll_records": 79
+  },
+  "events": [
+    {
+      "event": "telemetry_started",
+      "t_wall": 1796953255.9054732
+    },
+    {
+      "event": "vllm_started",
+      "t_wall": 1796953255.9061172
+    },
+    {
+      "event": "vllm_healthy",
+      "t_wall": 1796953291.9351869
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796953291.9352982,
+      "phase": 0
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796953344.8333154,
+      "phase": 0,
+      "returncode": 0
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796953344.8333185,
+      "phase": 1
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796953401.4497492,
+      "phase": 1,
+      "returncode": 0
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796953401.4497519,
+      "phase": 2
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796953458.6694882,
+      "phase": 2,
+      "returncode": 0
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796953458.6694906,
+      "phase": 3
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796953534.320666,
+      "phase": 3,
+      "returncode": 0
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796953534.3206692,
+      "phase": 4
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796953585.4313374,
+      "phase": 4,
+      "returncode": 0
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796953585.4313402,
+      "phase": 5
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796953651.3249843,
+      "phase": 5,
+      "returncode": 0
+    },
+    {
+      "event": "run_end",
+      "t_wall": 1796953652.769681
+    }
+  ],
+  "commands": {
+    "vllm": [
+      "/home/sayed/projects/Neuroserve/.venv/bin/vllm",
+      "serve",
+      "meta-llama/Llama-3.1-8B-Instruct",
+      "--port",
+      "8000",
+      "--seed",
+      "103",
+      "--enable-logging-iteration-details",
+      "--max-model-len",
+      "8192",
+      "--gpu-memory-utilization",
+      "0.8",
+      "--max-num-seqs",
+      "128"
+    ],
+    "aiperf": [
+      [
+        "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+        "profile",
+        "--model",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "--url",
+        "http://127.0.0.1:8000",
+        "--artifact-dir",
+        "runs/20261211T014055Z_e0_calibration_r3/aiperf/00_decode_c1",
+        "--random-seed",
+        "103",
+        "--ui-type",
+        "simple",
+        "--gpu-telemetry",
+        "pynvml",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--benchmark-grace-period",
+        "inf",
+        "--request-timeout-seconds",
+        "300",
+        "--benchmark-duration",
+        "45",
+        "--export-level",
+        "records",
+        "--concurrency",
+        "1",
+        "--synthetic-input-tokens-mean",
+        "128",
+        "--output-tokens-mean",
+        "256"
+      ],
+      [
+        "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+        "profile",
+        "--model",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "--url",
+        "http://127.0.0.1:8000",
+        "--artifact-dir",
+        "runs/20261211T014055Z_e0_calibration_r3/aiperf/01_decode_c8",
+        "--random-seed",
+        "103",
+        "--ui-type",
+        "simple",
+        "--gpu-telemetry",
+        "pynvml",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--benchmark-grace-period",
+        "inf",
+        "--request-timeout-seconds",
+        "300",
+        "--benchmark-duration",
+        "45",
+        "--export-level",
+        "records",
+        "--concurrency",
+        "8",
+        "--synthetic-input-tokens-mean",
+        "128",
+        "--output-tokens-mean",
+        "256"
+      ],
+      [
+        "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+        "profile",
+        "--model",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "--url",
+        "http://127.0.0.1:8000",
+        "--artifact-dir",
+        "runs/20261211T014055Z_e0_calibration_r3/aiperf/02_decode_c32",
+        "--random-seed",
+        "103",
+        "--ui-type",
+        "simple",
+        "--gpu-telemetry",
+        "pynvml",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--benchmark-grace-period",
+        "inf",
+        "--request-timeout-seconds",
+        "300",
+        "--benchmark-duration",
+        "45",
+        "--export-level",
+        "records",
+        "--concurrency",
+        "32",
+        "--synthetic-input-tokens-mean",
+        "128",
+        "--output-tokens-mean",
+        "256"
+      ],
+      [
+        "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+        "profile",
+        "--model",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "--url",
+        "http://127.0.0.1:8000",
+        "--artifact-dir",
+        "runs/20261211T014055Z_e0_calibration_r3/aiperf/03_decode_c96",
+        "--random-seed",
+        "103",
+        "--ui-type",
+        "simple",
+        "--gpu-telemetry",
+        "pynvml",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--benchmark-grace-period",
+        "inf",
+        "--request-timeout-seconds",
+        "300",
+        "--benchmark-duration",
+        "45",
+        "--export-level",
+        "records",
+        "--concurrency",
+        "96",
+        "--synthetic-input-tokens-mean",
+        "512",
+        "--output-tokens-mean",
+        "256"
+      ],
+      [
+        "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+        "profile",
+        "--model",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "--url",
+        "http://127.0.0.1:8000",
+        "--artifact-dir",
+        "runs/20261211T014055Z_e0_calibration_r3/aiperf/04_prefill_c2",
+        "--random-seed",
+        "103",
+        "--ui-type",
+        "simple",
+        "--gpu-telemetry",
+        "pynvml",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--benchmark-grace-period",
+        "inf",
+        "--request-timeout-seconds",
+        "300",
+        "--benchmark-duration",
+        "45",
+        "--export-level",
+        "records",
+        "--concurrency",
+        "2",
+        "--synthetic-input-tokens-mean",
+        "4096",
+        "--output-tokens-mean",
+        "8"
+      ],
+      [
+        "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+        "profile",
+        "--model",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "--url",
+        "http://127.0.0.1:8000",
+        "--artifact-dir",
+        "runs/20261211T014055Z_e0_calibration_r3/aiperf/05_mixed_c24",
+        "--random-seed",
+        "103",
+        "--ui-type",
+        "simple",
+        "--gpu-telemetry",
+        "pynvml",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--benchmark-grace-period",
+        "inf",
+        "--request-timeout-seconds",
+        "300",
+        "--benchmark-duration",
+        "45",
+        "--export-level",
+        "records",
+        "--concurrency",
+        "24",
+        "--synthetic-input-tokens-mean",
+        "1500",
+        "--synthetic-input-tokens-stddev",
+        "1000",
+        "--output-tokens-mean",
+        "200"
+      ]
+    ],
+    "telemetry": [
+      "/home/sayed/projects/Neuroserve/.venv/bin/python",
+      "-m",
+      "capdrift.telemetry",
+      "--out",
+      "runs/20261211T014055Z_e0_calibration_r3/telemetry.jsonl",
+      "--interval-ms",
+      "50"
+    ]
+  },
+  "exit": {
+    "disturbance": null,
+    "vllm": 0,
+    "telemetry": 0
+  },
+  "status": "ok"
+}

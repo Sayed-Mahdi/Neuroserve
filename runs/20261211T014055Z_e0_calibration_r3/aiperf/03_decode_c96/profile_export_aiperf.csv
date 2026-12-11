@@ -1,0 +1,98 @@
+Metric,avg,min,max,sum,p1,p5,p10,p25,p50,p75,p90,p95,p99,std
+Active Decode Throughput (tokens/sec),654.54,1.84,1632.45,,,,,,918.57,,1199.30,1297.69,1484.69,498.68
+Active Decode Throughput Per User (tokens/sec/user),17.07,1.46,43.83,,,,,,23.13,,32.69,33.93,34.87,12.61
+Active Prefill Throughput (tokens/sec),1525.20,29.14,14982.39,,,,,,1228.12,,1677.68,3807.74,9295.72,1640.10
+Active Prefill Throughput Per User (tokens/sec/user),27.50,22.28,3203.76,,,,,,23.17,,28.62,52.89,101.04,16.84
+Active Total Throughput (tokens/sec),2013.03,33.68,14982.39,,,,,,1918.84,,2167.19,3875.02,9366.71,1508.57
+Credit-to-Start Latency (ms),3.74,0.44,41.35,695.91,0.47,0.49,0.50,0.66,1.57,2.89,3.78,30.70,36.01,7.95
+Decode Duration (ms),13446.24,1732.08,23747.82,2501000.17,5101.94,7797.27,8861.76,11733.68,13657.52,13964.97,18453.87,20986.76,23473.87,3648.23
+E2E Output Token Throughput (tokens/sec/user),9.01,2.90,17.31,1676.52,3.12,5.64,5.74,6.80,7.90,9.58,16.04,16.93,17.26,3.61
+Effective Concurrency,81.08,0.00,96.00,,,,,,96.00,,96.00,96.00,96.00,23.47
+Effective Decode Concurrency,35.80,0.00,48.00,,,,,,37.00,,46.00,46.00,47.00,9.05
+Effective Decode Throughput (tokens/sec),652.82,0.00,1632.45,,,,,,916.93,,1198.82,1297.69,1484.69,499.15
+Effective Decode Throughput Per User (tokens/sec/user),17.02,0.00,43.83,,,,,,23.12,,32.67,33.93,34.87,12.63
+Effective Latency (CO-aware) (ms),30479.77,6133.74,45654.58,5669236.33,11724.05,14830.16,15738.03,25572.51,31962.21,36886.03,41994.38,44733.22,45650.89,9139.21
+Effective Prefill Concurrency,45.28,0.00,96.00,,,,,,51.00,,67.00,70.00,92.00,22.18
+Effective Prefill Throughput (tokens/sec),1359.50,0.00,14982.39,,,,,,1225.33,,1669.88,3364.40,9295.72,1619.55
+Effective Prefill Throughput Per User (tokens/sec/user),24.52,0.00,3203.76,,,,,,22.83,,27.32,48.76,101.04,18.06
+Effective Total Throughput (tokens/sec),2012.31,0.00,14982.39,,,,,,1918.84,,2167.19,3875.02,9366.71,1508.77
+Full Decode Duration (ms),13458.04,1764.42,23747.90,2503194.98,5136.48,7805.42,8876.76,11766.36,13657.62,13965.01,18484.65,21009.69,23473.97,3641.11
+Full-Response Inter Token Latency (ms),55.19,29.69,103.79,10264.96,30.27,33.68,37.66,52.47,53.60,55.45,77.72,88.39,96.72,14.20
+Full-Response Output Token Throughput Per User (tokens/sec/user),19.25,9.63,33.69,3581.13,10.34,11.31,12.87,18.03,18.66,19.06,26.57,29.69,33.04,4.80
+HTTP Blocked (ms),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+HTTP Chunks Received,247.54,21.00,258.00,46042.00,71.50,208.50,226.00,256.00,257.00,257.00,258.00,258.00,258.00,29.67
+HTTP Chunks Sent,1.00,1.00,1.00,186.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00
+HTTP Connecting (ms),2.45,0.00,40.88,456.16,0.00,0.00,0.00,0.00,0.57,1.46,2.85,4.91,37.93,7.33
+HTTP Connection Overhead (ms),2.45,0.00,40.88,456.16,0.00,0.00,0.00,0.00,0.57,1.46,2.85,4.91,37.93,7.33
+HTTP Connection Reused (ratio),0.40,0.00,1.00,75.00,0.00,0.00,0.00,0.00,0.00,1.00,1.00,1.00,1.00,0.49
+HTTP Data Received (KB),70.60,6.02,73.45,13131.46,20.30,59.48,64.38,73.16,73.24,73.31,73.36,73.38,73.41,8.46
+HTTP Data Sent (KB),2.32,2.05,2.58,432.05,2.06,2.16,2.18,2.26,2.32,2.40,2.48,2.52,2.53,0.11
+HTTP DNS Lookup (ms),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+HTTP Duration (excl. conn) (ms),30475.95,6131.36,45616.84,5668526.41,11721.93,14827.99,15735.44,25569.67,31960.54,36884.53,41992.89,44731.01,45610.24,9136.28
+HTTP Receiving (ms),13458.02,1764.41,23747.96,2503192.45,5136.46,7805.38,8876.75,11766.39,13657.61,13964.99,18484.65,21009.68,23473.98,3641.11
+HTTP Sending (ms),2.63,0.06,41.01,488.73,0.07,0.11,0.11,0.13,0.70,1.56,3.34,5.48,38.53,7.36
+HTTP Total Time (ms),30478.40,6132.26,45618.20,5668982.57,11725.44,14829.25,15736.77,25570.64,31961.67,36884.53,41992.89,44768.08,45611.53,9137.69
+HTTP Waiting (TTFB) (ms),17015.30,156.48,31909.64,3164845.22,615.46,1619.46,2550.25,8788.52,18464.58,21830.61,28270.05,30864.68,31903.14,9098.29
+Input Sequence Length (tokens),511.00,511.00,511.00,95046.00,511.00,511.00,511.00,511.00,511.00,511.00,511.00,511.00,511.00,0.00
+Inter Chunk Latency (ms),54.80,12.76,9828.23,2501000.17,28.42,29.21,29.64,30.68,34.81,35.88,36.83,171.90,457.15,176.55
+Inter Token Latency (ms),55.12,29.68,101.89,10252.59,30.27,33.65,37.66,52.17,53.60,55.45,77.65,88.39,96.57,14.18
+OSL Mismatch Diff % (%),-3.76,-92.97,0.00,-699.22,-73.24,-19.34,-12.70,0.00,0.00,0.00,0.00,0.00,0.00,11.75
+Output Sequence Length (tokens),246.38,18.00,256.00,45826.00,68.50,206.50,223.50,256.00,256.00,256.00,256.00,256.00,256.00,30.07
+Output Token Count (tokens),246.38,18.00,256.00,45826.00,68.50,206.50,223.50,256.00,256.00,256.00,256.00,256.00,256.00,30.07
+Output Token Throughput Per User (tokens/sec/user),19.28,9.81,33.69,3585.58,10.36,11.31,12.88,18.04,18.66,19.17,26.57,29.72,33.04,4.81
+Prefill Throughput Per User (tokens/sec/user),92.45,16.00,3203.76,17195.34,16.02,16.55,18.06,23.41,27.67,68.39,200.03,315.21,828.62,262.42
+Request Latency (ms),30464.25,6099.05,45616.74,5666350.30,11689.20,14827.99,15735.57,25569.65,31945.51,36884.52,41992.88,44731.24,45610.20,9141.24
+Time to First Output Token (ms),17018.01,159.50,31943.63,3165350.12,616.69,1621.13,2554.62,8799.49,18464.79,21830.80,28289.40,30875.64,31905.70,9099.36
+Time to First Token (ms),17018.01,159.50,31943.63,3165350.12,616.69,1621.13,2554.62,8799.49,18464.79,21830.80,28289.40,30875.64,31905.70,9099.36
+Time to Second Token (ms),375.63,29.32,544.73,69867.66,29.44,34.55,36.81,428.30,443.12,458.84,466.29,476.98,544.68,146.75
+Tokens In Flight (tokens),45483.63,0.00,57103.00,,,,,,50552.00,,56084.00,56607.00,56945.00,12311.05
+Usage Completion Tokens (tokens),246.58,19.00,256.00,45863.00,69.50,207.50,224.50,256.00,256.00,256.00,256.00,256.00,256.00,29.82
+Usage Completion Diff % (%),0.13,0.00,5.56,24.15,0.00,0.00,0.00,0.00,0.00,0.00,0.45,0.48,1.46,0.46
+Usage Prompt Tokens (tokens),546.14,546.00,548.00,101582.00,546.00,546.00,546.00,546.00,546.00,546.00,547.00,547.00,547.15,0.38
+Usage Prompt Diff % (%),6.88,6.85,7.24,1279.06,6.85,6.85,6.85,6.85,6.85,6.85,7.05,7.05,7.07,0.07
+Usage Total Tokens (tokens),792.72,565.00,804.00,147445.00,616.50,753.50,771.00,802.00,802.00,802.00,802.00,803.00,803.00,29.77
+
+Metric,Value
+Benchmark Duration (sec),69.89
+Completed Requests (Success + Error),186.00
+E2E Normalized Interactivity p75 (tokens/sec/user),6.80
+E2E Normalized Interactivity p90 (tokens/sec/user),5.74
+Input Token Throughput (tokens/sec),1359.50
+Average GPU Power (W),35464.50
+Energy Delay Product (J*s),406094.16
+Energy per Output Token (mJ/token),54104.98
+Energy per Request (joules/request),13330.19
+Energy per Total Token (mJ/token),17600.48
+Energy per User (joules/user),25827.24
+Output Tokens per Joule (tokens/J),0.02
+Output Tokens per Second per Watt (tokens/sec/W),0.02
+Performance per Watt (requests/sec/W),0.00
+Total GPU Energy (J),2479414.94
+Total GPU Power (W),110.81
+OSL Mismatch Count,32.00
+Output Token Throughput (tokens/sec),655.48
+Request Count,186.00
+Request Error Rate (%),0.00
+Request Throughput (requests/sec),2.66
+Total Input Sequence Length (tokens),95046.00
+Total Output Sequence Length (tokens),45826.00
+Total Output Tokens (tokens),45826.00
+Total Token Throughput (tokens/sec),2014.97
+Total Usage Completion Tokens (tokens),45863.00
+Total Usage Prompt Tokens (tokens),101582.00
+Total Usage Total Tokens (tokens),147445.00
+Usage Discrepancy Count,0.00
+
+
+Endpoint,GPU_Index,GPU_Name,GPU_UUID,Platform,Metric,avg,min,max,sum,p1,p5,p10,p25,p50,p75,p90,p95,p99,std,Hostname
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA GPU Power Usage (W),110.89,19.02,131.10,23064.35,86.38,100.28,102.07,106.61,110.69,118.79,119.80,119.94,122.50,9.96,localhost
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA Energy Consumption (MJ),2.48,,,,,,,,,,,,,,localhost
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA GPU Utilization (%),99.41,0.00,100.00,20678.00,99.00,99.00,99.00,100.00,100.00,100.00,100.00,100.00,100.00,6.93,localhost
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA Memory Utilization (%),59.18,0.00,93.00,12309.00,15.00,17.00,17.00,21.00,69.00,89.00,92.00,93.00,93.00,31.66,localhost
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA GPU Memory Used (GB),21.03,21.03,21.03,4373.22,21.03,21.03,21.03,21.03,21.03,21.03,21.03,21.03,21.03,0.00,localhost
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA GPU Temperature (°C),63.60,55.00,67.00,13228.00,59.07,61.00,62.00,63.00,64.00,64.00,66.00,66.00,66.00,1.60,localhost
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA SM Utilization (%),95.46,77.00,99.00,19856.00,77.00,77.00,77.00,98.00,98.00,99.00,99.00,99.00,99.00,7.31,localhost
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA Decoder Utilization (%),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,localhost
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA Encoder Utilization (%),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,localhost
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA JPEG Utilization (%),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,localhost
+localhost,0,NVIDIA GeForce RTX 5090 Laptop GPU,GPU-bb511c27-da72-07c4-4d0f-d32ae173c2e3,nvidia,NVIDIA Power Violation (us),10210156.22,,,,,,,,,,,,,,localhost
