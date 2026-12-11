@@ -448,3 +448,40 @@ New test `test_memory_state_effect_recovers_a_planted_ratio`; 28 tests pass.
 **Next:** calibration repeats 2 and 3 (same configuration, battery ≥ 95 %) to see
 whether the two states, their shares and the 1.18 ratio recur; then compare the
 three reference-state fits (`--compare`).
+
+### L018 · 2026-12-11 · result (n = 2 runs): the memory-state effect reproduces; state labelling fixed for single-sample flickers
+Run 2: `runs/20261211T013031Z_e0_calibration_r2`, same configuration as r1 (AC,
+balanced, measured; battery 95 %). It started **~4 min** after r1 ended (protocol:
+10 min idle), at 42 °C (r1: 38 °C); max 67 °C (r1: 68 °C).
+
+**Method fix found while comparing r1 and r2.** The first r2 fit showed matched
+ratios near 1.0 at batch 1 (1.027, 1.012), against 1.20 in r1. Inspection: in that
+phase the "9001 MHz" steps were isolated single NVML samples among 11001 MHz
+samples, and their step times were fast-state times (≈ 23.4 ms). A lone reading is
+not a state. `join_state` now labels a step only if the memory clock was constant
+over a 0.5-s window centred on it (7–9 % of steps left unlabelled). New test
+`test_single_sample_flickers_do_not_label_steps`. Both runs re-analysed with it:
+
+| | r1 | r2 |
+| --- | --- | --- |
+| power limit below ceiling (share of run) | 45.6 % | **73.2 %** |
+| decode steps in slow state (9001 MHz) | 32.1 % | **56.9 %** |
+| matched cells (≥ 20 steps per state) | 7 | 6 |
+| step-time ratio, slow / fast, range over cells | 1.169–1.204 | 1.107–1.226 |
+| **weighted ratio** | **1.185** | **1.187** |
+| reference-state steps kept for the fit | 3022 (34.8 %) | 1058 (13.4 %) |
+| residual CV of the fit | 0.030 | 0.017 |
+
+**Reproduced:** the slow state costs **~19 %** of decode step time in both runs
+(1.185 vs 1.187), close to the memory-clock ratio 1.222. **Not stable:** how
+*often* the machine is in the slow state (32 % → 57 % of decode steps), with r2
+started warmer and sooner. So the size of the step is a property of the hardware
+states; the time spent in each is an uncontrolled variable — the drift itself.
+
+**Cost model across the two reference-state fits** (`--compare`): intercept
+23.15 / 23.36 ms (CV 0.6 %), prefill 0.200 / 0.203 ms per token (CV 0.8 %);
+per-decode-request 0.064 / 0.077 ms (CV 13 %) and per-KV-token terms (CV 10–35 %)
+vary more, but contribute ≤ 3 ms at the calibrated batch sizes. Coverage: both
+fits reach only 38–40 concurrent decode requests in the fast state.
+
+**Protocol deviation:** r2 did not get the 10-minute idle. Recorded; r3 will.

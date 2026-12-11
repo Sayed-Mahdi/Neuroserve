@@ -215,12 +215,32 @@ def power_stability(tel: pd.DataFrame, run: Path | None = None, reference: dict 
     return out
 
 
-def join_state(steps: pd.DataFrame, tel: pd.DataFrame) -> pd.DataFrame:
-    """Each step with the nearest NVML sample's memory clock, P-state, limit and SM clock."""
+def join_state(steps: pd.DataFrame, tel: pd.DataFrame, settle_s: float = 0.5) -> pd.DataFrame:
+    """Each step with the NVML state around it: memory clock, P-state, limit, SM clock.
+
+    A step is given a memory-clock state only if the clock was constant over the
+    `settle_s` window centred on it; otherwise `mem_clock_mhz` is NaN. Single-sample
+    flickers (seen in L018: a 9001 MHz reading with fast-state step times around it)
+    would otherwise mislabel steps.
+    """
     cols = [c for c in ("mem_clock_mhz", "sm_clock_mhz", "pstate", "power_limit_w", "temp_c") if c in tel]
-    t = tel[["t_wall", *cols]].dropna(subset=["t_wall"]).sort_values("t_wall")
+    t = tel[["t_wall", *cols]].dropna(subset=["t_wall"]).sort_values("t_wall").reset_index(drop=True)
     s = steps.drop(columns=[c for c in cols if c in steps]).sort_values("t_wall")
-    return pd.merge_asof(s, t, on="t_wall", direction="nearest")
+    j = pd.merge_asof(s, t, on="t_wall", direction="nearest")
+    if "mem_clock_mhz" in t and settle_s > 0:
+        idx = pd.to_datetime(t["t_wall"], unit="s")
+        mem = pd.Series(t["mem_clock_mhz"].to_numpy(), index=idx)
+        w = f"{int(settle_s * 1000)}ms"
+        rng = pd.DataFrame({"t_wall": t["t_wall"].to_numpy(),
+                            "mmin": mem.rolling(w).min().to_numpy(),
+                            "mmax": mem.rolling(w).max().to_numpy()})  # fmt: skip
+        # trailing window ending at t + settle/2 = window centred on the step
+        probe = pd.DataFrame({"t_end": j["t_wall"] + settle_s / 2, "k": range(len(j))})
+        r = pd.merge_asof(probe.sort_values("t_end"), rng, left_on="t_end", right_on="t_wall",
+                          direction="backward").sort_values("k")  # fmt: skip
+        unstable = (r["mmin"].to_numpy() != r["mmax"].to_numpy())
+        j.loc[unstable, "mem_clock_mhz"] = np.nan
+    return j
 
 
 def reference_mem_clock(j: pd.DataFrame, min_frac: float = 0.2) -> float | None:

@@ -2,97 +2,80 @@
   "reference_state": {
     "mem_clock_mhz": 11001.0,
     "power_limit_w_at_least": 118.0,
-    "steps_kept": 1114,
+    "steps_kept": 1058,
     "steps_total": 7875,
-    "frac_kept": 0.141
+    "frac_kept": 0.134
   },
   "beta_ms": {
-    "intercept": 23.327383007261293,
-    "prefill_tokens": 0.20225723150194846,
-    "decode_reqs": 0.07592285755432726,
-    "sum_decode_kv_tokens": 0.00019929259476453298,
-    "sum_prefill_kv_tokens": 0.01112696658595671
+    "intercept": 23.360380832043823,
+    "prefill_tokens": 0.20265704985532026,
+    "decode_reqs": 0.07695861652388802,
+    "sum_decode_kv_tokens": 0.00019204777492675844,
+    "sum_prefill_kv_tokens": 0.0059197951625613926
   },
-  "residual_cv": 0.02341118054273754,
-  "steps": 1114,
+  "residual_cv": 0.016650577684362716,
+  "steps": 1058,
   "ranges": {
     "prefill_tokens": [
       0.0,
-      2038.0
+      2037.0
     ],
     "decode_reqs": [
       1.0,
       40.0
     ],
     "sum_decode_kv_tokens": [
-      176.0,
+      273.0,
       26212.0
     ],
     "sum_prefill_kv_tokens": [
       0.0,
-      2038.0
+      512.0
     ]
   },
-  "sm_clock_cv": 0.2776871593786192,
+  "sm_clock_cv": 0.2971464072112054,
   "sm_clock_p5_p95": [
     180.0,
-    2077.0
+    2085.0
   ],
   "memory_state_effect": {
     "reference_mem_clock_mhz": 11001.0,
     "share_of_decode_steps": {
-      "9001": 0.565,
-      "11001": 0.434,
-      "405": 0.001
+      "9001.0": 0.569,
+      "11001.0": 0.431
     },
     "matched_comparisons": [
-      {
-        "decode_reqs": "(0, 1]",
-        "decode_kv_tokens": "(-1.0, 2000.0]",
-        "mem_clock_mhz": 9001.0,
-        "n": 94,
-        "n_ref": 1978,
-        "step_time_ratio_vs_ref": 1.027
-      },
-      {
-        "decode_reqs": "(1, 4]",
-        "decode_kv_tokens": "(5000.0, 10000.0]",
-        "mem_clock_mhz": 9001.0,
-        "n": 66,
-        "n_ref": 39,
-        "step_time_ratio_vs_ref": 1.012
-      },
       {
         "decode_reqs": "(4, 8]",
         "decode_kv_tokens": "(-1.0, 2000.0]",
         "mem_clock_mhz": 9001.0,
-        "n": 386,
-        "n_ref": 51,
-        "step_time_ratio_vs_ref": 1.203
+        "n": 369,
+        "n_ref": 41,
+        "step_time_ratio_vs_ref": 1.204
       },
       {
         "decode_reqs": "(4, 8]",
         "decode_kv_tokens": "(2000.0, 5000.0]",
         "mem_clock_mhz": 9001.0,
         "n": 1142,
-        "n_ref": 32,
-        "step_time_ratio_vs_ref": 1.208
+        "n_ref": 31,
+        "step_time_ratio_vs_ref": 1.209
       },
       {
         "decode_reqs": "(8, 16]",
         "decode_kv_tokens": "(20000.0, 50000.0]",
         "mem_clock_mhz": 9001.0,
-        "n": 684,
-        "n_ref": 195,
-        "step_time_ratio_vs_ref": 1.225
+        "n": 655,
+        "n_ref": 164,
+        "step_time_ratio_vs_ref": 1.226
       },
       {
         "decode_reqs": "(16, 32]",
         "decode_kv_tokens": "(5000.0, 10000.0]",
         "mem_clock_mhz": 9001.0,
-        "n": 936,
-        "n_ref": 258,
-        "step_time_ratio_vs_ref": 1.167
+        "n": 891,
+        "n_ref": 221,
+        "step_time_ratio_vs_ref": 1.166
       },
       {
         "decode_reqs": "(16, 32]",
@@ -106,12 +89,12 @@
         "decode_reqs": "(32, 64]",
         "decode_kv_tokens": "(20000.0, 50000.0]",
         "mem_clock_mhz": 9001.0,
-        "n": 747,
-        "n_ref": 149,
-        "step_time_ratio_vs_ref": 1.183
+        "n": 712,
+        "n_ref": 129,
+        "step_time_ratio_vs_ref": 1.184
       }
     ],
-    "weighted_ratio": 1.162
+    "weighted_ratio": 1.187
   },
   "power_stability": {
     "stable": false,
@@ -137,6 +120,6 @@
     "numpy": "2.3.5",
     "pandas": "3.1.2",
     "matplotlib": "3.11.2",
-    "capdrift_git": "4614a0a2884335c2a4a7e65cf910b02e30ac201f"
+    "capdrift_git": "143854b3a529e3354bab715d392bd5e57a5cc0a6"
   }
 }

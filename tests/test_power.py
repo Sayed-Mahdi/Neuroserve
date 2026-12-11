@@ -177,5 +177,19 @@ def test_memory_state_effect_recovers_a_planted_ratio():
     eff = memory_state_effect(steps, tel)
     assert eff["reference_mem_clock_mhz"] == 11001.0 and abs(eff["weighted_ratio"] - 1.2) < 0.01
     cal = calibrate(steps, tel, reference_state=True)
-    assert cal["reference_state"]["frac_kept"] == 0.5 and cal["residual_cv"] < 1e-6
+    assert 0.45 < cal["reference_state"]["frac_kept"] <= 0.5 and cal["residual_cv"] < 1e-6  # edges dropped
     assert abs(cal["beta_ms"]["intercept"] - 20) < 1e-6
+
+
+def test_single_sample_flickers_do_not_label_steps():
+    """A lone 9001 MHz reading among fast-state samples must not mark steps as slow (L018)."""
+    from capdrift.analysis.e0 import join_state
+
+    t = T0 + np.arange(2000) * 0.05
+    mem = np.full(2000, 11001.0)
+    mem[[500, 900, 1300]] = 9001.0
+    tel = pd.DataFrame({"t_wall": t, "mem_clock_mhz": mem, "power_limit_w": 120.0})
+    steps = pd.DataFrame({"t_wall": t + 0.001, "elapsed_ms": 23.0})
+    j = join_state(steps, tel)
+    assert (j["mem_clock_mhz"] == 9001.0).sum() == 0
+    assert j["mem_clock_mhz"].isna().sum() > 0
