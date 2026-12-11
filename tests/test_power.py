@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from capdrift import hoststate
 from capdrift.analysis import power
@@ -249,3 +250,47 @@ def test_cpu_reader_reports_utilisation(tmp_path):
     r = CpuReader(str(f))
     f.write_text("cpu  150 0 150 900 0 0 0 0 0 0\n")  # +100 busy, +100 idle
     assert r.util_pct() == 50.0
+
+
+def test_disturbance_effect_attributes_slowdown_to_sm_clock_and_prefill(tmp_path):
+    """ON lowers the limit (after 0.3 s) and the SM clock; decode slows 2 % through the clock
+    alone, prefill steps slow 20 %, the host gap is unchanged. The analysis must find the ON
+    effect explained by the SM clock, the limit response time and the prefill slowdown."""
+    from capdrift.analysis.e0 import disturbance_effect
+
+    sched = [[60.0 + 120 * k, 120.0 + 120 * k] for k in range(4)]
+    (tmp_path / "disturbance.jsonl").write_text(
+        json.dumps({"type": "header", "t_wall_start": T0, "args": {"duration_s": 540, "kind": "cpu"},
+                    "schedule": sched}) + "\n"
+        + json.dumps({"type": "end", "t_wall": T0 + 500.0}) + "\n")  # fmt: skip
+    rng = np.random.default_rng(1)
+    tt = np.arange(0, 540, 0.05)
+    on_t = np.array([any(a + 0.3 <= x < b + 0.3 for a, b in sched) for x in tt])
+    sm = np.where(on_t, 1650.0, 2050.0) + rng.normal(0, 60, len(tt))
+    tel = pd.DataFrame({"t_wall": T0 + tt, "power_limit_w": np.where(on_t, 88.0, 110.0), "mem_clock_mhz": 9001.0,
+                        "sm_clock_mhz": sm, "power_w": 100.0, "temp_c": 60 + tt / 100, "util_gpu_pct": 100.0})
+    rows, t, i = [], 0.0, 0
+    while t < 540:  # GPU time follows the clock; a constant 0.5 ms host gap between steps
+        clock = float(np.interp(t, tt, sm))
+        pre = i % 30 == 0
+        ms = (45.0 * (2050 / clock) ** 0.9 if pre else 29.0 * (2050 / clock) ** 0.1) * (1 + rng.normal(0, 0.003))
+        t += (ms + 0.5) / 1000
+        rows.append({"t_wall": T0 + t, "iter": i, "prefill_tokens": 180.0 if pre else 0.0,
+                     "decode_reqs": 7.0 if pre else 8.0, "sum_decode_kv_tokens": 3000.0, "elapsed_ms": ms})
+        i += 1
+    steps = pd.DataFrame(rows)
+    e = disturbance_effect(tmp_path, steps, tel, boot=20)
+    assert e["limit_response_s"]["median_after_on"] == pytest.approx(0.3, abs=0.06)
+    assert e["limit_response_s"]["median_after_off"] == pytest.approx(0.3, abs=0.06)
+    assert e["telemetry_on"]["util_gpu_pct_mean"] == 100.0
+    r = e["regression_within_dominant_state"]
+    assert r["window_5s"]["on_without_clock"]["coef"] == pytest.approx(0.1 * np.log(2050 / 1650), abs=0.003)
+    # one noisy clock sample per step attenuates the clock term, so ON keeps part of the effect;
+    # averaged over 5 s windows the clock explains it (L021)
+    assert r["window_0.05s"]["on_with_clock"]["coef"] > 0.004
+    assert abs(r["window_5s"]["on_with_clock"]["coef"]) < 0.003
+    assert r["window_5s"]["sm_clock_elasticity"]["coef"] == pytest.approx(-0.1, abs=0.02)
+    assert e["prefill_elapsed_within_dominant_state"]["weighted_ratio_on_vs_off"] == pytest.approx(
+        (2050 / 1650) ** 0.9, abs=0.02)
+    assert abs(e["attribution"]["host_gap_mean_ms_on_minus_off"]) < 0.3
+    assert e["cycles"][-1]["start_s"] == 420.0  # the stopped-early end bounds the last OFF window

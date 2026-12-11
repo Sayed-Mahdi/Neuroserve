@@ -578,3 +578,125 @@ vCPUs are not pinned to fixed physical P/E cores, so this isolates scheduling, n
 **Scope:** after this diagnostic the project returns to capacity prediction and
 scheduler failure analysis. Laptop power management is not a research topic here.
 It is characterised only as far as it affects whether runs can be compared.
+
+## L021 — 2026-12-11 — CPU-coupling test, result: the CPU load lowers GPU capacity through the shared power budget, not through contention
+
+**Run:** `runs/20261211T020644Z_e0_cpu_coupling_r1` (config 08, plan in L019/L020).
+AC power and Balanced mode, verified by the host poller throughout with no mismatches.
+Battery at 100 % (user report); 10 min idle before the run; ambient ~22 °C.
+Serving: decode, concurrency 8, input 128 / output 512 tokens; 577 requests sent and
+577 completed. Disturbance: CPU busy loops on all 24 vCPUs visible to WSL, ON for
+60 s every 120 s from t = 60 s, 5 cycles; stopped at 613 s with the load. GPU
+temperature 55–65 °C; the 87 °C guard did not trigger.
+
+ON vs OFF (serving window only, 5 s after each switch excluded):
+
+| | OFF | ON |
+| --- | --- | --- |
+| CPU utilisation (WSL VM) | 11 % | 100 % |
+| enforced GPU limit, median | 109.5 W | 90.0 W (85.0 W in the first ~10 s) |
+| board power, median | 109.3 W | 89.8 W |
+| SM clock, median | 2017 MHz | 1672 MHz |
+| share of time in the 9001 MHz memory state | 0.79 (all of it after the first ON) | 1.00 |
+| GPU temperature, median | 63 °C | 62 °C |
+| NVML GPU utilisation, mean | 99.96 % | 99.97 % |
+
+**1. The coupling is real, fast and repeatable (5 of 5 cycles).** The limit crossed
+the 99.8 W midpoint 0.20–0.38 s after each ON switch (median 0.29 s; CPU
+utilisation crossed 50 % 0.09–0.28 s after the switch). It recovered 0.37–0.87 s
+after OFF in 4 cycles and after 8.0 s in one. Contention cannot change the GPU's
+enforced power limit, so this is the platform's shared CPU/GPU power budget.
+
+**2. The largest effect came through the memory clock, once.** At the first ON the
+CPU switched at 60.0 s and the limit reached 85 W at 60.39 s. The memory clock then
+went from 11001 to 9001 MHz (P2 to P4) at 61.44 s. It **stayed slow for 544 s**,
+through four OFF intervals at 105–112 W, and returned to 11001 MHz at 605.0 s, when
+the limit reached 120 W as the load drained. In this run the slow state costs 1.20× in
+decode step time, consistent with 1.17–1.19 in L017–L019. This is consistent with the
+CPU load triggering the switch but does not prove it: n = 1, and the slow state also
+occurs without CPU load (L017–L019). In r1–r3, switches back to the fast state
+happened at limits from 104 to 120 W, so no simple limit threshold explains them.
+Recorded, not pursued (scope).
+
+**3. GPU execution within the slow state.**
+- **Decode:** +1.77 % in CUDA-event time (matched on batch × KV). Per cycle it was
+  1.0166–1.0191, with no trend as the GPU warmed. The lower SM clock explains it.
+  Regressing log step time on ON, log SM clock, temperature and time, with both
+  sides averaged per window, the residual ON term shrinks as the window grows:
+  - 0.05 s: 1.47 ± 0.27 %
+  - 1 s: 0.92 ± 0.27 %
+  - 5 s: 0.21 ± 0.14 %
+
+  Meanwhile the clock elasticity grows: −0.017, −0.049, −0.073 ± 0.006. That is
+  the signature of a noisy clock regressor (one 50 ms NVML sample per ~30 ms step),
+  not of a separate ON effect. With the load held fixed (5 s windows), the
+  elasticity is −0.09 ± 0.01 ON only and −0.06 ± 0.01 OFF only. NVML shows no GPU
+  idle bubbles (99.97 vs 99.96 %).
+- **Prefill-containing steps** (129–256 prompt tokens + 7 decodes; 244 ON, 204 OFF): +19.8 %,
+  45.1 → 54.0 ms, with the SM clock 2010 → 1672 MHz. Elasticity ≈ −1.0: compute-bound.
+- **Temperature:** within the slow state the temperature coefficient is
+  0.0001 ± 0.0005 per °C and the time trend 0.0001 ± 0.0003 per minute (5 s
+  windows). The GPU warmed from 59 to 65 °C there with no measurable effect.
+  Adjacent ON and OFF windows differed by ≤ 1 °C.
+
+**4. CPU-side contention is small and sits in the tail.** Host gap (wall time between
+consecutive iterations minus CUDA-event time), pure decode: the median was unchanged
+(−0.023 vs −0.026 ms). The mean rose by 0.185 ms (0.49 → 0.68), p90 from 0.40 to
+2.86 ms and p99 from 18.5 to 26.1 ms.
+
+**5. The request level adds up.** Within the slow state:
+- **TTFT** median +8.96 ms (102.1 → 111.0), against a prefill step +8.92 ms: 0.04 ms
+  unexplained.
+- **ITL** median +0.683 ms (29.53 → 30.22), against a decode step +0.515 ms and a
+  host gap +0.185 ms: −0.017 ms unexplained.
+
+So the TTFT increase is GPU-side (prefill slowed by the lower SM clock). The ITL
+increase is about 75 % GPU-side and 25 % CPU-side. SLO attainment was 100 %, because
+the load was far below capacity by design.
+
+**Corrections to earlier entries.**
+- **L017** said the SM clock and decode step time are uncorrelated (step-level
+  r = −0.05). Step-level correlations against a single 50 ms sample are attenuated.
+  Averaged over 5 s windows, batch-8 decode has a small SM-clock elasticity
+  (−0.06 to −0.09). The memory clock still dominates decode: elasticity ≈ 0.9 with
+  respect to the memory clock (1.20 for 11001 → 9001). H1b holds qualitatively:
+  decode follows the memory clock, prefill the SM clock.
+- **`regression_norm_step_time`** (ON +0.037, +0.0158 per °C) pooled both memory
+  states, so its temperature term absorbed the switch during warm-up. It is
+  superseded by `regression_within_dominant_state`.
+- **Analysis bugs, now fixed:** excluded intervals were labelled "exc" (numpy string
+  truncation), and telemetry outside the serving window was compared. This run's
+  analysis files were regenerated.
+
+**First capacity-prediction failure case (for the next phase).** On this run,
+`predictive_value` found reactive+telemetry 51–277 % worse than the best
+telemetry-free baseline. This is not noise. At the 10 s horizon it is a constant
+over-prediction of the slowdown (+0.040 ON, +0.038 OFF) over the test period (the
+last 40 %). Mechanism: the training window holds the single memory-state switch,
+which happened during warm-up. Temperature rose with it, the model gave temperature
+its largest telemetry weight, and it extrapolated as the GPU kept warming. Lessons:
+- A single-run chronological split containing one state switch cannot evaluate a
+  forecaster; train and test across runs.
+- Raw temperature trends are confounded with warm-up switches; prefer physically
+  meaningful features (memory-state indicator, SM clock).
+- Persistence error was 2.4× larger during ON (0.017) than during OFF (0.007). A
+  schedule-aware predictor would remove that for predictable disturbances (the
+  predictable/unpredictable split in protocol §5).
+
+**Decision: the pinned follow-up (config 09) is not run now.** It was meant to
+separate contention from coupling. This run already does: the attribution closes
+within 0.04 ms for TTFT and 0.02 ms for ITL, and the CPU-side share is small
+(+0.19 ms per decode step, ~0.6 %). Pinning the load to 12 vCPUs would also change
+the coupling, so it would not be a clean comparison. The config stays available in
+case host-side delay matters at the higher loads of the scheduler experiments.
+
+**Not shown** (cf. L020): one run, one CPU pattern (all-core busy loops,
+60/60 s), one ambient, battery at 100 %. A negative or weaker result with other
+patterns would not contradict this, and this result does not establish how often
+CPU load triggers the memory switch.
+
+**Protocol change:** CPU load is now a recorded GPU-capacity covariate (§4.2). The
+calibration noise-floor wording is corrected per L020.
+
+**Next:** back to the main line. The capacity-prediction failure analysis starts from
+the case above, then the oracle experiment (§6) with a strong reactive baseline.

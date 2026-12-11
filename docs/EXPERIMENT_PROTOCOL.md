@@ -108,7 +108,9 @@ Rules:
 - **Calibration noise floor:** calibration is repeated 3 times
   (`--repeat 1..3`) and compared with `capdrift-e0 <cal1> --compare <cal2> <cal3>`;
   the spread of the cost model across repeats is the floor below which a
-  capacity change is not interpreted.
+  capacity change is not interpreted. Three repeats on one evening agreed within
+  ~1 % for the dominant terms (L019); that is **not yet an established floor**
+  (L020): a floor needs repeats on different days and in both memory states.
 - **Every sent request is accounted for (added after LOG L013):** AIPerf runs
   use `--benchmark-grace-period inf` with `--request-timeout-seconds 300`, so
   every sent request ends as a completed or an error record. The analysis also
@@ -120,6 +122,14 @@ Rules:
   not granted, `Qwen/Qwen2.5-7B-Instruct`, logged as a deviation.
 - **Nothing else on the GPU** during runs except the planned disturbance. Close
   games, browsers with GPU acceleration and video calls; note exceptions.
+- **CPU load is a GPU capacity input on this laptop (added after LOG L021):** a
+  CPU-only load lowered the enforced GPU limit by ~20 W within 0.3 s, slowed
+  prefill by ~20 % through the SM clock, and coincided with a switch to the slow
+  memory state that lasted 9 minutes. So: nothing CPU-heavy on the host during
+  runs (builds, indexing, browsers), `cpu_util_pct` is recorded with the GPU
+  telemetry (it covers the WSL VM only, not Windows), and when conditions differ
+  in client or frontend CPU use (e.g. different offered loads), the limit and
+  memory-state shares are reported per condition and treated as covariates.
 
 ### 4.3 Analysis
 
