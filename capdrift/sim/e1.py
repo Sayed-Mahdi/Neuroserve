@@ -191,7 +191,8 @@ def saturation(trace: Trace, beta: dict[str, float], seed: int = 0, overload: fl
 
 
 def _job(args: tuple) -> dict[str, Any]:
-    trace, beta, load, rate, seed, slo, variant, params = args
+    trace, beta, load, rate, seed, slo, variant, params, slo_defs = args
+    SLOS.update(slo_defs)  # worker processes may not share the parent's extra SLOs
     reqs = workload(rate, trace.duration, seed)
     df, extra = simulate(trace, beta, reqs, variant, params, slo)
     res = score(df, slo, WARMUP_S, trace.duration - WARMUP_S)
@@ -202,10 +203,11 @@ def _job(args: tuple) -> dict[str, Any]:
 def run_pilot(traces: list[Trace], beta: dict[str, float], loads: list[float], slos: list[str],
               tune_seeds: list[int], eval_seeds: list[int], workers: int = 4) -> pd.DataFrame:  # fmt: skip
     t_start = time.time()
+    defs = {name: SLOS[name] for name in slos}
     with ProcessPoolExecutor(workers) as ex:
         sat = dict(zip([tr.name for tr in traces], ex.map(saturation, traces, [beta] * len(traces)), strict=True))
         print(f"saturation (req/s): {sat}  [{time.time() - t_start:.0f} s]", flush=True)
-        jobs = [(tr, beta, ld, ld * sat[tr.name], s, slo, v, p)
+        jobs = [(tr, beta, ld, ld * sat[tr.name], s, slo, v, p, defs)
                 for tr in traces for ld in loads for slo in slos for s in tune_seeds
                 for v, grid in GRID.items() for p in grid]  # fmt: skip
         tune = pd.DataFrame(list(ex.map(_job, jobs, chunksize=4)))
@@ -213,7 +215,7 @@ def run_pilot(traces: list[Trace], beta: dict[str, float], loads: list[float], s
         best = (tune.groupby(["trace", "load", "slo", "variant", "params"])["attain"].mean()
                 .reset_index().sort_values("attain", ascending=False)
                 .drop_duplicates(["trace", "load", "slo", "variant"]))  # fmt: skip
-        jobs = [(tr, beta, ld, ld * sat[tr.name], s, slo, b.variant, json.loads(b.params))
+        jobs = [(tr, beta, ld, ld * sat[tr.name], s, slo, b.variant, json.loads(b.params), defs)
                 for tr in traces for ld in loads for slo in slos for s in eval_seeds
                 for b in best[(best.trace == tr.name) & (best.load == ld) & (best.slo == slo)].itertuples()]  # fmt: skip
         ev = pd.DataFrame(list(ex.map(_job, jobs, chunksize=2)))
@@ -292,13 +294,22 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--duration", type=float, default=600.0, help="length of flat and telegraph traces (s)")
     ap.add_argument("--loads", type=float, nargs="*", default=[0.3, 0.5, 0.7, 0.85, 0.95, 1.05])
     ap.add_argument("--slos", nargs="*", default=["server", "interactive"])
+    ap.add_argument("--slo", action="append", default=[], metavar="NAME:TTFT_MS:TPOT_MS",
+                    help="define an extra SLO (repeatable), e.g. tpot35:500:35; list it in --slos")
+    ap.add_argument("--no-flat", action="store_true", help="leave out the flat control trace")
     ap.add_argument("--tune-seeds", type=int, nargs="*", default=[0])
     ap.add_argument("--eval-seeds", type=int, nargs="*", default=[1, 2, 3])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args(argv)
+    for spec in a.slo:
+        name, ttft, tpot = spec.split(":")
+        SLOS[name] = (float(ttft), float(tpot))
+    unknown = [x for x in a.slos if x not in SLOS]
+    if unknown:
+        ap.error(f"unknown SLO {unknown}: define it with --slo NAME:TTFT_MS:TPOT_MS")
     beta = load_reference(a.reference)["beta_ms"]
-    traces = [flat_trace(a.duration)]
+    traces = [] if a.no_flat else [flat_trace(a.duration)]
     traces += [telegraph_trace(T, a.duration, seed=7) for T in a.telegraph]
     traces += [measured_trace(r, beta) for r in a.runs]
     res = run_pilot(traces, beta, a.loads, a.slos, a.tune_seeds, a.eval_seeds, a.workers)

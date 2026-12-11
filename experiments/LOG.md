@@ -961,3 +961,199 @@ Notes on the ablations:
 3. E1 policies: FCFS (vLLM), an EMA-corrected predictive admission (PackServe-style), and
    the information-oracle version of each.
 4. Later: TIE and priority scheduling.
+
+## L025 — 2026-12-11 — E1 pilot in the simulator: how much is knowing capacity in advance worth?
+
+**Tool:** `capdrift-e1` (`capdrift/sim/policy.py`, `capdrift/sim/e1.py`; engine hooks in
+`capdrift/sim/engine.py`; tests in `tests/test_policy.py`). Results:
+`experiments/analysis/e1_pilot_L025/` (report.md, summary.csv, simulations.csv) and its
+`slo_sensitivity/` subfolder. Commands (deterministic; about 5 and 1 minutes on 4 cores):
+
+```
+capdrift-e1 --reference runs/20261211T011829Z_e0_calibration_r1 \
+  --runs runs/20261211T011829Z_e0_calibration_r1 runs/20261211T013031Z_e0_calibration_r2 \
+         runs/20261211T014055Z_e0_calibration_r3 runs/20261211T020644Z_e0_cpu_coupling_r1 \
+  --out experiments/analysis/e1_pilot_L025
+capdrift-e1 --reference runs/20261211T011829Z_e0_calibration_r1 \
+  --runs runs/20261211T013031Z_e0_calibration_r2 --telegraph 20 --no-flat --loads 0.5 0.85 \
+  --slo tpot30:500:30 --slo tpot35:500:35 --slo tpot40:500:40 --slo tpot50:500:50 \
+  --slo tpot70:500:70 --slo tpot100:500:100 --slos tpot30 tpot35 tpot40 tpot50 tpot70 tpot100 \
+  --out experiments/analysis/e1_pilot_L025/slo_sensitivity
+```
+
+**Purpose.** This is a pilot, not the E1 gate. The gate (protocol §7) replays E0c runs, with
+their own arrivals and capacity, and those runs do not exist yet. The pilot answers an
+earlier question: with an SLO-aware scheduler, how much attainment does knowledge of
+future capacity add, for capacity changes of the size the E0 runs showed?
+
+**The policy (one policy, five kinds of capacity information).** It is consulted when
+vLLM would schedule the request at the head of the queue (FCFS order kept):
+1. **TTFT.** Predict when the request's first token would reach the client if admitted
+   now: the rest of the current step, the queued prefill of running requests, then its
+   own chunks, each step timed with the cost model and the capacity information. If that
+   misses the TTFT target, reject it now: it fails either way, and serving it delays
+   everyone behind it.
+2. **TPOT.** Predict when each running request's last token would come with and without
+   the new request. Hold the request back if admitting it would make a running request
+   miss a TPOT deadline that it would otherwise meet, or if its own decode steps would be
+   too slow. A held request is checked again at every step until it is admitted or can
+   no longer make its TTFT target. On an idle engine it is rejected instead.
+3. **KV reservation (option).** Admit only what the cache can hold at full length.
+
+Targets are SLO × (1 − margin). Output lengths are taken as max_tokens, which is all the
+scheduler knows. Capacity information:
+
+| variant | what it knows | role |
+|---|---|---|
+| fcfs | nothing; vLLM's own scheduler, no admission control | the measured system |
+| model | the calibrated cost model at reference capacity (s = 1) | static model |
+| reactive | the cost model corrected by time-based EMAs of observed step times, one factor for the memory-bound part (s_dec) and one for the compute-bound part (s_pf); outliers ignored unless three in a row | the PackServe-style baseline to beat |
+| nowcast | the true factors at each decision, held constant over the horizon | a reactive estimator without lag; not realisable |
+| oracle | the true future factors s_dec(t), s_pf(t) | the information oracle (protocol §6) |
+
+So reactive → nowcast is what better reactive estimation could gain, and nowcast →
+oracle is what only a forecast can gain.
+
+**Setup.**
+- Engine as in E0c: 384 KV blocks (3 GiB), 2048-token budget, 128 sequences, async
+  scheduling.
+- Workload as in E0c: Poisson arrivals; prompts N(1024, 512) + 35 template tokens,
+  max_tokens N(256, 128), from 100 dataset entries (so prompts repeat, as in AIPerf);
+  outputs run to max_tokens.
+- Capacity traces (1 s bins), treated as external:
+  - flat: s = 1, a control;
+  - telegraph_T: s_dec switching between 1.0 and 1.2 at random, mean dwell 5, 20 or
+    60 s (the size of the memory-clock switches, L023);
+  - the s_dec traces measured in calibration r1–r3 and the CPU-coupling run. s_pf is set
+    to 1, because the measured s_pf below 1 in decode phases is the cost model's misfit
+    for small chunks, not capacity. In the coupling run s_pf is 1.198 while the CPU load
+    is on (L021).
+- Loads: 0.3–1.05 × the trace's saturation throughput: the FCFS completion rate under
+  overload, 1.52–1.79 req/s. That is a little above the 1.2–1.6 req/s knee expected in
+  L022, as expected for maximum throughput rather than the knee.
+- Tuning: margin (−0.1, 0, 0.1, 0.2), KV reservation (off/on) and, for reactive, the EMA
+  time constant (0.25, 1, 4 s) are chosen per scenario and variant on arrival seed 0;
+  results are on seeds 1–3. Every variant gets its own best setting, which favours the
+  baselines.
+- Attainment = requests meeting both SLOs / requests sent (rejections are failures),
+  over requests sent between 20 s and the end minus 20 s.
+
+**Results** (`report.md`; attainment = requests meeting both SLOs / requests sent):
+
+1. **Control.** On the flat trace, model, reactive, nowcast and oracle tie exactly, in
+   every scenario. (A test checks this as well.)
+2. **Server SLO (TTFT ≤ 2 s, TPOT ≤ 100 ms): capacity information is worth nothing.**
+   - Oracle minus the best baseline lies between −0.005 and +0.001 in all 48 scenarios.
+     The static model does as well as the oracle.
+   - Admission control itself matters a great deal near saturation:
+
+     | load | vLLM FCFS | SLO-aware policy (any information) |
+     |---|---|---|
+     | 0.85 | 0.90–0.93 | 0.98 |
+     | 0.95 | 0.60–0.79 | 0.95–0.97 |
+     | 1.05 | 0.24–0.44 | 0.91–0.93 |
+
+   - Why: with the E0c engine (3 GiB KV, about 19 requests at once) a decode step takes
+     about 30 ms, far below 100 ms. What binds is queueing for KV, and the queue is
+     observable, so knowing capacity adds nothing.
+3. **Interactive SLO (TTFT ≤ 500 ms, TPOT ≤ 30 ms): capacity information matters.**
+   - The EMA correction is worth 0.03–0.17 over the static model on the calibration
+     traces.
+   - The oracle gains over the best baseline (always the reactive policy) at 70–105 %
+     of saturation:
+
+     | trace | reactive | oracle | gain (mean over loads) | largest gain | worst seed | of which forecast (oracle − nowcast) |
+     |---|---|---|---|---|---|---|
+     | telegraph 5 s | 0.422 | 0.508 | +0.085 | +0.091 | +0.059 | +0.068 |
+     | telegraph 20 s | 0.438 | 0.475 | +0.037 | +0.050 | +0.020 | +0.030 |
+     | telegraph 60 s | 0.362 | 0.379 | +0.017 | +0.023 | −0.003 | +0.010 |
+     | calibration r1 | 0.484 | 0.520 | +0.036 | +0.042 | +0.019 | +0.039 |
+     | calibration r2 | 0.401 | 0.452 | +0.051 | +0.069 | +0.008 | +0.031 |
+     | calibration r3 | 0.407 | 0.449 | +0.042 | +0.070 | +0.008 | +0.028 |
+     | CPU coupling | 0.313 | 0.326 | +0.014 | +0.029 | −0.016 | +0.005 |
+
+   - On the three calibration traces, the gain is positive on every seed. It is 5–18 %
+     relative. The seed-to-seed standard deviation of the best baseline is about 0.02
+     on these traces.
+   - Most of the gain needs a forecast: a lag-free nowcast closes little of it.
+   - At 30–50 % load, where an interactive service would run (attainment 0.65–0.76), the
+     gain is +0.012–0.034 on the calibration traces.
+   - The CPU-coupling trace gains little. Its s_dec stays in the slow state for most of
+     the run, and the CPU load moves only prefill, by 20 %.
+4. **Mechanism.** The oracle and the reactive policy reject about the same share of
+   requests (within 0.02); they differ in which requests they admit. At 85 % load,
+   admitted requests have a TPOT p90 of 30.0–30.4 ms under the reactive policy against
+   29.85–29.94 ms under the oracle: the reactive policy admits requests whose lifetime
+   runs into a slow period. A
+   single-request decode step takes 23.5 ms at s_dec = 1.0 and 28.2 ms at 1.2. So a
+   20 % memory-state switch decides whether the 30 ms target can be met at all.
+5. **Sensitivity to the TPOT SLO** (`slo_sensitivity/`; TTFT 500 ms; telegraph 20 s and
+   calibration r2; loads 0.5 and 0.85):
+
+   | TPOT SLO | 30 ms | 35 ms | 40 ms | 50 ms | 70 ms | 100 ms |
+   |---|---|---|---|---|---|---|
+   | oracle gain, range over the 4 scenarios | +0.018 to +0.069 | +0.001 to +0.016 | 0.000 to +0.008 | 0.000 to +0.001 | −0.003 to +0.001 | −0.003 to +0.001 |
+
+   The value of knowing capacity is confined to TPOT targets close to the slow-state
+   decode floor of 28.2 ms. It is large at 30 ms (6 % above the floor), small at 35 ms
+   (24 % above) and gone from 40 ms.
+
+**Interpretation.**
+- In this simulator, with this policy, capacity foresight has value only where the
+  binding SLO constraint is decode speed and the target sits just above what the slow
+  memory state allows. MLPerf's interactive SLO is such a case on this GPU: the
+  opportunity there is +0.02–0.07 attainment. Most of it needs a forecast of
+  memory-state switches seconds ahead, which L023 found hard to beat persistence on.
+- For MLPerf's server SLO with the E0c engine, the expectation for the E1 gate is no
+  gap. That would be the finding the protocol allows for ("If the oracle gap is small,
+  no predictor can help, and that is the finding"), but only for that SLO and engine
+  configuration.
+- The reactive EMA correction captures the rest. An operator who runs a reactive
+  SLO-aware scheduler loses nothing measurable to capacity drift under the server SLO
+  here.
+
+**Limits.**
+- Pilot only:
+  - arrivals are synthetic Poisson;
+  - the traces were measured under other workloads and are replayed as external
+    capacity;
+  - the spread is across arrival seeds, not across real repeats.
+- One policy family: admission in FCFS order, with rejection. Other uses of capacity
+  information were not tried: chunk size, ordering by deadline, preemption.
+- Output lengths are known exactly (max_tokens = output). Length uncertainty (EOS stops,
+  as TIE models) adds noise to the TPOT predictions, which may shrink the information
+  advantage.
+- The interactive result rests on the gap between the 30 ms target and the slow-state
+  decode floor, which depends on the cost model's intercept (23.15 ms). An intercept
+  1 ms off would move the edge.
+- The r1 trace contains one bin at 2.7× decode cost (a phase-start spike), which the
+  oracle sees coming.
+
+**Failures and corrections (kept on record):**
+1. In the first smoke test, every variant used a margin of 0.1. The informed variants
+   then rejected requests that would have met the SLO: alone at s_dec = 1.2, a request
+   decodes in 28.2 ms, under 30 but over the 27 ms target. The static model, which
+   underestimates the step time, scored higher.
+   Fixed: the margin is tuned per variant, including −0.1.
+2. Two errors in the reactive estimator's test, not in the estimator:
+   - a prefill step was fed while s_dec had jumped, so the time was rightly charged to
+     the memory-bound part;
+   - a stall followed by two slow samples made three outliers in a row.
+   While fixing them, outlier runs were made direction-aware, as the docstring said.
+3. The first full pilot run started before that change and was discarded. All results
+   are from the committed code.
+
+**Next:**
+1. Sweep (when pushed):
+   - validate the simulator on its open-loop phases;
+   - find the knee;
+   - set the E0c rates.
+2. E1 gate on E0c:
+   - replay each run's own arrivals and capacity trace;
+   - report the server and interactive SLOs separately, with the spread across E0c
+     repeats.
+3. Test the prefill-burst → slow-memory-state association (L023 §6) on the sweep. If it
+   is causal, the scheduler partly controls capacity, which a replay cannot show.
+4. Achievement: put a causal predictor (L023's best) into the policy as a fifth kind of
+   information. Measure how much of the interactive gain it closes.
+5. Later: TIE and vLLM priority as baselines.
