@@ -1,0 +1,838 @@
+21:07:19.964 INFO     Starting AIPerf System (_single_run.py:82)
+21:07:19.969 INFO     [OK] Tokenizer meta-llama/Llama-3.1-8B-Instruct detected (tokenizer_display.py:297)
+21:07:19.969 INFO     1 tokenizer validated | 0.0s (tokenizer_display.py:306)
+21:07:19.969 INFO     HF cache hit (skipping prefetch): ['meta-llama/Llama-3.1-8B-Instruct'] (tokenizer_validator.py:99)
+21:07:20.004 WARNING  Using --osl without ignore_eos or min_tokens in --extra-inputs. Output sequence length cannot be guaranteed unless the server honors these parameters. Consider: --extra-inputs ignore_eos:true (generate until max_tokens) or --extra-inputs min_tokens:<value> (set minimum output length). (cli_utils.py:173)
+21:07:20.139 INFO     GPU telemetry export enabled: /home/sayed/projects/Neuroserve/runs/20261211T020644Z_e0_cpu_coupling_r1/aiperf/gpu_telemetry_export.jsonl (jsonl_writer.py:56)
+21:07:20.139 INFO     Registered: Gpu_Telemetry_Manager ('gpu_telemetry_manager') [0/0] (service_registry.py:196)
+21:07:20.140 INFO     Registered Gpu Telemetry Manager (id: 'gpu_telemetry_manager') (system_controller_dispatch.py:145)
+21:07:20.144 INFO     Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable) (otel_metrics_results_processor.py:127)
+21:07:20.144 INFO     Record metrics export enabled: /home/sayed/projects/Neuroserve/runs/20261211T020644Z_e0_cpu_coupling_r1/aiperf/profile_export.jsonl (record_export_jsonl_writer.py:70)
+21:07:20.148 INFO     Registered: Worker_Manager ('worker_manager') [0/0] (service_registry.py:196)
+21:07:20.148 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller_dispatch.py:145)
+21:07:20.148 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller_dispatch.py:145)
+21:07:20.174 INFO     Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8000/metrics'] (manager.py:213)
+21:07:20.199 INFO     Registered: Server_Metrics_Manager ('server_metrics_manager') [0/0] (service_registry.py:196)
+21:07:20.200 INFO     Registered Server Metrics Manager (id: 'server_metrics_manager') (system_controller_dispatch.py:145)
+21:07:20.200 INFO     Registered: Records_Manager ('records_manager') [0/0] (service_registry.py:196)
+21:07:20.200 INFO     Registered Records Manager (id: 'records_manager') (system_controller_dispatch.py:145)
+21:07:20.201 INFO     Registered Server Metrics Manager (id: 'server_metrics_manager') (system_controller_dispatch.py:145)
+21:07:20.201 INFO     Registered: Dataset_Manager ('dataset_manager') [0/0] (service_registry.py:196)
+21:07:20.201 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller_dispatch.py:145)
+21:07:20.221 INFO     Registered: Record_Processor ('record_processor_834e1179') [0/0] (service_registry.py:196)
+21:07:20.221 INFO     Registered Record Processor (id: 'record_processor_834e1179') (system_controller_dispatch.py:145)
+21:07:20.221 INFO     Registered: Record_Processor ('record_processor_d8dae037') [0/0] (service_registry.py:196)
+21:07:20.221 INFO     Registered Record Processor (id: 'record_processor_d8dae037') (system_controller_dispatch.py:145)
+21:07:20.221 INFO     Registered Record Processor (id: 'record_processor_d8dae037') (system_controller_dispatch.py:145)
+21:07:20.273 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller_dispatch.py:145)
+21:07:20.322 INFO     Registered Record Processor (id: 'record_processor_834e1179') (system_controller_dispatch.py:145)
+21:07:20.361 INFO     Registered: Timing_Manager ('timing_manager') [0/0] (service_registry.py:196)
+21:07:20.361 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller_dispatch.py:145)
+21:07:20.361 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller_dispatch.py:145)
+21:07:20.391 INFO     Registered: Worker ('worker_1eb647b9') [0/0] (service_registry.py:196)
+21:07:20.391 INFO     Registered Worker (id: 'worker_1eb647b9') (system_controller_dispatch.py:145)
+21:07:20.391 INFO     Registered: Worker ('worker_ec44b659') [0/0] (service_registry.py:196)
+21:07:20.391 INFO     Registered Worker (id: 'worker_ec44b659') (system_controller_dispatch.py:145)
+21:07:20.392 INFO     Registered: Worker ('worker_a4b6b34c') [0/0] (service_registry.py:196)
+21:07:20.392 INFO     Registered Worker (id: 'worker_a4b6b34c') (system_controller_dispatch.py:145)
+21:07:20.392 INFO     Registered Worker (id: 'worker_a4b6b34c') (system_controller_dispatch.py:145)
+21:07:20.411 INFO     Registered: Worker ('worker_9a3fd66e') [0/0] (service_registry.py:196)
+21:07:20.411 INFO     Registered Worker (id: 'worker_9a3fd66e') (system_controller_dispatch.py:145)
+21:07:20.411 INFO     Registered: Worker ('worker_09892faa') [0/0] (service_registry.py:196)
+21:07:20.411 INFO     Registered Worker (id: 'worker_09892faa') (system_controller_dispatch.py:145)
+21:07:20.412 INFO     Registered: Worker ('worker_b93750a0') [0/0] (service_registry.py:196)
+21:07:20.412 INFO     Registered Worker (id: 'worker_b93750a0') (system_controller_dispatch.py:145)
+21:07:20.412 INFO     Registered: Worker ('worker_3881c3f2') [0/0] (service_registry.py:196)
+21:07:20.412 INFO     Registered Worker (id: 'worker_3881c3f2') (system_controller_dispatch.py:145)
+21:07:20.412 INFO     Registered: Worker ('worker_c7f4db7c') [0/0] (service_registry.py:196)
+21:07:20.412 INFO     Registered Worker (id: 'worker_c7f4db7c') (system_controller_dispatch.py:145)
+21:07:20.492 INFO     Registered Worker (id: 'worker_1eb647b9') (system_controller_dispatch.py:145)
+21:07:20.492 INFO     Registered Worker (id: 'worker_ec44b659') (system_controller_dispatch.py:145)
+21:07:20.499 INFO     Registered Worker (id: 'worker_09892faa') (system_controller_dispatch.py:145)
+21:07:20.499 INFO     Registered Worker (id: 'worker_9a3fd66e') (system_controller_dispatch.py:145)
+21:07:20.499 INFO     Registered Worker (id: 'worker_b93750a0') (system_controller_dispatch.py:145)
+21:07:20.499 INFO     Registered Worker (id: 'worker_3881c3f2') (system_controller_dispatch.py:145)
+21:07:20.500 INFO     Registered Worker (id: 'worker_c7f4db7c') (system_controller_dispatch.py:145)
+21:07:20.630 INFO     System state: initializing -> configuring (system_controller.py:772)
+21:07:20.631 INFO     AIPerf System is CONFIGURING (system_controller.py:601)
+21:07:20.631 INFO     Configuring all services to start profiling (system_controller.py:785)
+21:07:20.632 INFO     Configuring tokenizers for inference result parser (resolve_alias: True) (inference_result_parser.py:120)
+21:07:20.632 INFO     Configuring tokenizers for inference result parser (resolve_alias: True) (inference_result_parser.py:120)
+21:07:20.632 INFO     Waiting for dataset to be configured before configuring timing (manager.py:182)
+21:07:20.632 INFO     Configuring tokenizer(s) for dataset manager (dataset_manager.py:272)
+21:07:20.669 INFO     GPU Telemetry: Capturing baseline metrics from pynvml://localhost (manager.py:308)
+21:07:20.684 INFO     PyNVML initialized with 1 GPU(s) (0 with GPM support) (pynvml_collector.py:212)
+21:07:20.691 INFO     DCGM telemetry enabled - 1/1 endpoint(s) reachable (system_controller.py:1249)
+21:07:20.736 INFO     Server Metrics: Capturing baseline metrics... (manager.py:358)
+21:07:20.744 INFO     Skipping unsupported summary metric: http_request_size_bytes (data_collector.py:308)
+21:07:20.744 INFO     Skipping unsupported summary metric: http_response_size_bytes (data_collector.py:308)
+21:07:20.751 INFO     Server metrics enabled - 1/1 endpoint(s) reachable. (system_controller.py:1275)
+21:07:21.660 INFO     Initialized tokenizers: {'meta-llama/Llama-3.1-8B-Instruct': {'class': 'TokenizersBackend', 'name_or_path': 'meta-llama/Llama-3.1-8B-Instruct'}} in 1.03 seconds (inference_result_parser.py:146)
+21:07:21.670 INFO     Tokenizer(s) configured in 1.04 seconds (dataset_manager.py:276)
+21:07:21.670 INFO     Configuring dataset for dataset_manager (dataset_manager.py:282)
+21:07:21.687 INFO     Initialized tokenizers: {'meta-llama/Llama-3.1-8B-Instruct': {'class': 'TokenizersBackend', 'name_or_path': 'meta-llama/Llama-3.1-8B-Instruct'}} in 1.06 seconds (inference_result_parser.py:146)
+21:07:21.924 INFO     Memory-mapped backing store initialized (streaming to /tmp/aiperf_mmap_407b37b834f9/dataset.dat) (memory_map_utils.py:166)
+21:07:21.925 INFO     Data file finalized: 100 conversations, 0.14 MB (memory_map_utils.py:337)
+21:07:21.925 INFO     Index file created: /tmp/aiperf_mmap_407b37b834f9/index.dat (memory_map_utils.py:344)
+21:07:21.926 INFO     Backing store finalized: client_type=DatasetClientStoreType.MEMORY_MAP format=MemoryMapFormat.CONVERSATION data_file_path=PosixPath('/tmp/aiperf_mmap_407b37b834f9/dataset.dat') index_file_path=PosixPath('/tmp/aiperf_mmap_407b37b834f9/index.dat') conversation_count=100 total_size_bytes=146566 compressed=False compressed_data_file_path=None compressed_index_file_path=None compressed_size_bytes=0 (dataset_manager.py:1079)
+21:07:21.926 INFO     sampling strategy: sequential, unique conversations: 100, unique turn count: 100 (dataset_manager.py:1097)
+21:07:21.927 INFO     Generating inputs.json file at /home/sayed/projects/Neuroserve/runs/20261211T020644Z_e0_cpu_coupling_r1/aiperf/inputs.json (dataset_manager.py:528)
+21:07:21.930 INFO     Initialized 1 phase(s): ['Profiling'] (phase_orchestrator.py:358)
+21:07:21.932 INFO     inputs.json file generated in 0.01 seconds (dataset_manager.py:551)
+21:07:22.017 INFO     Dataset client initialized and freed 100 conversations from memory (dataset_manager.py:365)
+21:07:22.017 INFO     Dataset configured in 0.35 seconds (dataset_manager.py:295)
+21:07:22.018 INFO     All services configured in 1.39 seconds (system_controller.py:794)
+21:07:22.018 INFO     System state: configuring -> ready (system_controller.py:772)
+21:07:22.018 INFO     AIPerf System is CONFIGURED (system_controller.py:605)
+21:07:22.020 INFO     Server Metrics: Started 1 collector(s) successfully (manager.py:512)
+21:07:22.020 INFO     All services started profiling successfully (system_controller.py:814)
+21:07:22.020 INFO     System state: ready -> profiling (system_controller.py:772)
+21:07:22.020 INFO     AIPerf System is PROFILING (system_controller.py:615)
+21:07:22.021 INFO     Waiting for result domains: profile, server_metrics, telemetry (system_controller.py:1913)
+21:07:22.022 INFO     Creating interval generator: pattern=concurrency_burst, rate=None, smoothness=None (request_rate.py:117)
+21:07:22.022 NOTICE   Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 600.0s duration (runner.py:772)
+21:07:22.023 INFO     Waiting for event 'profiling phase sending' with timeout of 599.999645291s (runner.py:1538)
+21:07:22.023 INFO     Rate loop pacing via timerfd (kernel hrtimer) (request_rate.py:147)
+21:07:22.024 INFO     Credit phase start: profiling (records_manager.py:1635)
+Profiling:   0% |[32m          [0m| [00:00<?]Profiling:   0% |[32m          [0m| [00:00<?]                                      21:07:24.638 WARNING  OSL mismatch: got 91 tokens (requested 512, diff -82.2%) (osl_mismatch_metrics.py:193)
+21:07:24.639 WARNING  Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default). (records_manager.py:1235)
+21:07:24.639 WARNING  Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default). (accumulator.py:258)
+21:07:25.806 WARNING  OSL mismatch: got 138 tokens (requested 512, diff -73.0%) (osl_mismatch_metrics.py:193)
+21:07:27.650 WARNING  OSL mismatch: got 212 tokens (requested 512, diff -58.6%) (osl_mismatch_metrics.py:193)
+Profiling:   1% |[32m          [0m| [00:05<09:53]Profiling:   1% |[32m          [0m| [00:05<09:53]21:07:28.193 WARNING  OSL mismatch: got 234 tokens (requested 512, diff -54.3%) (osl_mismatch_metrics.py:193)
+21:07:30.276 WARNING  OSL mismatch: got 318 tokens (requested 512, diff -37.9%) (osl_mismatch_metrics.py:193)
+21:07:31.700 WARNING  OSL mismatch: got 375 tokens (requested 512, diff -26.8%) (osl_mismatch_metrics.py:193)
+21:07:32.015 WARNING  OSL mismatch: got 293 tokens (requested 512, diff -42.8%) (osl_mismatch_metrics.py:193)
+21:07:33.163 WARNING  OSL mismatch: got 218 tokens (requested 512, diff -57.4%) (osl_mismatch_metrics.py:193)
+21:07:33.286 WARNING  OSL mismatch: got 296 tokens (requested 512, diff -42.2%) (osl_mismatch_metrics.py:193)
+21:07:33.634 WARNING  OSL mismatch: got 451 tokens (requested 512, diff -11.9%) (osl_mismatch_metrics.py:193)
+21:07:33.851 WARNING  OSL mismatch: got 458 tokens (requested 512, diff -10.5%) (osl_mismatch_metrics.py:193)
+Profiling:   2% |[32m▏         [0m| [00:11<09:47]Profiling:   2% |[32m▏         [0m| [00:11<09:47]21:07:35.037 WARNING  OSL mismatch: got 269 tokens (requested 512, diff -47.5%) (osl_mismatch_metrics.py:193)
+21:07:36.668 WARNING  OSL mismatch: got 182 tokens (requested 512, diff -64.5%) (osl_mismatch_metrics.py:193)
+21:07:37.159 WARNING  OSL mismatch: got 270 tokens (requested 512, diff -47.3%) (osl_mismatch_metrics.py:193)
+21:07:38.599 WARNING  OSL mismatch: got 140 tokens (requested 512, diff -72.7%) (osl_mismatch_metrics.py:193)
+21:07:38.943 WARNING  OSL mismatch: got 87 tokens (requested 512, diff -83.0%) (osl_mismatch_metrics.py:193)
+21:07:40.119 WARNING  OSL mismatch: got 273 tokens (requested 512, diff -46.7%) (osl_mismatch_metrics.py:193)
+21:07:40.876 WARNING  OSL mismatch: got 278 tokens (requested 512, diff -45.7%) (osl_mismatch_metrics.py:193)
+21:07:40.973 WARNING  OSL mismatch: got 364 tokens (requested 512, diff -28.9%) (osl_mismatch_metrics.py:193)
+21:07:41.829 WARNING  OSL mismatch: got 323 tokens (requested 512, diff -36.9%) (osl_mismatch_metrics.py:193)
+Profiling:   3% |[32m▎         [0m| [00:19<09:39]Profiling:   3% |[32m▎         [0m| [00:19<09:39]21:07:42.024 WARNING  OSL mismatch: got 343 tokens (requested 512, diff -33.0%) (osl_mismatch_metrics.py:193)
+21:07:42.900 WARNING  OSL mismatch: got 224 tokens (requested 512, diff -56.2%) (osl_mismatch_metrics.py:193)
+21:07:45.067 WARNING  OSL mismatch: got 241 tokens (requested 512, diff -52.9%) (osl_mismatch_metrics.py:193)
+21:07:45.780 WARNING  OSL mismatch: got 282 tokens (requested 512, diff -44.9%) (osl_mismatch_metrics.py:193)
+21:07:47.131 WARNING  OSL mismatch: got 201 tokens (requested 512, diff -60.7%) (osl_mismatch_metrics.py:193)
+Profiling:   4% |[32m▍         [0m| [00:26<09:33]Profiling:   4% |[32m▍         [0m| [00:26<09:33]21:07:50.333 WARNING  OSL mismatch: got 368 tokens (requested 512, diff -28.1%) (osl_mismatch_metrics.py:193)
+21:07:50.922 WARNING  OSL mismatch: got 314 tokens (requested 512, diff -38.7%) (osl_mismatch_metrics.py:193)
+21:07:51.788 WARNING  OSL mismatch: got 232 tokens (requested 512, diff -54.7%) (osl_mismatch_metrics.py:193)
+21:07:52.155 WARNING  OSL mismatch: got 274 tokens (requested 512, diff -46.5%) (osl_mismatch_metrics.py:193)
+21:07:52.305 WARNING  OSL mismatch: got 476 tokens (requested 512, diff -7.0%) (osl_mismatch_metrics.py:193)
+21:07:53.408 WARNING  OSL mismatch: got 94 tokens (requested 512, diff -81.6%) (osl_mismatch_metrics.py:193)
+Profiling:   5% |[32m▌         [0m| [00:32<09:27]Profiling:   5% |[32m▌         [0m| [00:32<09:27]21:07:54.467 WARNING  OSL mismatch: got 283 tokens (requested 512, diff -44.7%) (osl_mismatch_metrics.py:193)
+21:07:59.420 WARNING  OSL mismatch: got 354 tokens (requested 512, diff -30.9%) (osl_mismatch_metrics.py:193)
+21:07:59.469 WARNING  OSL mismatch: got 196 tokens (requested 512, diff -61.7%) (osl_mismatch_metrics.py:193)
+21:08:00.097 WARNING  OSL mismatch: got 304 tokens (requested 512, diff -40.6%) (osl_mismatch_metrics.py:193)
+21:08:00.142 WARNING  OSL mismatch: got 209 tokens (requested 512, diff -59.2%) (osl_mismatch_metrics.py:193)
+21:08:01.396 WARNING  OSL mismatch: got 288 tokens (requested 512, diff -43.8%) (osl_mismatch_metrics.py:193)
+21:08:01.568 WARNING  OSL mismatch: got 365 tokens (requested 512, diff -28.7%) (osl_mismatch_metrics.py:193)
+Profiling:   7% |[32m▋         [0m| [00:40<09:19]Profiling:   7% |[32m▋         [0m| [00:40<09:19]21:08:03.449 WARNING  OSL mismatch: got 152 tokens (requested 512, diff -70.3%) (osl_mismatch_metrics.py:193)
+21:08:04.524 WARNING  OSL mismatch: got 116 tokens (requested 512, diff -77.3%) (osl_mismatch_metrics.py:193)
+21:08:04.574 WARNING  OSL mismatch: got 199 tokens (requested 512, diff -61.1%) (osl_mismatch_metrics.py:193)
+21:08:05.284 WARNING  OSL mismatch: got 200 tokens (requested 512, diff -60.9%) (osl_mismatch_metrics.py:193)
+21:08:09.128 WARNING  OSL mismatch: got 223 tokens (requested 512, diff -56.4%) (osl_mismatch_metrics.py:193)
+21:08:09.226 WARNING  OSL mismatch: got 183 tokens (requested 512, diff -64.3%) (osl_mismatch_metrics.py:193)
+21:08:09.695 WARNING  OSL mismatch: got 326 tokens (requested 512, diff -36.3%) (osl_mismatch_metrics.py:193)
+21:08:09.844 WARNING  OSL mismatch: got 381 tokens (requested 512, diff -25.6%) (osl_mismatch_metrics.py:193)
+Profiling:   8% |[32m▊         [0m| [00:48<09:11]Profiling:   8% |[32m▊         [0m| [00:48<09:11]21:08:11.798 WARNING  OSL mismatch: got 272 tokens (requested 512, diff -46.9%) (osl_mismatch_metrics.py:193)
+21:08:12.116 WARNING  OSL mismatch: got 93 tokens (requested 512, diff -81.8%) (osl_mismatch_metrics.py:193)
+21:08:12.558 WARNING  OSL mismatch: got 286 tokens (requested 512, diff -44.1%) (osl_mismatch_metrics.py:193)
+21:08:12.826 WARNING  OSL mismatch: got 248 tokens (requested 512, diff -51.6%) (osl_mismatch_metrics.py:193)
+21:08:13.453 WARNING  OSL mismatch: got 165 tokens (requested 512, diff -67.8%) (osl_mismatch_metrics.py:193)
+21:08:15.125 WARNING  OSL mismatch: got 413 tokens (requested 512, diff -19.3%) (osl_mismatch_metrics.py:193)
+21:08:15.761 WARNING  OSL mismatch: got 253 tokens (requested 512, diff -50.6%) (osl_mismatch_metrics.py:193)
+Profiling:   9% |[32m▉         [0m| [00:54<09:05]Profiling:   9% |[32m▉         [0m| [00:54<09:05]21:08:17.928 WARNING  OSL mismatch: got 226 tokens (requested 512, diff -55.9%) (osl_mismatch_metrics.py:193)
+21:08:17.978 WARNING  OSL mismatch: got 201 tokens (requested 512, diff -60.7%) (osl_mismatch_metrics.py:193)
+21:08:18.425 WARNING  OSL mismatch: got 227 tokens (requested 512, diff -55.7%) (osl_mismatch_metrics.py:193)
+21:08:19.331 WARNING  OSL mismatch: got 291 tokens (requested 512, diff -43.2%) (osl_mismatch_metrics.py:193)
+21:08:19.868 WARNING  OSL mismatch: got 15 tokens (requested 512, diff -97.1%) (osl_mismatch_metrics.py:193)
+21:08:20.028 WARNING  OSL mismatch: got 250 tokens (requested 512, diff -51.2%) (osl_mismatch_metrics.py:193)
+21:08:20.490 WARNING  OSL mismatch: got 407 tokens (requested 512, diff -20.5%) (osl_mismatch_metrics.py:193)
+Profiling:  10% |[32m█         [0m| [01:00<08:59]Profiling:  10% |[32m█         [0m| [01:00<08:59]21:08:22.120 WARNING  OSL mismatch: got 252 tokens (requested 512, diff -50.8%) (osl_mismatch_metrics.py:193)
+21:08:23.838 WARNING  OSL mismatch: got 180 tokens (requested 512, diff -64.8%) (osl_mismatch_metrics.py:193)
+21:08:25.027 WARNING  OSL mismatch: got 235 tokens (requested 512, diff -54.1%) (osl_mismatch_metrics.py:193)
+21:08:26.601 WARNING  OSL mismatch: got 289 tokens (requested 512, diff -43.6%) (osl_mismatch_metrics.py:193)
+21:08:26.956 WARNING  OSL mismatch: got 210 tokens (requested 512, diff -59.0%) (osl_mismatch_metrics.py:193)
+21:08:28.296 WARNING  OSL mismatch: got 273 tokens (requested 512, diff -46.7%) (osl_mismatch_metrics.py:193)
+21:08:29.661 WARNING  OSL mismatch: got 476 tokens (requested 512, diff -7.0%) (osl_mismatch_metrics.py:193)
+Profiling:  11% |[32m█▏        [0m| [01:08<08:51]Profiling:  11% |[32m█▏        [0m| [01:08<08:51]21:08:30.492 WARNING  OSL mismatch: got 124 tokens (requested 512, diff -75.8%) (osl_mismatch_metrics.py:193)
+21:08:32.456 WARNING  OSL mismatch: got 406 tokens (requested 512, diff -20.7%) (osl_mismatch_metrics.py:193)
+21:08:33.079 WARNING  OSL mismatch: got 300 tokens (requested 512, diff -41.4%) (osl_mismatch_metrics.py:193)
+21:08:33.825 WARNING  OSL mismatch: got 222 tokens (requested 512, diff -56.6%) (osl_mismatch_metrics.py:193)
+21:08:34.425 WARNING  OSL mismatch: got 304 tokens (requested 512, diff -40.6%) (osl_mismatch_metrics.py:193)
+21:08:35.164 WARNING  OSL mismatch: got 424 tokens (requested 512, diff -17.2%) (osl_mismatch_metrics.py:193)
+Profiling:  12% |[32m█▏        [0m| [01:14<08:45]Profiling:  12% |[32m█▏        [0m| [01:14<08:45]21:08:36.403 WARNING  OSL mismatch: got 262 tokens (requested 512, diff -48.8%) (osl_mismatch_metrics.py:193)
+21:08:36.405 WARNING  OSL mismatch: got 217 tokens (requested 512, diff -57.6%) (osl_mismatch_metrics.py:193)
+21:08:37.900 WARNING  OSL mismatch: got 238 tokens (requested 512, diff -53.5%) (osl_mismatch_metrics.py:193)
+21:08:43.188 WARNING  OSL mismatch: got 288 tokens (requested 512, diff -43.8%) (osl_mismatch_metrics.py:193)
+Profiling:  14% |[32m█▎        [0m| [01:22<08:37]Profiling:  14% |[32m█▎        [0m| [01:22<08:37]21:08:44.957 WARNING  OSL mismatch: got 390 tokens (requested 512, diff -23.8%) (osl_mismatch_metrics.py:193)
+21:08:45.161 WARNING  OSL mismatch: got 329 tokens (requested 512, diff -35.7%) (osl_mismatch_metrics.py:193)
+21:08:46.877 WARNING  OSL mismatch: got 429 tokens (requested 512, diff -16.2%) (osl_mismatch_metrics.py:193)
+21:08:47.493 WARNING  OSL mismatch: got 317 tokens (requested 512, diff -38.1%) (osl_mismatch_metrics.py:193)
+21:08:48.530 WARNING  OSL mismatch: got 397 tokens (requested 512, diff -22.5%) (osl_mismatch_metrics.py:193)
+Profiling:  15% |[32m█▍        [0m| [01:28<08:31]Profiling:  15% |[32m█▍        [0m| [01:28<08:31]21:08:51.508 WARNING  OSL mismatch: got 150 tokens (requested 512, diff -70.7%) (osl_mismatch_metrics.py:193)
+21:08:51.776 WARNING  OSL mismatch: got 280 tokens (requested 512, diff -45.3%) (osl_mismatch_metrics.py:193)
+21:08:52.140 WARNING  OSL mismatch: got 130 tokens (requested 512, diff -74.6%) (osl_mismatch_metrics.py:193)
+21:08:52.872 WARNING  OSL mismatch: got 256 tokens (requested 512, diff -50.0%) (osl_mismatch_metrics.py:193)
+21:08:54.158 WARNING  OSL mismatch: got 293 tokens (requested 512, diff -42.8%) (osl_mismatch_metrics.py:193)
+21:08:55.032 WARNING  OSL mismatch: got 212 tokens (requested 512, diff -58.6%) (osl_mismatch_metrics.py:193)
+21:08:55.176 WARNING  OSL mismatch: got 249 tokens (requested 512, diff -51.4%) (osl_mismatch_metrics.py:193)
+21:08:57.111 WARNING  OSL mismatch: got 181 tokens (requested 512, diff -64.6%) (osl_mismatch_metrics.py:193)
+Profiling:  16% |[32m█▌        [0m| [01:36<08:23]Profiling:  16% |[32m█▌        [0m| [01:36<08:23]21:08:59.820 WARNING  OSL mismatch: got 229 tokens (requested 512, diff -55.3%) (osl_mismatch_metrics.py:193)
+21:09:00.544 WARNING  OSL mismatch: got 177 tokens (requested 512, diff -65.4%) (osl_mismatch_metrics.py:193)
+21:09:00.572 WARNING  OSL mismatch: got 182 tokens (requested 512, diff -64.5%) (osl_mismatch_metrics.py:193)
+21:09:00.960 WARNING  OSL mismatch: got 300 tokens (requested 512, diff -41.4%) (osl_mismatch_metrics.py:193)
+21:09:01.636 WARNING  OSL mismatch: got 316 tokens (requested 512, diff -38.3%) (osl_mismatch_metrics.py:193)
+21:09:02.734 WARNING  OSL mismatch: got 347 tokens (requested 512, diff -32.2%) (osl_mismatch_metrics.py:193)
+21:09:03.685 WARNING  OSL mismatch: got 98 tokens (requested 512, diff -80.9%) (osl_mismatch_metrics.py:193)
+Profiling:  17% |[32m█▋        [0m| [01:42<08:17]Profiling:  17% |[32m█▋        [0m| [01:42<08:17]21:09:04.544 WARNING  OSL mismatch: got 243 tokens (requested 512, diff -52.5%) (osl_mismatch_metrics.py:193)
+21:09:04.799 WARNING  OSL mismatch: got 349 tokens (requested 512, diff -31.8%) (osl_mismatch_metrics.py:193)
+21:09:05.973 WARNING  OSL mismatch: got 163 tokens (requested 512, diff -68.2%) (osl_mismatch_metrics.py:193)
+21:09:07.112 WARNING  OSL mismatch: got 179 tokens (requested 512, diff -65.0%) (osl_mismatch_metrics.py:193)
+21:09:07.876 WARNING  OSL mismatch: got 238 tokens (requested 512, diff -53.5%) (osl_mismatch_metrics.py:193)
+21:09:08.460 WARNING  OSL mismatch: got 118 tokens (requested 512, diff -77.0%) (osl_mismatch_metrics.py:193)
+21:09:09.052 WARNING  OSL mismatch: got 300 tokens (requested 512, diff -41.4%) (osl_mismatch_metrics.py:193)
+Profiling:  18% |[32m█▊        [0m| [01:48<08:11]Profiling:  18% |[32m█▊        [0m| [01:48<08:11]21:09:10.156 WARNING  OSL mismatch: got 211 tokens (requested 512, diff -58.8%) (osl_mismatch_metrics.py:193)
+21:09:10.220 WARNING  OSL mismatch: got 244 tokens (requested 512, diff -52.3%) (osl_mismatch_metrics.py:193)
+21:09:10.812 WARNING  OSL mismatch: got 202 tokens (requested 512, diff -60.5%) (osl_mismatch_metrics.py:193)
+21:09:13.191 WARNING  OSL mismatch: got 134 tokens (requested 512, diff -73.8%) (osl_mismatch_metrics.py:193)
+21:09:15.364 WARNING  OSL mismatch: got 308 tokens (requested 512, diff -39.8%) (osl_mismatch_metrics.py:193)
+21:09:15.868 WARNING  OSL mismatch: got 184 tokens (requested 512, diff -64.1%) (osl_mismatch_metrics.py:193)
+Profiling:  19% |[32m█▉        [0m| [01:54<08:05]Profiling:  19% |[32m█▉        [0m| [01:54<08:05]21:09:16.168 WARNING  OSL mismatch: got 295 tokens (requested 512, diff -42.4%) (osl_mismatch_metrics.py:193)
+21:09:16.480 WARNING  OSL mismatch: got 261 tokens (requested 512, diff -49.0%) (osl_mismatch_metrics.py:193)
+21:09:16.710 WARNING  OSL mismatch: got 212 tokens (requested 512, diff -58.6%) (osl_mismatch_metrics.py:193)
+21:09:17.917 WARNING  OSL mismatch: got 327 tokens (requested 512, diff -36.1%) (osl_mismatch_metrics.py:193)
+21:09:19.988 WARNING  OSL mismatch: got 302 tokens (requested 512, diff -41.0%) (osl_mismatch_metrics.py:193)
+21:09:21.846 WARNING  OSL mismatch: got 187 tokens (requested 512, diff -63.5%) (osl_mismatch_metrics.py:193)
+Profiling:  20% |[32m██        [0m| [02:00<07:59]Profiling:  20% |[32m██        [0m| [02:00<07:59]21:09:23.787 WARNING  OSL mismatch: got 262 tokens (requested 512, diff -48.8%) (osl_mismatch_metrics.py:193)
+21:09:24.005 WARNING  OSL mismatch: got 285 tokens (requested 512, diff -44.3%) (osl_mismatch_metrics.py:193)
+21:09:25.565 WARNING  OSL mismatch: got 296 tokens (requested 512, diff -42.2%) (osl_mismatch_metrics.py:193)
+21:09:26.945 WARNING  OSL mismatch: got 458 tokens (requested 512, diff -10.5%) (osl_mismatch_metrics.py:193)
+21:09:27.001 WARNING  OSL mismatch: got 235 tokens (requested 512, diff -54.1%) (osl_mismatch_metrics.py:193)
+21:09:27.994 WARNING  OSL mismatch: got 338 tokens (requested 512, diff -34.0%) (osl_mismatch_metrics.py:193)
+Profiling:  21% |[32m██        [0m| [02:06<07:53]Profiling:  21% |[32m██        [0m| [02:06<07:53]21:09:30.919 WARNING  OSL mismatch: got 179 tokens (requested 512, diff -65.0%) (osl_mismatch_metrics.py:193)
+21:09:31.969 WARNING  OSL mismatch: got 340 tokens (requested 512, diff -33.6%) (osl_mismatch_metrics.py:193)
+21:09:33.609 WARNING  OSL mismatch: got 221 tokens (requested 512, diff -56.8%) (osl_mismatch_metrics.py:193)
+21:09:34.116 WARNING  OSL mismatch: got 205 tokens (requested 512, diff -60.0%) (osl_mismatch_metrics.py:193)
+21:09:34.684 WARNING  OSL mismatch: got 366 tokens (requested 512, diff -28.5%) (osl_mismatch_metrics.py:193)
+Profiling:  22% |[32m██▏       [0m| [02:14<07:45]Profiling:  22% |[32m██▏       [0m| [02:14<07:45]21:09:37.633 WARNING  OSL mismatch: got 360 tokens (requested 512, diff -29.7%) (osl_mismatch_metrics.py:193)
+21:09:40.605 WARNING  OSL mismatch: got 218 tokens (requested 512, diff -57.4%) (osl_mismatch_metrics.py:193)
+21:09:41.114 WARNING  OSL mismatch: got 252 tokens (requested 512, diff -50.8%) (osl_mismatch_metrics.py:193)
+21:09:41.277 WARNING  OSL mismatch: got 348 tokens (requested 512, diff -32.0%) (osl_mismatch_metrics.py:193)
+21:09:41.444 WARNING  OSL mismatch: got 319 tokens (requested 512, diff -37.7%) (osl_mismatch_metrics.py:193)
+21:09:42.134 WARNING  OSL mismatch: got 350 tokens (requested 512, diff -31.6%) (osl_mismatch_metrics.py:193)
+21:09:43.429 WARNING  OSL mismatch: got 192 tokens (requested 512, diff -62.5%) (osl_mismatch_metrics.py:193)
+Profiling:  24% |[32m██▎       [0m| [02:22<07:37]Profiling:  24% |[32m██▎       [0m| [02:22<07:37]21:09:45.553 WARNING  OSL mismatch: got 365 tokens (requested 512, diff -28.7%) (osl_mismatch_metrics.py:193)
+21:09:45.580 WARNING  OSL mismatch: got 164 tokens (requested 512, diff -68.0%) (osl_mismatch_metrics.py:193)
+21:09:46.036 WARNING  OSL mismatch: got 228 tokens (requested 512, diff -55.5%) (osl_mismatch_metrics.py:193)
+21:09:47.306 WARNING  OSL mismatch: got 194 tokens (requested 512, diff -62.1%) (osl_mismatch_metrics.py:193)
+21:09:47.412 WARNING  OSL mismatch: got 174 tokens (requested 512, diff -66.0%) (osl_mismatch_metrics.py:193)
+21:09:48.581 WARNING  OSL mismatch: got 241 tokens (requested 512, diff -52.9%) (osl_mismatch_metrics.py:193)
+21:09:48.747 WARNING  OSL mismatch: got 251 tokens (requested 512, diff -51.0%) (osl_mismatch_metrics.py:193)
+21:09:49.698 WARNING  OSL mismatch: got 134 tokens (requested 512, diff -73.8%) (osl_mismatch_metrics.py:193)
+Profiling:  25% |[32m██▍       [0m| [02:28<07:31]Profiling:  25% |[32m██▍       [0m| [02:28<07:31]21:09:53.435 WARNING  OSL mismatch: got 334 tokens (requested 512, diff -34.8%) (osl_mismatch_metrics.py:193)
+21:09:53.998 WARNING  OSL mismatch: got 181 tokens (requested 512, diff -64.6%) (osl_mismatch_metrics.py:193)
+21:09:54.157 WARNING  OSL mismatch: got 225 tokens (requested 512, diff -56.1%) (osl_mismatch_metrics.py:193)
+21:09:54.157 WARNING  OSL mismatch: got 285 tokens (requested 512, diff -44.3%) (osl_mismatch_metrics.py:193)
+21:09:54.418 WARNING  OSL mismatch: got 278 tokens (requested 512, diff -45.7%) (osl_mismatch_metrics.py:193)
+21:09:54.446 WARNING  OSL mismatch: got 236 tokens (requested 512, diff -53.9%) (osl_mismatch_metrics.py:193)
+21:09:56.762 WARNING  OSL mismatch: got 236 tokens (requested 512, diff -53.9%) (osl_mismatch_metrics.py:193)
+21:09:57.007 WARNING  OSL mismatch: got 276 tokens (requested 512, diff -46.1%) (osl_mismatch_metrics.py:193)
+Profiling:  26% |[32m██▌       [0m| [02:36<07:23]Profiling:  26% |[32m██▌       [0m| [02:36<07:23]21:09:58.844 WARNING  OSL mismatch: got 160 tokens (requested 512, diff -68.8%) (osl_mismatch_metrics.py:193)
+21:10:02.233 WARNING  OSL mismatch: got 264 tokens (requested 512, diff -48.4%) (osl_mismatch_metrics.py:193)
+21:10:02.715 WARNING  OSL mismatch: got 192 tokens (requested 512, diff -62.5%) (osl_mismatch_metrics.py:193)
+21:10:02.716 WARNING  OSL mismatch: got 287 tokens (requested 512, diff -43.9%) (osl_mismatch_metrics.py:193)
+21:10:03.503 WARNING  OSL mismatch: got 336 tokens (requested 512, diff -34.4%) (osl_mismatch_metrics.py:193)
+21:10:03.608 WARNING  OSL mismatch: got 315 tokens (requested 512, diff -38.5%) (osl_mismatch_metrics.py:193)
+21:10:05.917 WARNING  OSL mismatch: got 386 tokens (requested 512, diff -24.6%) (osl_mismatch_metrics.py:193)
+Profiling:  27% |[32m██▋       [0m| [02:44<07:15]Profiling:  27% |[32m██▋       [0m| [02:44<07:15]21:10:09.390 WARNING  OSL mismatch: got 223 tokens (requested 512, diff -56.4%) (osl_mismatch_metrics.py:193)
+21:10:09.728 WARNING  OSL mismatch: got 234 tokens (requested 512, diff -54.3%) (osl_mismatch_metrics.py:193)
+21:10:09.831 WARNING  OSL mismatch: got 209 tokens (requested 512, diff -59.2%) (osl_mismatch_metrics.py:193)
+Profiling:  28% |[32m██▊       [0m| [02:50<07:09]Profiling:  28% |[32m██▊       [0m| [02:50<07:09]21:10:12.721 WARNING  OSL mismatch: got 228 tokens (requested 512, diff -55.5%) (osl_mismatch_metrics.py:193)
+21:10:12.851 WARNING  OSL mismatch: got 355 tokens (requested 512, diff -30.7%) (osl_mismatch_metrics.py:193)
+21:10:12.881 WARNING  OSL mismatch: got 315 tokens (requested 512, diff -38.5%) (osl_mismatch_metrics.py:193)
+21:10:15.397 WARNING  OSL mismatch: got 185 tokens (requested 512, diff -63.9%) (osl_mismatch_metrics.py:193)
+21:10:16.830 WARNING  OSL mismatch: got 237 tokens (requested 512, diff -53.7%) (osl_mismatch_metrics.py:193)
+21:10:17.164 WARNING  OSL mismatch: got 258 tokens (requested 512, diff -49.6%) (osl_mismatch_metrics.py:193)
+21:10:17.880 WARNING  OSL mismatch: got 198 tokens (requested 512, diff -61.3%) (osl_mismatch_metrics.py:193)
+Profiling:  29% |[32m██▉       [0m| [02:56<07:03]Profiling:  29% |[32m██▉       [0m| [02:56<07:03]21:10:19.447 WARNING  OSL mismatch: got 219 tokens (requested 512, diff -57.2%) (osl_mismatch_metrics.py:193)
+21:10:21.214 WARNING  OSL mismatch: got 279 tokens (requested 512, diff -45.5%) (osl_mismatch_metrics.py:193)
+21:10:22.258 WARNING  OSL mismatch: got 143 tokens (requested 512, diff -72.1%) (osl_mismatch_metrics.py:193)
+21:10:24.141 WARNING  OSL mismatch: got 379 tokens (requested 512, diff -26.0%) (osl_mismatch_metrics.py:193)
+21:10:24.402 WARNING  OSL mismatch: got 237 tokens (requested 512, diff -53.7%) (osl_mismatch_metrics.py:193)
+21:10:25.862 WARNING  OSL mismatch: got 391 tokens (requested 512, diff -23.6%) (osl_mismatch_metrics.py:193)
+Profiling:  31% |[32m███       [0m| [03:04<06:55]Profiling:  31% |[32m███       [0m| [03:04<06:55]21:10:27.775 WARNING  OSL mismatch: got 359 tokens (requested 512, diff -29.9%) (osl_mismatch_metrics.py:193)
+21:10:27.950 WARNING  OSL mismatch: got 183 tokens (requested 512, diff -64.3%) (osl_mismatch_metrics.py:193)
+21:10:28.615 WARNING  OSL mismatch: got 434 tokens (requested 512, diff -15.2%) (osl_mismatch_metrics.py:193)
+21:10:30.147 WARNING  OSL mismatch: got 348 tokens (requested 512, diff -32.0%) (osl_mismatch_metrics.py:193)
+21:10:30.399 WARNING  OSL mismatch: got 201 tokens (requested 512, diff -60.7%) (osl_mismatch_metrics.py:193)
+21:10:31.155 WARNING  OSL mismatch: got 322 tokens (requested 512, diff -37.1%) (osl_mismatch_metrics.py:193)
+Profiling:  32% |[32m███▏      [0m| [03:10<06:49]Profiling:  32% |[32m███▏      [0m| [03:10<06:49]21:10:33.014 WARNING  OSL mismatch: got 170 tokens (requested 512, diff -66.8%) (osl_mismatch_metrics.py:193)
+21:10:36.801 WARNING  OSL mismatch: got 271 tokens (requested 512, diff -47.1%) (osl_mismatch_metrics.py:193)
+21:10:36.828 WARNING  OSL mismatch: got 409 tokens (requested 512, diff -20.1%) (osl_mismatch_metrics.py:193)
+21:10:36.972 WARNING  OSL mismatch: got 191 tokens (requested 512, diff -62.7%) (osl_mismatch_metrics.py:193)
+21:10:37.562 WARNING  OSL mismatch: got 243 tokens (requested 512, diff -52.5%) (osl_mismatch_metrics.py:193)
+21:10:39.615 WARNING  OSL mismatch: got 304 tokens (requested 512, diff -40.6%) (osl_mismatch_metrics.py:193)
+Profiling:  33% |[32m███▎      [0m| [03:18<06:41]Profiling:  33% |[32m███▎      [0m| [03:18<06:41]21:10:40.327 WARNING  OSL mismatch: got 406 tokens (requested 512, diff -20.7%) (osl_mismatch_metrics.py:193)
+21:10:42.715 WARNING  OSL mismatch: got 169 tokens (requested 512, diff -67.0%) (osl_mismatch_metrics.py:193)
+21:10:43.021 WARNING  OSL mismatch: got 200 tokens (requested 512, diff -60.9%) (osl_mismatch_metrics.py:193)
+21:10:43.770 WARNING  OSL mismatch: got 353 tokens (requested 512, diff -31.1%) (osl_mismatch_metrics.py:193)
+21:10:45.542 WARNING  OSL mismatch: got 285 tokens (requested 512, diff -44.3%) (osl_mismatch_metrics.py:193)
+21:10:46.243 WARNING  OSL mismatch: got 193 tokens (requested 512, diff -62.3%) (osl_mismatch_metrics.py:193)
+Profiling:  34% |[32m███▍      [0m| [03:26<06:33]Profiling:  34% |[32m███▍      [0m| [03:26<06:33]21:10:48.980 WARNING  OSL mismatch: got 202 tokens (requested 512, diff -60.5%) (osl_mismatch_metrics.py:193)
+21:10:49.785 WARNING  OSL mismatch: got 333 tokens (requested 512, diff -35.0%) (osl_mismatch_metrics.py:193)
+21:10:50.227 WARNING  OSL mismatch: got 209 tokens (requested 512, diff -59.2%) (osl_mismatch_metrics.py:193)
+21:10:52.575 WARNING  OSL mismatch: got 365 tokens (requested 512, diff -28.7%) (osl_mismatch_metrics.py:193)
+21:10:53.972 WARNING  OSL mismatch: got 251 tokens (requested 512, diff -51.0%) (osl_mismatch_metrics.py:193)
+21:10:53.973 WARNING  OSL mismatch: got 358 tokens (requested 512, diff -30.1%) (osl_mismatch_metrics.py:193)
+Profiling:  35% |[32m███▌      [0m| [03:32<06:27]Profiling:  35% |[32m███▌      [0m| [03:32<06:27]21:10:54.573 WARNING  OSL mismatch: got 292 tokens (requested 512, diff -43.0%) (osl_mismatch_metrics.py:193)
+21:10:54.951 WARNING  OSL mismatch: got 163 tokens (requested 512, diff -68.2%) (osl_mismatch_metrics.py:193)
+21:10:56.130 WARNING  OSL mismatch: got 189 tokens (requested 512, diff -63.1%) (osl_mismatch_metrics.py:193)
+21:10:59.893 WARNING  OSL mismatch: got 237 tokens (requested 512, diff -53.7%) (osl_mismatch_metrics.py:193)
+21:11:01.202 WARNING  OSL mismatch: got 206 tokens (requested 512, diff -59.8%) (osl_mismatch_metrics.py:193)
+21:11:01.667 WARNING  OSL mismatch: got 251 tokens (requested 512, diff -51.0%) (osl_mismatch_metrics.py:193)
+Profiling:  37% |[32m███▋      [0m| [03:40<06:19]Profiling:  37% |[32m███▋      [0m| [03:40<06:19]21:11:02.137 WARNING  OSL mismatch: got 248 tokens (requested 512, diff -51.6%) (osl_mismatch_metrics.py:193)
+21:11:02.841 WARNING  OSL mismatch: got 220 tokens (requested 512, diff -57.0%) (osl_mismatch_metrics.py:193)
+21:11:03.109 WARNING  OSL mismatch: got 344 tokens (requested 512, diff -32.8%) (osl_mismatch_metrics.py:193)
+21:11:07.948 WARNING  OSL mismatch: got 221 tokens (requested 512, diff -56.8%) (osl_mismatch_metrics.py:193)
+21:11:09.163 WARNING  OSL mismatch: got 245 tokens (requested 512, diff -52.1%) (osl_mismatch_metrics.py:193)
+21:11:09.460 WARNING  OSL mismatch: got 239 tokens (requested 512, diff -53.3%) (osl_mismatch_metrics.py:193)
+21:11:09.644 WARNING  OSL mismatch: got 317 tokens (requested 512, diff -38.1%) (osl_mismatch_metrics.py:193)
+Profiling:  38% |[32m███▊      [0m| [03:48<06:11]Profiling:  38% |[32m███▊      [0m| [03:48<06:11]21:11:15.600 WARNING  OSL mismatch: got 212 tokens (requested 512, diff -58.6%) (osl_mismatch_metrics.py:193)
+Profiling:  39% |[32m███▉      [0m| [03:54<06:05]Profiling:  39% |[32m███▉      [0m| [03:54<06:05]21:11:16.540 WARNING  OSL mismatch: got 281 tokens (requested 512, diff -45.1%) (osl_mismatch_metrics.py:193)
+21:11:17.220 WARNING  OSL mismatch: got 251 tokens (requested 512, diff -51.0%) (osl_mismatch_metrics.py:193)
+21:11:17.731 WARNING  OSL mismatch: got 284 tokens (requested 512, diff -44.5%) (osl_mismatch_metrics.py:193)
+21:11:18.510 WARNING  OSL mismatch: got 296 tokens (requested 512, diff -42.2%) (osl_mismatch_metrics.py:193)
+Profiling:  40% |[32m████      [0m| [04:00<05:59]Profiling:  40% |[32m████      [0m| [04:00<05:59]21:11:24.126 WARNING  OSL mismatch: got 182 tokens (requested 512, diff -64.5%) (osl_mismatch_metrics.py:193)
+21:11:25.199 WARNING  OSL mismatch: got 240 tokens (requested 512, diff -53.1%) (osl_mismatch_metrics.py:193)
+21:11:26.649 WARNING  OSL mismatch: got 362 tokens (requested 512, diff -29.3%) (osl_mismatch_metrics.py:193)
+21:11:26.906 WARNING  OSL mismatch: got 301 tokens (requested 512, diff -41.2%) (osl_mismatch_metrics.py:193)
+21:11:27.364 WARNING  OSL mismatch: got 292 tokens (requested 512, diff -43.0%) (osl_mismatch_metrics.py:193)
+Profiling:  41% |[32m████      [0m| [04:06<05:53]Profiling:  41% |[32m████      [0m| [04:06<05:53]21:11:29.691 WARNING  OSL mismatch: got 434 tokens (requested 512, diff -15.2%) (osl_mismatch_metrics.py:193)
+21:11:30.614 WARNING  OSL mismatch: got 442 tokens (requested 512, diff -13.7%) (osl_mismatch_metrics.py:193)
+21:11:31.070 WARNING  OSL mismatch: got 228 tokens (requested 512, diff -55.5%) (osl_mismatch_metrics.py:193)
+21:11:32.278 WARNING  OSL mismatch: got 186 tokens (requested 512, diff -63.7%) (osl_mismatch_metrics.py:193)
+21:11:32.701 WARNING  OSL mismatch: got 248 tokens (requested 512, diff -51.6%) (osl_mismatch_metrics.py:193)
+21:11:33.295 WARNING  OSL mismatch: got 212 tokens (requested 512, diff -58.6%) (osl_mismatch_metrics.py:193)
+21:11:33.424 WARNING  OSL mismatch: got 122 tokens (requested 512, diff -76.2%) (osl_mismatch_metrics.py:193)
+Profiling:  42% |[32m████▏     [0m| [04:12<05:47]Profiling:  42% |[32m████▏     [0m| [04:12<05:47]21:11:35.610 WARNING  OSL mismatch: got 275 tokens (requested 512, diff -46.3%) (osl_mismatch_metrics.py:193)
+21:11:37.773 WARNING  OSL mismatch: got 169 tokens (requested 512, diff -67.0%) (osl_mismatch_metrics.py:193)
+21:11:38.167 WARNING  OSL mismatch: got 237 tokens (requested 512, diff -53.7%) (osl_mismatch_metrics.py:193)
+21:11:40.709 WARNING  OSL mismatch: got 339 tokens (requested 512, diff -33.8%) (osl_mismatch_metrics.py:193)
+21:11:41.017 WARNING  OSL mismatch: got 181 tokens (requested 512, diff -64.6%) (osl_mismatch_metrics.py:193)
+21:11:41.704 WARNING  OSL mismatch: got 278 tokens (requested 512, diff -45.7%) (osl_mismatch_metrics.py:193)
+Profiling:  43% |[32m████▎     [0m| [04:20<05:39]Profiling:  43% |[32m████▎     [0m| [04:20<05:39]21:11:42.677 WARNING  OSL mismatch: got 314 tokens (requested 512, diff -38.7%) (osl_mismatch_metrics.py:193)
+21:11:42.954 WARNING  OSL mismatch: got 159 tokens (requested 512, diff -68.9%) (osl_mismatch_metrics.py:193)
+21:11:44.630 WARNING  OSL mismatch: got 415 tokens (requested 512, diff -18.9%) (osl_mismatch_metrics.py:193)
+21:11:45.313 WARNING  OSL mismatch: got 252 tokens (requested 512, diff -50.8%) (osl_mismatch_metrics.py:193)
+21:11:47.424 WARNING  OSL mismatch: got 223 tokens (requested 512, diff -56.4%) (osl_mismatch_metrics.py:193)
+Profiling:  44% |[32m████▍     [0m| [04:26<05:33]Profiling:  44% |[32m████▍     [0m| [04:26<05:33]21:11:49.159 WARNING  OSL mismatch: got 125 tokens (requested 512, diff -75.6%) (osl_mismatch_metrics.py:193)
+21:11:49.594 WARNING  OSL mismatch: got 284 tokens (requested 512, diff -44.5%) (osl_mismatch_metrics.py:193)
+21:11:50.250 WARNING  OSL mismatch: got 248 tokens (requested 512, diff -51.6%) (osl_mismatch_metrics.py:193)
+21:11:51.233 WARNING  OSL mismatch: got 271 tokens (requested 512, diff -47.1%) (osl_mismatch_metrics.py:193)
+21:11:51.730 WARNING  OSL mismatch: got 329 tokens (requested 512, diff -35.7%) (osl_mismatch_metrics.py:193)
+21:11:52.758 WARNING  OSL mismatch: got 264 tokens (requested 512, diff -48.4%) (osl_mismatch_metrics.py:193)
+21:11:54.361 WARNING  OSL mismatch: got 224 tokens (requested 512, diff -56.2%) (osl_mismatch_metrics.py:193)
+21:11:55.054 WARNING  OSL mismatch: got 156 tokens (requested 512, diff -69.5%) (osl_mismatch_metrics.py:193)
+21:11:55.634 WARNING  OSL mismatch: got 186 tokens (requested 512, diff -63.7%) (osl_mismatch_metrics.py:193)
+Profiling:  46% |[32m████▌     [0m| [04:34<05:25]Profiling:  46% |[32m████▌     [0m| [04:34<05:25]21:11:56.152 WARNING  OSL mismatch: got 226 tokens (requested 512, diff -55.9%) (osl_mismatch_metrics.py:193)
+21:11:58.824 WARNING  OSL mismatch: got 303 tokens (requested 512, diff -40.8%) (osl_mismatch_metrics.py:193)
+21:11:59.015 WARNING  OSL mismatch: got 207 tokens (requested 512, diff -59.6%) (osl_mismatch_metrics.py:193)
+21:11:59.470 WARNING  OSL mismatch: got 256 tokens (requested 512, diff -50.0%) (osl_mismatch_metrics.py:193)
+21:11:59.470 WARNING  OSL mismatch: got 272 tokens (requested 512, diff -46.9%) (osl_mismatch_metrics.py:193)
+21:12:01.500 WARNING  OSL mismatch: got 213 tokens (requested 512, diff -58.4%) (osl_mismatch_metrics.py:193)
+21:12:02.182 WARNING  OSL mismatch: got 259 tokens (requested 512, diff -49.4%) (osl_mismatch_metrics.py:193)
+21:12:03.591 WARNING  OSL mismatch: got 157 tokens (requested 512, diff -69.3%) (osl_mismatch_metrics.py:193)
+21:12:03.650 WARNING  OSL mismatch: got 267 tokens (requested 512, diff -47.9%) (osl_mismatch_metrics.py:193)
+21:12:03.924 WARNING  OSL mismatch: got 258 tokens (requested 512, diff -49.6%) (osl_mismatch_metrics.py:193)
+Profiling:  47% |[32m████▋     [0m| [04:42<05:17]Profiling:  47% |[32m████▋     [0m| [04:42<05:17]21:12:04.980 WARNING  OSL mismatch: got 197 tokens (requested 512, diff -61.5%) (osl_mismatch_metrics.py:193)
+21:12:06.734 WARNING  OSL mismatch: got 174 tokens (requested 512, diff -66.0%) (osl_mismatch_metrics.py:193)
+21:12:09.190 WARNING  OSL mismatch: got 187 tokens (requested 512, diff -63.5%) (osl_mismatch_metrics.py:193)
+21:12:09.501 WARNING  OSL mismatch: got 187 tokens (requested 512, diff -63.5%) (osl_mismatch_metrics.py:193)
+21:12:09.502 WARNING  OSL mismatch: got 336 tokens (requested 512, diff -34.4%) (osl_mismatch_metrics.py:193)
+21:12:09.942 WARNING  OSL mismatch: got 349 tokens (requested 512, diff -31.8%) (osl_mismatch_metrics.py:193)
+Profiling:  48% |[32m████▊     [0m| [04:48<05:11]Profiling:  48% |[32m████▊     [0m| [04:48<05:11]21:12:10.625 WARNING  OSL mismatch: got 281 tokens (requested 512, diff -45.1%) (osl_mismatch_metrics.py:193)
+21:12:13.257 WARNING  OSL mismatch: got 277 tokens (requested 512, diff -45.9%) (osl_mismatch_metrics.py:193)
+21:12:14.122 WARNING  OSL mismatch: got 162 tokens (requested 512, diff -68.4%) (osl_mismatch_metrics.py:193)
+21:12:15.308 WARNING  OSL mismatch: got 390 tokens (requested 512, diff -23.8%) (osl_mismatch_metrics.py:193)
+21:12:15.823 WARNING  OSL mismatch: got 209 tokens (requested 512, diff -59.2%) (osl_mismatch_metrics.py:193)
+21:12:16.687 WARNING  OSL mismatch: got 238 tokens (requested 512, diff -53.5%) (osl_mismatch_metrics.py:193)
+21:12:17.545 WARNING  OSL mismatch: got 254 tokens (requested 512, diff -50.4%) (osl_mismatch_metrics.py:193)
+Profiling:  49% |[32m████▉     [0m| [04:56<05:03]Profiling:  49% |[32m████▉     [0m| [04:56<05:03]21:12:18.362 WARNING  OSL mismatch: got 168 tokens (requested 512, diff -67.2%) (osl_mismatch_metrics.py:193)
+21:12:18.935 WARNING  OSL mismatch: got 277 tokens (requested 512, diff -45.9%) (osl_mismatch_metrics.py:193)
+21:12:21.095 WARNING  OSL mismatch: got 230 tokens (requested 512, diff -55.1%) (osl_mismatch_metrics.py:193)
+21:12:22.258 WARNING  OSL mismatch: got 210 tokens (requested 512, diff -59.0%) (osl_mismatch_metrics.py:193)
+Profiling:  50% |[32m█████     [0m| [05:02<04:57]Profiling:  50% |[32m█████     [0m| [05:02<04:57]21:12:26.320 WARNING  OSL mismatch: got 287 tokens (requested 512, diff -43.9%) (osl_mismatch_metrics.py:193)
+21:12:26.911 WARNING  OSL mismatch: got 381 tokens (requested 512, diff -25.6%) (osl_mismatch_metrics.py:193)
+21:12:27.126 WARNING  OSL mismatch: got 157 tokens (requested 512, diff -69.3%) (osl_mismatch_metrics.py:193)
+21:12:27.388 WARNING  OSL mismatch: got 274 tokens (requested 512, diff -46.5%) (osl_mismatch_metrics.py:193)
+21:12:28.943 WARNING  OSL mismatch: got 344 tokens (requested 512, diff -32.8%) (osl_mismatch_metrics.py:193)
+21:12:29.151 WARNING  OSL mismatch: got 258 tokens (requested 512, diff -49.6%) (osl_mismatch_metrics.py:193)
+21:12:31.203 WARNING  OSL mismatch: got 475 tokens (requested 512, diff -7.2%) (osl_mismatch_metrics.py:193)
+Profiling:  52% |[32m█████▏    [0m| [05:10<04:49]Profiling:  52% |[32m█████▏    [0m| [05:10<04:49]21:12:34.298 WARNING  OSL mismatch: got 227 tokens (requested 512, diff -55.7%) (osl_mismatch_metrics.py:193)
+21:12:35.467 WARNING  OSL mismatch: got 209 tokens (requested 512, diff -59.2%) (osl_mismatch_metrics.py:193)
+21:12:36.412 WARNING  OSL mismatch: got 311 tokens (requested 512, diff -39.3%) (osl_mismatch_metrics.py:193)
+21:12:38.291 WARNING  OSL mismatch: got 233 tokens (requested 512, diff -54.5%) (osl_mismatch_metrics.py:193)
+Profiling:  53% |[32m█████▎    [0m| [05:18<04:41]Profiling:  53% |[32m█████▎    [0m| [05:18<04:41]21:12:42.063 WARNING  OSL mismatch: got 254 tokens (requested 512, diff -50.4%) (osl_mismatch_metrics.py:193)
+21:12:43.186 WARNING  OSL mismatch: got 178 tokens (requested 512, diff -65.2%) (osl_mismatch_metrics.py:193)
+21:12:43.750 WARNING  OSL mismatch: got 176 tokens (requested 512, diff -65.6%) (osl_mismatch_metrics.py:193)
+Profiling:  54% |[32m█████▍    [0m| [05:24<04:35]Profiling:  54% |[32m█████▍    [0m| [05:24<04:35]21:12:47.969 WARNING  OSL mismatch: got 410 tokens (requested 512, diff -19.9%) (osl_mismatch_metrics.py:193)
+21:12:48.085 WARNING  OSL mismatch: got 176 tokens (requested 512, diff -65.6%) (osl_mismatch_metrics.py:193)
+21:12:48.205 WARNING  OSL mismatch: got 385 tokens (requested 512, diff -24.8%) (osl_mismatch_metrics.py:193)
+21:12:48.380 WARNING  OSL mismatch: got 209 tokens (requested 512, diff -59.2%) (osl_mismatch_metrics.py:193)
+21:12:49.704 WARNING  OSL mismatch: got 211 tokens (requested 512, diff -58.8%) (osl_mismatch_metrics.py:193)
+21:12:51.588 WARNING  OSL mismatch: got 232 tokens (requested 512, diff -54.7%) (osl_mismatch_metrics.py:193)
+Profiling:  55% |[32m█████▌    [0m| [05:30<04:29]Profiling:  55% |[32m█████▌    [0m| [05:30<04:29]21:12:52.564 WARNING  OSL mismatch: got 288 tokens (requested 512, diff -43.8%) (osl_mismatch_metrics.py:193)
+21:12:54.021 WARNING  OSL mismatch: got 390 tokens (requested 512, diff -23.8%) (osl_mismatch_metrics.py:193)
+21:12:54.871 WARNING  OSL mismatch: got 223 tokens (requested 512, diff -56.4%) (osl_mismatch_metrics.py:193)
+21:12:55.008 WARNING  OSL mismatch: got 224 tokens (requested 512, diff -56.2%) (osl_mismatch_metrics.py:193)
+21:12:55.185 WARNING  OSL mismatch: got 221 tokens (requested 512, diff -56.8%) (osl_mismatch_metrics.py:193)
+21:12:57.707 WARNING  OSL mismatch: got 311 tokens (requested 512, diff -39.3%) (osl_mismatch_metrics.py:193)
+Profiling:  56% |[32m█████▌    [0m| [05:36<04:23]Profiling:  56% |[32m█████▌    [0m| [05:36<04:23]21:12:58.820 WARNING  OSL mismatch: got 119 tokens (requested 512, diff -76.8%) (osl_mismatch_metrics.py:193)
+21:13:00.457 WARNING  OSL mismatch: got 210 tokens (requested 512, diff -59.0%) (osl_mismatch_metrics.py:193)
+21:13:00.479 WARNING  OSL mismatch: got 179 tokens (requested 512, diff -65.0%) (osl_mismatch_metrics.py:193)
+21:13:02.769 WARNING  OSL mismatch: got 127 tokens (requested 512, diff -75.2%) (osl_mismatch_metrics.py:193)
+21:13:03.065 WARNING  OSL mismatch: got 343 tokens (requested 512, diff -33.0%) (osl_mismatch_metrics.py:193)
+21:13:03.569 WARNING  OSL mismatch: got 454 tokens (requested 512, diff -11.3%) (osl_mismatch_metrics.py:193)
+Profiling:  57% |[32m█████▋    [0m| [05:42<04:17]Profiling:  57% |[32m█████▋    [0m| [05:42<04:17]21:13:04.867 WARNING  OSL mismatch: got 434 tokens (requested 512, diff -15.2%) (osl_mismatch_metrics.py:193)
+21:13:05.117 WARNING  OSL mismatch: got 149 tokens (requested 512, diff -70.9%) (osl_mismatch_metrics.py:193)
+21:13:07.042 WARNING  OSL mismatch: got 304 tokens (requested 512, diff -40.6%) (osl_mismatch_metrics.py:193)
+21:13:09.588 WARNING  OSL mismatch: got 297 tokens (requested 512, diff -42.0%) (osl_mismatch_metrics.py:193)
+21:13:10.822 WARNING  OSL mismatch: got 262 tokens (requested 512, diff -48.8%) (osl_mismatch_metrics.py:193)
+Profiling:  58% |[32m█████▊    [0m| [05:50<04:09]Profiling:  58% |[32m█████▊    [0m| [05:50<04:09]21:13:12.478 WARNING  OSL mismatch: got 241 tokens (requested 512, diff -52.9%) (osl_mismatch_metrics.py:193)
+21:13:13.269 WARNING  OSL mismatch: got 318 tokens (requested 512, diff -37.9%) (osl_mismatch_metrics.py:193)
+21:13:16.577 WARNING  OSL mismatch: got 385 tokens (requested 512, diff -24.8%) (osl_mismatch_metrics.py:193)
+21:13:17.131 WARNING  OSL mismatch: got 462 tokens (requested 512, diff -9.8%) (osl_mismatch_metrics.py:193)
+21:13:17.554 WARNING  OSL mismatch: got 260 tokens (requested 512, diff -49.2%) (osl_mismatch_metrics.py:193)
+21:13:17.743 WARNING  OSL mismatch: got 225 tokens (requested 512, diff -56.1%) (osl_mismatch_metrics.py:193)
+21:13:17.932 WARNING  OSL mismatch: got 243 tokens (requested 512, diff -52.5%) (osl_mismatch_metrics.py:193)
+Profiling:  59% |[32m█████▉    [0m| [05:56<04:03]Profiling:  59% |[32m█████▉    [0m| [05:56<04:03]21:13:18.730 WARNING  OSL mismatch: got 176 tokens (requested 512, diff -65.6%) (osl_mismatch_metrics.py:193)
+21:13:21.395 WARNING  OSL mismatch: got 472 tokens (requested 512, diff -7.8%) (osl_mismatch_metrics.py:193)
+21:13:22.899 WARNING  OSL mismatch: got 343 tokens (requested 512, diff -33.0%) (osl_mismatch_metrics.py:193)
+21:13:23.064 WARNING  OSL mismatch: got 175 tokens (requested 512, diff -65.8%) (osl_mismatch_metrics.py:193)
+21:13:23.373 WARNING  OSL mismatch: got 190 tokens (requested 512, diff -62.9%) (osl_mismatch_metrics.py:193)
+21:13:23.796 WARNING  OSL mismatch: got 192 tokens (requested 512, diff -62.5%) (osl_mismatch_metrics.py:193)
+21:13:23.959 WARNING  OSL mismatch: got 223 tokens (requested 512, diff -56.4%) (osl_mismatch_metrics.py:193)
+Profiling:  60% |[32m██████    [0m| [06:02<03:57]Profiling:  60% |[32m██████    [0m| [06:02<03:57]21:13:24.266 WARNING  OSL mismatch: got 251 tokens (requested 512, diff -51.0%) (osl_mismatch_metrics.py:193)
+21:13:27.557 WARNING  OSL mismatch: got 295 tokens (requested 512, diff -42.4%) (osl_mismatch_metrics.py:193)
+21:13:28.649 WARNING  OSL mismatch: got 176 tokens (requested 512, diff -65.6%) (osl_mismatch_metrics.py:193)
+21:13:29.076 WARNING  OSL mismatch: got 176 tokens (requested 512, diff -65.6%) (osl_mismatch_metrics.py:193)
+21:13:29.907 WARNING  OSL mismatch: got 189 tokens (requested 512, diff -63.1%) (osl_mismatch_metrics.py:193)
+21:13:30.535 WARNING  OSL mismatch: got 249 tokens (requested 512, diff -51.4%) (osl_mismatch_metrics.py:193)
+21:13:30.958 WARNING  OSL mismatch: got 268 tokens (requested 512, diff -47.7%) (osl_mismatch_metrics.py:193)
+21:13:31.557 WARNING  OSL mismatch: got 254 tokens (requested 512, diff -50.4%) (osl_mismatch_metrics.py:193)
+Profiling:  62% |[32m██████▏   [0m| [06:10<03:49]Profiling:  62% |[32m██████▏   [0m| [06:10<03:49]21:13:34.824 WARNING  OSL mismatch: got 451 tokens (requested 512, diff -11.9%) (osl_mismatch_metrics.py:193)
+21:13:35.336 WARNING  OSL mismatch: got 260 tokens (requested 512, diff -49.2%) (osl_mismatch_metrics.py:193)
+21:13:36.922 WARNING  OSL mismatch: got 235 tokens (requested 512, diff -54.1%) (osl_mismatch_metrics.py:193)
+Profiling:  63% |[32m██████▎   [0m| [06:16<03:43]Profiling:  63% |[32m██████▎   [0m| [06:16<03:43]21:13:38.802 WARNING  OSL mismatch: got 245 tokens (requested 512, diff -52.1%) (osl_mismatch_metrics.py:193)
+21:13:38.861 WARNING  OSL mismatch: got 329 tokens (requested 512, diff -35.7%) (osl_mismatch_metrics.py:193)
+21:13:40.903 WARNING  OSL mismatch: got 186 tokens (requested 512, diff -63.7%) (osl_mismatch_metrics.py:193)
+21:13:41.503 WARNING  OSL mismatch: got 223 tokens (requested 512, diff -56.4%) (osl_mismatch_metrics.py:193)
+21:13:42.571 WARNING  OSL mismatch: got 391 tokens (requested 512, diff -23.6%) (osl_mismatch_metrics.py:193)
+21:13:43.668 WARNING  OSL mismatch: got 159 tokens (requested 512, diff -68.9%) (osl_mismatch_metrics.py:193)
+21:13:44.580 WARNING  OSL mismatch: got 255 tokens (requested 512, diff -50.2%) (osl_mismatch_metrics.py:193)
+21:13:46.038 WARNING  OSL mismatch: got 240 tokens (requested 512, diff -53.1%) (osl_mismatch_metrics.py:193)
+Profiling:  64% |[32m██████▍   [0m| [06:24<03:35]Profiling:  64% |[32m██████▍   [0m| [06:24<03:35]21:13:48.255 WARNING  OSL mismatch: got 245 tokens (requested 512, diff -52.1%) (osl_mismatch_metrics.py:193)
+21:13:48.736 WARNING  OSL mismatch: got 240 tokens (requested 512, diff -53.1%) (osl_mismatch_metrics.py:193)
+21:13:49.100 WARNING  OSL mismatch: got 179 tokens (requested 512, diff -65.0%) (osl_mismatch_metrics.py:193)
+21:13:49.230 WARNING  OSL mismatch: got 177 tokens (requested 512, diff -65.4%) (osl_mismatch_metrics.py:193)
+21:13:49.801 WARNING  OSL mismatch: got 172 tokens (requested 512, diff -66.4%) (osl_mismatch_metrics.py:193)
+21:13:51.650 WARNING  OSL mismatch: got 196 tokens (requested 512, diff -61.7%) (osl_mismatch_metrics.py:193)
+Profiling:  65% |[32m██████▌   [0m| [06:30<03:29]Profiling:  65% |[32m██████▌   [0m| [06:30<03:29]21:13:53.651 WARNING  OSL mismatch: got 254 tokens (requested 512, diff -50.4%) (osl_mismatch_metrics.py:193)
+21:13:55.448 WARNING  OSL mismatch: got 431 tokens (requested 512, diff -15.8%) (osl_mismatch_metrics.py:193)
+21:13:56.076 WARNING  OSL mismatch: got 261 tokens (requested 512, diff -49.0%) (osl_mismatch_metrics.py:193)
+21:13:57.230 WARNING  OSL mismatch: got 249 tokens (requested 512, diff -51.4%) (osl_mismatch_metrics.py:193)
+21:13:57.395 WARNING  OSL mismatch: got 277 tokens (requested 512, diff -45.9%) (osl_mismatch_metrics.py:193)
+Profiling:  66% |[32m██████▌   [0m| [06:36<03:23]Profiling:  66% |[32m██████▌   [0m| [06:36<03:23]21:13:59.307 WARNING  OSL mismatch: got 338 tokens (requested 512, diff -34.0%) (osl_mismatch_metrics.py:193)
+21:13:59.932 WARNING  OSL mismatch: got 277 tokens (requested 512, diff -45.9%) (osl_mismatch_metrics.py:193)
+21:14:02.862 WARNING  OSL mismatch: got 475 tokens (requested 512, diff -7.2%) (osl_mismatch_metrics.py:193)
+21:14:03.226 WARNING  OSL mismatch: got 109 tokens (requested 512, diff -78.7%) (osl_mismatch_metrics.py:193)
+21:14:03.595 WARNING  OSL mismatch: got 251 tokens (requested 512, diff -51.0%) (osl_mismatch_metrics.py:193)
+21:14:04.547 WARNING  OSL mismatch: got 304 tokens (requested 512, diff -40.6%) (osl_mismatch_metrics.py:193)
+21:14:05.404 WARNING  OSL mismatch: got 273 tokens (requested 512, diff -46.7%) (osl_mismatch_metrics.py:193)
+21:14:05.682 WARNING  OSL mismatch: got 277 tokens (requested 512, diff -45.9%) (osl_mismatch_metrics.py:193)
+Profiling:  67% |[32m██████▋   [0m| [06:44<03:15]Profiling:  67% |[32m██████▋   [0m| [06:44<03:15]21:14:06.688 WARNING  OSL mismatch: got 246 tokens (requested 512, diff -52.0%) (osl_mismatch_metrics.py:193)
+21:14:09.630 WARNING  OSL mismatch: got 213 tokens (requested 512, diff -58.4%) (osl_mismatch_metrics.py:193)
+Profiling:  68% |[32m██████▊   [0m| [06:50<03:09]Profiling:  68% |[32m██████▊   [0m| [06:50<03:09]21:14:13.475 WARNING  OSL mismatch: got 332 tokens (requested 512, diff -35.2%) (osl_mismatch_metrics.py:193)
+21:14:14.574 WARNING  OSL mismatch: got 299 tokens (requested 512, diff -41.6%) (osl_mismatch_metrics.py:193)
+21:14:15.411 WARNING  OSL mismatch: got 293 tokens (requested 512, diff -42.8%) (osl_mismatch_metrics.py:193)
+21:14:15.779 WARNING  OSL mismatch: got 255 tokens (requested 512, diff -50.2%) (osl_mismatch_metrics.py:193)
+21:14:15.913 WARNING  OSL mismatch: got 352 tokens (requested 512, diff -31.2%) (osl_mismatch_metrics.py:193)
+21:14:16.833 WARNING  OSL mismatch: got 468 tokens (requested 512, diff -8.6%) (osl_mismatch_metrics.py:193)
+21:14:17.817 WARNING  OSL mismatch: got 273 tokens (requested 512, diff -46.7%) (osl_mismatch_metrics.py:193)
+Profiling:  69% |[32m██████▉   [0m| [06:56<03:03]Profiling:  69% |[32m██████▉   [0m| [06:56<03:03]21:14:19.601 WARNING  OSL mismatch: got 165 tokens (requested 512, diff -67.8%) (osl_mismatch_metrics.py:193)
+21:14:22.300 WARNING  OSL mismatch: got 210 tokens (requested 512, diff -59.0%) (osl_mismatch_metrics.py:193)
+21:14:22.531 WARNING  OSL mismatch: got 233 tokens (requested 512, diff -54.5%) (osl_mismatch_metrics.py:193)
+21:14:23.003 WARNING  OSL mismatch: got 168 tokens (requested 512, diff -67.2%) (osl_mismatch_metrics.py:193)
+21:14:24.840 WARNING  OSL mismatch: got 373 tokens (requested 512, diff -27.1%) (osl_mismatch_metrics.py:193)
+21:14:25.582 WARNING  OSL mismatch: got 186 tokens (requested 512, diff -63.7%) (osl_mismatch_metrics.py:193)
+Profiling:  71% |[32m███████   [0m| [07:04<02:55]Profiling:  71% |[32m███████   [0m| [07:04<02:55]21:14:27.374 WARNING  OSL mismatch: got 250 tokens (requested 512, diff -51.2%) (osl_mismatch_metrics.py:193)
+21:14:28.592 WARNING  OSL mismatch: got 180 tokens (requested 512, diff -64.8%) (osl_mismatch_metrics.py:193)
+21:14:30.916 WARNING  OSL mismatch: got 279 tokens (requested 512, diff -45.5%) (osl_mismatch_metrics.py:193)
+21:14:32.163 WARNING  OSL mismatch: got 212 tokens (requested 512, diff -58.6%) (osl_mismatch_metrics.py:193)
+Profiling:  72% |[32m███████▏  [0m| [07:10<02:49]Profiling:  72% |[32m███████▏  [0m| [07:10<02:49]21:14:32.973 WARNING  OSL mismatch: got 263 tokens (requested 512, diff -48.6%) (osl_mismatch_metrics.py:193)
+21:14:35.013 WARNING  OSL mismatch: got 208 tokens (requested 512, diff -59.4%) (osl_mismatch_metrics.py:193)
+21:14:37.245 WARNING  OSL mismatch: got 480 tokens (requested 512, diff -6.2%) (osl_mismatch_metrics.py:193)
+21:14:37.857 WARNING  OSL mismatch: got 342 tokens (requested 512, diff -33.2%) (osl_mismatch_metrics.py:193)
+Profiling:  73% |[32m███████▎  [0m| [07:16<02:43]Profiling:  73% |[32m███████▎  [0m| [07:16<02:43]21:14:39.717 WARNING  OSL mismatch: got 243 tokens (requested 512, diff -52.5%) (osl_mismatch_metrics.py:193)
+21:14:40.148 WARNING  OSL mismatch: got 167 tokens (requested 512, diff -67.4%) (osl_mismatch_metrics.py:193)
+21:14:42.304 WARNING  OSL mismatch: got 323 tokens (requested 512, diff -36.9%) (osl_mismatch_metrics.py:193)
+21:14:42.749 WARNING  OSL mismatch: got 372 tokens (requested 512, diff -27.3%) (osl_mismatch_metrics.py:193)
+21:14:43.873 WARNING  OSL mismatch: got 214 tokens (requested 512, diff -58.2%) (osl_mismatch_metrics.py:193)
+Profiling:  74% |[32m███████▎  [0m| [07:22<02:37]Profiling:  74% |[32m███████▎  [0m| [07:22<02:37]21:14:45.029 WARNING  OSL mismatch: got 462 tokens (requested 512, diff -9.8%) (osl_mismatch_metrics.py:193)
+21:14:45.680 WARNING  OSL mismatch: got 417 tokens (requested 512, diff -18.6%) (osl_mismatch_metrics.py:193)
+21:14:48.292 WARNING  OSL mismatch: got 266 tokens (requested 512, diff -48.0%) (osl_mismatch_metrics.py:193)
+21:14:49.767 WARNING  OSL mismatch: got 242 tokens (requested 512, diff -52.7%) (osl_mismatch_metrics.py:193)
+Profiling:  75% |[32m███████▍  [0m| [07:28<02:31]Profiling:  75% |[32m███████▍  [0m| [07:28<02:31]21:14:50.801 WARNING  OSL mismatch: got 424 tokens (requested 512, diff -17.2%) (osl_mismatch_metrics.py:193)
+21:14:51.277 WARNING  OSL mismatch: got 181 tokens (requested 512, diff -64.6%) (osl_mismatch_metrics.py:193)
+21:14:51.297 WARNING  OSL mismatch: got 240 tokens (requested 512, diff -53.1%) (osl_mismatch_metrics.py:193)
+21:14:51.881 WARNING  OSL mismatch: got 220 tokens (requested 512, diff -57.0%) (osl_mismatch_metrics.py:193)
+21:14:53.046 WARNING  OSL mismatch: got 150 tokens (requested 512, diff -70.7%) (osl_mismatch_metrics.py:193)
+21:14:54.125 WARNING  OSL mismatch: got 368 tokens (requested 512, diff -28.1%) (osl_mismatch_metrics.py:193)
+Profiling:  76% |[32m███████▌  [0m| [07:34<02:25]Profiling:  76% |[32m███████▌  [0m| [07:34<02:25]21:14:57.145 WARNING  OSL mismatch: got 203 tokens (requested 512, diff -60.4%) (osl_mismatch_metrics.py:193)
+21:14:57.945 WARNING  OSL mismatch: got 210 tokens (requested 512, diff -59.0%) (osl_mismatch_metrics.py:193)
+21:15:00.253 WARNING  OSL mismatch: got 235 tokens (requested 512, diff -54.1%) (osl_mismatch_metrics.py:193)
+21:15:00.547 WARNING  OSL mismatch: got 349 tokens (requested 512, diff -31.8%) (osl_mismatch_metrics.py:193)
+21:15:01.292 WARNING  OSL mismatch: got 195 tokens (requested 512, diff -61.9%) (osl_mismatch_metrics.py:193)
+21:15:01.509 WARNING  OSL mismatch: got 330 tokens (requested 512, diff -35.5%) (osl_mismatch_metrics.py:193)
+Profiling:  77% |[32m███████▋  [0m| [07:40<02:19]Profiling:  77% |[32m███████▋  [0m| [07:40<02:19]21:15:02.864 WARNING  OSL mismatch: got 184 tokens (requested 512, diff -64.1%) (osl_mismatch_metrics.py:193)
+21:15:03.189 WARNING  OSL mismatch: got 368 tokens (requested 512, diff -28.1%) (osl_mismatch_metrics.py:193)
+21:15:04.497 WARNING  OSL mismatch: got 338 tokens (requested 512, diff -34.0%) (osl_mismatch_metrics.py:193)
+21:15:06.578 WARNING  OSL mismatch: got 286 tokens (requested 512, diff -44.1%) (osl_mismatch_metrics.py:193)
+21:15:06.874 WARNING  OSL mismatch: got 181 tokens (requested 512, diff -64.6%) (osl_mismatch_metrics.py:193)
+Profiling:  78% |[32m███████▊  [0m| [07:46<02:13]Profiling:  78% |[32m███████▊  [0m| [07:46<02:13]21:15:08.404 WARNING  OSL mismatch: got 265 tokens (requested 512, diff -48.2%) (osl_mismatch_metrics.py:193)
+21:15:08.649 WARNING  OSL mismatch: got 233 tokens (requested 512, diff -54.5%) (osl_mismatch_metrics.py:193)
+21:15:10.134 WARNING  OSL mismatch: got 310 tokens (requested 512, diff -39.5%) (osl_mismatch_metrics.py:193)
+21:15:10.509 WARNING  OSL mismatch: got 250 tokens (requested 512, diff -51.2%) (osl_mismatch_metrics.py:193)
+21:15:10.574 WARNING  OSL mismatch: got 242 tokens (requested 512, diff -52.7%) (osl_mismatch_metrics.py:193)
+21:15:11.882 WARNING  OSL mismatch: got 241 tokens (requested 512, diff -52.9%) (osl_mismatch_metrics.py:193)
+21:15:12.226 WARNING  OSL mismatch: got 65 tokens (requested 512, diff -87.3%) (osl_mismatch_metrics.py:193)
+21:15:13.853 WARNING  OSL mismatch: got 176 tokens (requested 512, diff -65.6%) (osl_mismatch_metrics.py:193)
+21:15:14.351 WARNING  OSL mismatch: got 123 tokens (requested 512, diff -76.0%) (osl_mismatch_metrics.py:193)
+21:15:15.893 WARNING  OSL mismatch: got 236 tokens (requested 512, diff -53.9%) (osl_mismatch_metrics.py:193)
+Profiling:  79% |[32m███████▉  [0m| [07:54<02:05]Profiling:  79% |[32m███████▉  [0m| [07:54<02:05]21:15:17.178 WARNING  OSL mismatch: got 214 tokens (requested 512, diff -58.2%) (osl_mismatch_metrics.py:193)
+21:15:18.994 WARNING  OSL mismatch: got 405 tokens (requested 512, diff -20.9%) (osl_mismatch_metrics.py:193)
+21:15:21.170 WARNING  OSL mismatch: got 469 tokens (requested 512, diff -8.4%) (osl_mismatch_metrics.py:193)
+21:15:21.772 WARNING  OSL mismatch: got 259 tokens (requested 512, diff -49.4%) (osl_mismatch_metrics.py:193)
+21:15:22.138 WARNING  OSL mismatch: got 255 tokens (requested 512, diff -50.2%) (osl_mismatch_metrics.py:193)
+Profiling:  80% |[32m████████  [0m| [08:00<01:59]Profiling:  80% |[32m████████  [0m| [08:00<01:59]21:15:23.084 WARNING  OSL mismatch: got 357 tokens (requested 512, diff -30.3%) (osl_mismatch_metrics.py:193)
+21:15:23.272 WARNING  OSL mismatch: got 200 tokens (requested 512, diff -60.9%) (osl_mismatch_metrics.py:193)
+21:15:23.640 WARNING  OSL mismatch: got 15 tokens (requested 512, diff -97.1%) (osl_mismatch_metrics.py:193)
+21:15:23.980 WARNING  OSL mismatch: got 397 tokens (requested 512, diff -22.5%) (osl_mismatch_metrics.py:193)
+Profiling:  81% |[32m████████  [0m| [08:06<01:53]Profiling:  81% |[32m████████  [0m| [08:06<01:53]21:15:28.588 WARNING  OSL mismatch: got 321 tokens (requested 512, diff -37.3%) (osl_mismatch_metrics.py:193)
+21:15:29.040 WARNING  OSL mismatch: got 263 tokens (requested 512, diff -48.6%) (osl_mismatch_metrics.py:193)
+21:15:30.744 WARNING  OSL mismatch: got 251 tokens (requested 512, diff -51.0%) (osl_mismatch_metrics.py:193)
+21:15:31.227 WARNING  OSL mismatch: got 255 tokens (requested 512, diff -50.2%) (osl_mismatch_metrics.py:193)
+21:15:31.761 WARNING  OSL mismatch: got 260 tokens (requested 512, diff -49.2%) (osl_mismatch_metrics.py:193)
+21:15:34.100 WARNING  OSL mismatch: got 402 tokens (requested 512, diff -21.5%) (osl_mismatch_metrics.py:193)
+Profiling:  82% |[32m████████▏ [0m| [08:12<01:47]Profiling:  82% |[32m████████▏ [0m| [08:12<01:47]21:15:35.075 WARNING  OSL mismatch: got 216 tokens (requested 512, diff -57.8%) (osl_mismatch_metrics.py:193)
+21:15:35.179 WARNING  OSL mismatch: got 450 tokens (requested 512, diff -12.1%) (osl_mismatch_metrics.py:193)
+21:15:36.069 WARNING  OSL mismatch: got 234 tokens (requested 512, diff -54.3%) (osl_mismatch_metrics.py:193)
+21:15:36.722 WARNING  OSL mismatch: got 182 tokens (requested 512, diff -64.5%) (osl_mismatch_metrics.py:193)
+21:15:38.590 WARNING  OSL mismatch: got 262 tokens (requested 512, diff -48.8%) (osl_mismatch_metrics.py:193)
+21:15:38.591 WARNING  OSL mismatch: got 247 tokens (requested 512, diff -51.8%) (osl_mismatch_metrics.py:193)
+21:15:39.171 WARNING  OSL mismatch: got 167 tokens (requested 512, diff -67.4%) (osl_mismatch_metrics.py:193)
+21:15:40.532 WARNING  OSL mismatch: got 177 tokens (requested 512, diff -65.4%) (osl_mismatch_metrics.py:193)
+21:15:41.280 WARNING  OSL mismatch: got 150 tokens (requested 512, diff -70.7%) (osl_mismatch_metrics.py:193)
+Profiling:  83% |[32m████████▎ [0m| [08:20<01:39]Profiling:  83% |[32m████████▎ [0m| [08:20<01:39]21:15:43.208 WARNING  OSL mismatch: got 133 tokens (requested 512, diff -74.0%) (osl_mismatch_metrics.py:193)
+21:15:43.400 WARNING  OSL mismatch: got 389 tokens (requested 512, diff -24.0%) (osl_mismatch_metrics.py:193)
+21:15:44.346 WARNING  OSL mismatch: got 308 tokens (requested 512, diff -39.8%) (osl_mismatch_metrics.py:193)
+21:15:46.418 WARNING  OSL mismatch: got 260 tokens (requested 512, diff -49.2%) (osl_mismatch_metrics.py:193)
+Profiling:  84% |[32m████████▍ [0m| [08:26<01:33]Profiling:  84% |[32m████████▍ [0m| [08:26<01:33]21:15:48.427 WARNING  OSL mismatch: got 174 tokens (requested 512, diff -66.0%) (osl_mismatch_metrics.py:193)
+21:15:48.619 WARNING  OSL mismatch: got 142 tokens (requested 512, diff -72.3%) (osl_mismatch_metrics.py:193)
+21:15:49.019 WARNING  OSL mismatch: got 347 tokens (requested 512, diff -32.2%) (osl_mismatch_metrics.py:193)
+21:15:49.049 WARNING  OSL mismatch: got 434 tokens (requested 512, diff -15.2%) (osl_mismatch_metrics.py:193)
+21:15:50.542 WARNING  OSL mismatch: got 238 tokens (requested 512, diff -53.5%) (osl_mismatch_metrics.py:193)
+21:15:52.455 WARNING  OSL mismatch: got 399 tokens (requested 512, diff -22.1%) (osl_mismatch_metrics.py:193)
+21:15:53.224 WARNING  OSL mismatch: got 158 tokens (requested 512, diff -69.1%) (osl_mismatch_metrics.py:193)
+Profiling:  85% |[32m████████▌ [0m| [08:32<01:27]Profiling:  85% |[32m████████▌ [0m| [08:32<01:27]21:15:55.251 WARNING  OSL mismatch: got 295 tokens (requested 512, diff -42.4%) (osl_mismatch_metrics.py:193)
+21:15:56.679 WARNING  OSL mismatch: got 256 tokens (requested 512, diff -50.0%) (osl_mismatch_metrics.py:193)
+21:15:58.439 WARNING  OSL mismatch: got 200 tokens (requested 512, diff -60.9%) (osl_mismatch_metrics.py:193)
+21:15:58.572 WARNING  OSL mismatch: got 319 tokens (requested 512, diff -37.7%) (osl_mismatch_metrics.py:193)
+Profiling:  86% |[32m████████▋ [0m| [08:38<01:21]Profiling:  86% |[32m████████▋ [0m| [08:38<01:21]21:16:01.094 WARNING  OSL mismatch: got 264 tokens (requested 512, diff -48.4%) (osl_mismatch_metrics.py:193)
+21:16:03.204 WARNING  OSL mismatch: got 225 tokens (requested 512, diff -56.1%) (osl_mismatch_metrics.py:193)
+21:16:04.199 WARNING  OSL mismatch: got 300 tokens (requested 512, diff -41.4%) (osl_mismatch_metrics.py:193)
+21:16:05.202 WARNING  OSL mismatch: got 222 tokens (requested 512, diff -56.6%) (osl_mismatch_metrics.py:193)
+21:16:05.680 WARNING  OSL mismatch: got 242 tokens (requested 512, diff -52.7%) (osl_mismatch_metrics.py:193)
+Profiling:  88% |[32m████████▊ [0m| [08:46<01:13]Profiling:  88% |[32m████████▊ [0m| [08:46<01:13]21:16:08.731 WARNING  OSL mismatch: got 117 tokens (requested 512, diff -77.1%) (osl_mismatch_metrics.py:193)
+21:16:09.501 WARNING  OSL mismatch: got 190 tokens (requested 512, diff -62.9%) (osl_mismatch_metrics.py:193)
+21:16:11.897 WARNING  OSL mismatch: got 291 tokens (requested 512, diff -43.2%) (osl_mismatch_metrics.py:193)
+21:16:12.727 WARNING  OSL mismatch: got 236 tokens (requested 512, diff -53.9%) (osl_mismatch_metrics.py:193)
+21:16:13.300 WARNING  OSL mismatch: got 410 tokens (requested 512, diff -19.9%) (osl_mismatch_metrics.py:193)
+21:16:13.357 WARNING  OSL mismatch: got 307 tokens (requested 512, diff -40.0%) (osl_mismatch_metrics.py:193)
+21:16:13.631 WARNING  OSL mismatch: got 264 tokens (requested 512, diff -48.4%) (osl_mismatch_metrics.py:193)
+21:16:14.516 WARNING  OSL mismatch: got 165 tokens (requested 512, diff -67.8%) (osl_mismatch_metrics.py:193)
+21:16:16.041 WARNING  OSL mismatch: got 243 tokens (requested 512, diff -52.5%) (osl_mismatch_metrics.py:193)
+Profiling:  89% |[32m████████▉ [0m| [08:54<01:05]Profiling:  89% |[32m████████▉ [0m| [08:54<01:05]21:16:17.783 WARNING  OSL mismatch: got 167 tokens (requested 512, diff -67.4%) (osl_mismatch_metrics.py:193)
+21:16:18.671 WARNING  OSL mismatch: got 225 tokens (requested 512, diff -56.1%) (osl_mismatch_metrics.py:193)
+21:16:19.242 WARNING  OSL mismatch: got 187 tokens (requested 512, diff -63.5%) (osl_mismatch_metrics.py:193)
+21:16:19.299 WARNING  OSL mismatch: got 107 tokens (requested 512, diff -79.1%) (osl_mismatch_metrics.py:193)
+21:16:20.365 WARNING  OSL mismatch: got 299 tokens (requested 512, diff -41.6%) (osl_mismatch_metrics.py:193)
+21:16:21.873 WARNING  OSL mismatch: got 281 tokens (requested 512, diff -45.1%) (osl_mismatch_metrics.py:193)
+Profiling:  90% |[32m█████████ [0m| [09:00<00:59]Profiling:  90% |[32m█████████ [0m| [09:00<00:59]21:16:23.870 WARNING  OSL mismatch: got 349 tokens (requested 512, diff -31.8%) (osl_mismatch_metrics.py:193)
+21:16:23.924 WARNING  OSL mismatch: got 311 tokens (requested 512, diff -39.3%) (osl_mismatch_metrics.py:193)
+21:16:24.879 WARNING  OSL mismatch: got 230 tokens (requested 512, diff -55.1%) (osl_mismatch_metrics.py:193)
+21:16:25.741 WARNING  OSL mismatch: got 173 tokens (requested 512, diff -66.2%) (osl_mismatch_metrics.py:193)
+21:16:26.630 WARNING  OSL mismatch: got 238 tokens (requested 512, diff -53.5%) (osl_mismatch_metrics.py:193)
+21:16:27.285 WARNING  OSL mismatch: got 257 tokens (requested 512, diff -49.8%) (osl_mismatch_metrics.py:193)
+Profiling:  91% |[32m█████████ [0m| [09:06<00:53]Profiling:  91% |[32m█████████ [0m| [09:06<00:53]21:16:32.980 WARNING  OSL mismatch: got 296 tokens (requested 512, diff -42.2%) (osl_mismatch_metrics.py:193)
+21:16:33.355 WARNING  OSL mismatch: got 200 tokens (requested 512, diff -60.9%) (osl_mismatch_metrics.py:193)
+21:16:33.538 WARNING  OSL mismatch: got 315 tokens (requested 512, diff -38.5%) (osl_mismatch_metrics.py:193)
+Profiling:  92% |[32m█████████▏[0m| [09:12<00:47]Profiling:  92% |[32m█████████▏[0m| [09:12<00:47]21:16:37.659 WARNING  OSL mismatch: got 151 tokens (requested 512, diff -70.5%) (osl_mismatch_metrics.py:193)
+21:16:38.393 WARNING  OSL mismatch: got 163 tokens (requested 512, diff -68.2%) (osl_mismatch_metrics.py:193)
+21:16:39.757 WARNING  OSL mismatch: got 461 tokens (requested 512, diff -10.0%) (osl_mismatch_metrics.py:193)
+21:16:41.045 WARNING  OSL mismatch: got 474 tokens (requested 512, diff -7.4%) (osl_mismatch_metrics.py:193)
+Profiling:  93% |[32m█████████▎[0m| [09:20<00:39]Profiling:  93% |[32m█████████▎[0m| [09:20<00:39]21:16:42.998 WARNING  OSL mismatch: got 285 tokens (requested 512, diff -44.3%) (osl_mismatch_metrics.py:193)
+21:16:46.884 WARNING  OSL mismatch: got 212 tokens (requested 512, diff -58.6%) (osl_mismatch_metrics.py:193)
+21:16:47.234 WARNING  OSL mismatch: got 203 tokens (requested 512, diff -60.4%) (osl_mismatch_metrics.py:193)
+21:16:47.244 WARNING  OSL mismatch: got 451 tokens (requested 512, diff -11.9%) (osl_mismatch_metrics.py:193)
+21:16:47.621 WARNING  OSL mismatch: got 255 tokens (requested 512, diff -50.2%) (osl_mismatch_metrics.py:193)
+Profiling:  94% |[32m█████████▍[0m| [09:26<00:33]Profiling:  94% |[32m█████████▍[0m| [09:26<00:33]21:16:48.539 WARNING  OSL mismatch: got 331 tokens (requested 512, diff -35.4%) (osl_mismatch_metrics.py:193)
+21:16:48.825 WARNING  OSL mismatch: got 364 tokens (requested 512, diff -28.9%) (osl_mismatch_metrics.py:193)
+21:16:51.344 WARNING  OSL mismatch: got 455 tokens (requested 512, diff -11.1%) (osl_mismatch_metrics.py:193)
+21:16:52.344 WARNING  OSL mismatch: got 175 tokens (requested 512, diff -65.8%) (osl_mismatch_metrics.py:193)
+21:16:53.371 WARNING  OSL mismatch: got 339 tokens (requested 512, diff -33.8%) (osl_mismatch_metrics.py:193)
+21:16:55.466 WARNING  OSL mismatch: got 268 tokens (requested 512, diff -47.7%) (osl_mismatch_metrics.py:193)
+21:16:56.055 WARNING  OSL mismatch: got 276 tokens (requested 512, diff -46.1%) (osl_mismatch_metrics.py:193)
+21:16:56.235 WARNING  OSL mismatch: got 158 tokens (requested 512, diff -69.1%) (osl_mismatch_metrics.py:193)
+Profiling:  96% |[32m█████████▌[0m| [09:34<00:25]Profiling:  96% |[32m█████████▌[0m| [09:34<00:25]21:16:56.913 WARNING  OSL mismatch: got 19 tokens (requested 512, diff -96.3%) (osl_mismatch_metrics.py:193)
+21:16:57.665 WARNING  OSL mismatch: got 297 tokens (requested 512, diff -42.0%) (osl_mismatch_metrics.py:193)
+21:16:58.366 WARNING  OSL mismatch: got 311 tokens (requested 512, diff -39.3%) (osl_mismatch_metrics.py:193)
+21:16:59.221 WARNING  OSL mismatch: got 389 tokens (requested 512, diff -24.0%) (osl_mismatch_metrics.py:193)
+21:16:59.974 WARNING  OSL mismatch: got 213 tokens (requested 512, diff -58.4%) (osl_mismatch_metrics.py:193)
+Profiling:  97% |[32m█████████▋[0m| [09:40<00:19]Profiling:  97% |[32m█████████▋[0m| [09:40<00:19]21:17:03.407 WARNING  OSL mismatch: got 362 tokens (requested 512, diff -29.3%) (osl_mismatch_metrics.py:193)
+21:17:04.507 WARNING  OSL mismatch: got 248 tokens (requested 512, diff -51.6%) (osl_mismatch_metrics.py:193)
+21:17:07.215 WARNING  OSL mismatch: got 383 tokens (requested 512, diff -25.2%) (osl_mismatch_metrics.py:193)
+Profiling:  98% |[32m█████████▊[0m| [09:46<00:13]Profiling:  98% |[32m█████████▊[0m| [09:46<00:13]21:17:08.512 WARNING  OSL mismatch: got 281 tokens (requested 512, diff -45.1%) (osl_mismatch_metrics.py:193)
+21:17:08.700 WARNING  OSL mismatch: got 413 tokens (requested 512, diff -19.3%) (osl_mismatch_metrics.py:193)
+21:17:09.347 WARNING  OSL mismatch: got 156 tokens (requested 512, diff -69.5%) (osl_mismatch_metrics.py:193)
+21:17:09.669 WARNING  OSL mismatch: got 393 tokens (requested 512, diff -23.2%) (osl_mismatch_metrics.py:193)
+21:17:11.244 WARNING  OSL mismatch: got 255 tokens (requested 512, diff -50.2%) (osl_mismatch_metrics.py:193)
+21:17:13.419 WARNING  OSL mismatch: got 202 tokens (requested 512, diff -60.5%) (osl_mismatch_metrics.py:193)
+Profiling:  99% |[32m█████████▊[0m| [09:52<00:07]Profiling:  99% |[32m█████████▊[0m| [09:52<00:07]21:17:16.610 WARNING  OSL mismatch: got 176 tokens (requested 512, diff -65.6%) (osl_mismatch_metrics.py:193)
+21:17:17.985 WARNING  OSL mismatch: got 285 tokens (requested 512, diff -44.3%) (osl_mismatch_metrics.py:193)
+21:17:18.754 WARNING  OSL mismatch: got 174 tokens (requested 512, diff -66.0%) (osl_mismatch_metrics.py:193)
+21:17:18.782 WARNING  OSL mismatch: got 337 tokens (requested 512, diff -34.2%) (osl_mismatch_metrics.py:193)
+21:17:20.154 WARNING  OSL mismatch: got 205 tokens (requested 512, diff -60.0%) (osl_mismatch_metrics.py:193)
+21:17:20.155 WARNING  OSL mismatch: got 377 tokens (requested 512, diff -26.4%) (osl_mismatch_metrics.py:193)
+Profiling: 100% |[32m█████████▉[0m| [09:58<00:01]Profiling: 100% |[32m█████████▉[0m| [09:58<00:01]21:17:22.236 INFO     Timeout of 599.999645291s elapsed for event 'profiling phase sending' (runner.py:1526)
+21:17:22.237 NOTICE   Phase profiling (profiling) sending complete | sent=577, completed=569, in_flight=8 | sessions: sent=577, completed=569 | timeout_triggered=True (runner.py:1231)
+21:17:22.237 INFO     Waiting for event 'profiling phase credits returned' with timeout of infs (runner.py:1538)
+21:17:22.237 INFO     Sent 577 requests. Waiting for all to complete... (records_manager.py:1667)
+Profiling Grace Period: 0/577 |[35m          [0m|   0% [00:00<?]Profiling Grace Period: 569/577 |[35m█████████▊[0m|  99% [00:00<00:00]21:17:22.432 WARNING  OSL mismatch: got 422 tokens (requested 512, diff -17.6%) (osl_mismatch_metrics.py:193)
+21:17:22.979 WARNING  OSL mismatch: got 209 tokens (requested 512, diff -59.2%) (osl_mismatch_metrics.py:193)
+21:17:25.244 WARNING  OSL mismatch: got 225 tokens (requested 512, diff -56.1%) (osl_mismatch_metrics.py:193)
+21:17:25.704 WARNING  OSL mismatch: got 199 tokens (requested 512, diff -61.1%) (osl_mismatch_metrics.py:193)
+21:17:26.087 WARNING  OSL mismatch: got 215 tokens (requested 512, diff -58.0%) (osl_mismatch_metrics.py:193)
+21:17:26.088 WARNING  OSL mismatch: got 261 tokens (requested 512, diff -49.0%) (osl_mismatch_metrics.py:193)
+Profiling Grace Period: 575/577 |[35m█████████▉[0m| 100% [00:04<00:00]Profiling Grace Period: 575/577 |[35m█████████▉[0m| 100% [00:04<00:00]21:17:26.325 WARNING  OSL mismatch: got 296 tokens (requested 512, diff -42.2%) (osl_mismatch_metrics.py:193)
+21:17:28.788 NOTICE   Phase profiling (profiling) complete | completed=577, cancelled=0, errors=0 | sessions: completed=577, cancelled=0 | elapsed=606.77s (runner.py:1357)
+21:17:28.788 NOTICE   All credits completed (phase_orchestrator.py:375)
+21:17:28.789 INFO     Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1796954842022895358, sent_end_ns=1796955442236967595, requests_end_ns=1796955448788525562, baseline_start_ns=1796954842022823131, baseline_end_ns=1796955448788540377, total_expected_requests=None, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=577, final_requests_cancelled=0, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=True, grace_period_timeout_triggered=False, was_cancelled=False, sessions_ended_on_truncation=0, turns_skipped_on_truncation=0, records_end_ns=None, success_records=576, error_records=0) (records_manager.py:1696)
+21:17:28.789 NOTICE   All requests have completed, please wait for the results to be processed (currently 576 of 577 records processed)... (records_manager.py:1707)
+21:17:28.789 INFO     All credits complete, please wait for the results to be processed... (records_manager.py:1752)
+21:17:28.789 INFO     Received credits complete from 'timing_manager' (system_controller.py:901)
+21:17:28.789 INFO     System state: profiling -> processing (system_controller.py:772)
+Processing Records: 0/577 |[34m          [0m|   0% [00:00<?]21:17:28.793 INFO     Processed 577 valid requests and 0 errors (577 total). (records_manager.py:1431)
+21:17:28.793 INFO     Received all records, processing now... (records_manager.py:1437)
+Processing Records: 577/577 |[34m██████████[0m| 100% [00:00<00:00]21:17:28.794 INFO     GPU Telemetry: Profiling complete, capturing final metrics... (manager.py:454)
+21:17:28.797 INFO     Waiting 2.0s for server metrics flush period (profiling complete)... (manager.py:802)
+21:17:30.788 INFO     Server Metrics: Profiling complete, capturing final metrics... (manager.py:828)
+21:17:31.750 INFO     Processing records results... (records_manager.py:2746)
+21:17:31.752 INFO     Waiting for result domains: profile, telemetry (system_controller.py:1913)
+21:17:31.859 INFO     Waiting for result domains: telemetry (system_controller.py:1913)
+21:17:31.860 INFO     _finalize_and_process_results completed (records_manager.py:1586)
+21:17:31.860 INFO     System state: processing -> stopping (system_controller.py:772)
+21:17:31.861 INFO     All results received, initiating shutdown (system_controller.py:1908)
+21:17:31.861 INFO     System state: stopping -> shutdown (system_controller.py:772)
+21:17:32.463 INFO     Exporting all records (exporter_manager.py:97)
+21:17:32.533 INFO     Exporting console data (exporter_manager.py:527)
+
+
+                                          NVIDIA AIPerf | LLM Metrics: Effective                                           
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓
+┃                                    Metric ┃      avg ┃    min ┃       max ┃       p99 ┃       p90 ┃      p50 ┃      std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━┩
+│          Effective Concurrency (requests) │     7.95 │   0.00 │      8.00 │      8.00 │      8.00 │     8.00 │     0.52 │
+│  Effective Decode Throughput (tokens/sec) │   265.91 │   0.00 │  3,302.87 │    340.01 │    316.32 │   273.26 │    44.85 │
+│ Effective Prefill Throughput (tokens/sec) │   120.77 │   0.00 │  5,706.14 │  1,325.72 │      0.00 │     0.00 │   376.25 │
+│   Effective Decode Concurrency (requests) │     7.84 │   0.00 │      8.00 │      8.00 │      8.00 │     8.00 │     0.62 │
+│  Effective Prefill Concurrency (requests) │     0.11 │   0.00 │      8.00 │      1.00 │      0.00 │     0.00 │     0.35 │
+│   Effective Total Throughput (tokens/sec) │   386.68 │   0.00 │  5,706.14 │  1,597.14 │    317.90 │   267.43 │   366.06 │
+│      Effective Decode Throughput Per User │    33.83 │   0.00 │    412.86 │     43.24 │     40.19 │    34.25 │     4.93 │
+│                         (tokens/sec/user) │          │        │           │           │           │          │          │
+│     Effective Prefill Throughput Per User │   114.65 │   0.00 │  1,648.45 │  1,295.92 │      0.00 │     0.00 │   350.56 │
+│                         (tokens/sec/user) │          │        │           │           │           │          │          │
+│                 Tokens In Flight (tokens) │ 2,267.18 │   0.00 │  3,364.00 │  3,109.00 │  2,720.00 │ 2,255.00 │   354.22 │
+│         Effective Latency (CO-aware) (ms) │ 8,361.68 │ 519.38 │ 15,678.83 │ 15,575.85 │ 13,229.78 │ 7,655.53 │ 3,112.23 │
+└───────────────────────────────────────────┴──────────┴────────┴───────────┴───────────┴───────────┴──────────┴──────────┘
+                                        NVIDIA AIPerf | LLM Metrics: Active                                        
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓
+┃                                 Metric ┃      avg ┃    min ┃      max ┃      p99 ┃      p90 ┃      p50 ┃    std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━┩
+│  Active Decode Throughput (tokens/sec) │   266.03 │   0.00 │ 3,302.87 │   340.01 │   316.35 │   273.26 │  44.51 │
+│ Active Prefill Throughput (tokens/sec) │ 1,235.90 │ 463.51 │ 5,706.14 │ 2,278.40 │ 1,327.93 │ 1,210.86 │ 265.59 │
+│      Active Decode Throughput Per User │    33.84 │   0.00 │   412.86 │    43.24 │    40.19 │    34.25 │   4.88 │
+│                      (tokens/sec/user) │          │        │          │          │          │          │        │
+│     Active Prefill Throughput Per User │ 1,173.27 │ 463.51 │ 1,648.45 │ 1,389.13 │ 1,297.35 │ 1,192.86 │ 124.71 │
+│                      (tokens/sec/user) │          │        │          │          │          │          │        │
+│   Active Total Throughput (tokens/sec) │   386.82 │  36.62 │ 5,706.14 │ 1,597.14 │   317.90 │   267.43 │ 366.05 │
+└────────────────────────────────────────┴──────────┴────────┴──────────┴──────────┴──────────┴──────────┴────────┘
+                                     NVIDIA AIPerf | LLM Metrics: Usage                                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃                                 Metric ┃        avg ┃    min ┃    max ┃    p99 ┃    p90 ┃    p50 ┃    std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│           Usage Prompt Tokens (tokens) │     162.15 │ 162.00 │ 164.00 │ 163.24 │ 163.00 │ 162.00 │   0.39 │
+│       Usage Completion Tokens (tokens) │     281.59 │  16.00 │ 512.00 │ 512.00 │ 455.40 │ 259.00 │ 104.38 │
+│            Usage Total Tokens (tokens) │     443.74 │ 178.00 │ 676.00 │ 674.00 │ 617.40 │ 421.00 │ 104.40 │
+│     Total Usage Prompt Tokens (tokens) │  93,562.00 │    N/A │    N/A │    N/A │    N/A │    N/A │    N/A │
+│ Total Usage Completion Tokens (tokens) │ 162,477.00 │    N/A │    N/A │    N/A │    N/A │    N/A │    N/A │
+│      Total Usage Total Tokens (tokens) │ 256,039.00 │    N/A │    N/A │    N/A │    N/A │    N/A │    N/A │
+└────────────────────────────────────────┴────────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+                                                  NVIDIA AIPerf | LLM Metrics                                                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓
+┃                                         Metric ┃      avg ┃    min ┃       max ┃       p99 ┃       p90 ┃      p50 ┃      std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━┩
+│                       Time to First Token (ms) │   110.89 │  51.71 │    274.02 │    272.91 │    124.72 │   105.75 │    22.62 │
+│                      Time to Second Token (ms) │    29.74 │  10.32 │    221.93 │     53.19 │     32.49 │    29.40 │     9.31 │
+│                Time to First Output Token (ms) │   110.89 │  51.71 │    274.02 │    272.91 │    124.72 │   105.75 │    22.62 │
+│                           Request Latency (ms) │ 8,332.04 │ 483.57 │ 15,672.94 │ 15,563.28 │ 13,194.17 │ 7,626.24 │ 3,115.73 │
+│                           Decode Duration (ms) │ 8,221.15 │ 377.08 │ 15,557.75 │ 15,448.85 │ 13,089.19 │ 7,509.84 │ 3,115.91 │
+│                      Full Decode Duration (ms) │ 8,249.48 │ 412.41 │ 15,558.14 │ 15,451.88 │ 13,124.29 │ 7,528.70 │ 3,112.37 │
+│                       Inter Token Latency (ms) │    29.38 │  24.67 │     30.84 │     30.58 │     30.37 │    29.85 │     1.52 │
+│              Full-Response Inter Token Latency │    29.51 │  24.88 │     32.72 │     30.76 │     30.50 │    29.99 │     1.53 │
+│                                           (ms) │          │        │           │           │           │          │          │
+│               Output Token Throughput Per User │    34.14 │  32.42 │     40.54 │     40.08 │     39.09 │    33.51 │     2.00 │
+│                              (tokens/sec/user) │          │        │           │           │           │          │          │
+│  E2E Output Token Throughput (tokens/sec/user) │    33.73 │  28.44 │     39.86 │     39.55 │     38.22 │    33.12 │     1.95 │
+│ Full-Response Output Token Throughput Per User │    33.99 │  30.56 │     40.20 │     39.92 │     38.93 │    33.35 │     1.99 │
+│                              (tokens/sec/user) │          │        │           │           │           │          │          │
+│                Output Sequence Length (tokens) │   280.63 │  15.00 │    513.00 │    512.00 │    454.40 │   258.00 │   104.51 │
+│                 Input Sequence Length (tokens) │   127.00 │ 127.00 │    127.00 │    127.00 │    127.00 │   127.00 │     0.00 │
+│           Output Token Throughput (tokens/sec) │   266.87 │    N/A │       N/A │       N/A │       N/A │      N/A │      N/A │
+│            Input Token Throughput (tokens/sec) │   120.77 │    N/A │       N/A │       N/A │       N/A │      N/A │      N/A │
+│              Request Throughput (requests/sec) │     0.95 │    N/A │       N/A │       N/A │       N/A │      N/A │      N/A │
+│           Completed Requests (Success + Error) │   577.00 │    N/A │       N/A │       N/A │       N/A │      N/A │      N/A │
+│                                     (requests) │          │        │           │           │           │          │          │
+│                         Request Error Rate (%) │     0.00 │    N/A │       N/A │       N/A │       N/A │      N/A │      N/A │
+│                       Request Count (requests) │   577.00 │    N/A │       N/A │       N/A │       N/A │      N/A │      N/A │
+└────────────────────────────────────────────────┴──────────┴────────┴───────────┴───────────┴───────────┴──────────┴──────────┘
+
+Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses 
+prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang 
+--enable-cache-report (TRT-LLM reports it by default).
+
+
+╭──────────────────────────────────────────── GPU Telemetry Platform ─────────────────────────────────────────────╮
+│  Platform: nvidia                                                                                               │
+│  Metric semantics are platform-specific; cross-platform comparisons require workload and collector validation.  │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+              GPU Power Efficiency (NVIDIA)              
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃                                Metric ┃           avg ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│            Energy Delay Product (J*s) │    193,081.08 │
+│ Performance per Watt (requests/sec/W) │          0.00 │
+│     Output Tokens per Second per Watt │          0.01 │
+│                        (tokens/sec/W) │               │
+│                 Average GPU Power (W) │     22,036.52 │
+│                  Total GPU Energy (J) │ 13,371,004.97 │
+│                   Total GPU Power (W) │         98.87 │
+│     Energy per Total Token (mJ/token) │     56,848.54 │
+│    Energy per Output Token (mJ/token) │     82,575.30 │
+│   Energy per Request (joules/request) │     23,173.32 │
+│    Output Tokens per Joule (tokens/J) │          0.01 │
+│         Energy per User (joules/user) │  1,671,375.62 │
+└───────────────────────────────────────┴───────────────┘
+
+Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses 
+prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang 
+--enable-cache-report (TRT-LLM reports it by default).
+
+
+                                 AIPerf | GPU Telemetry Summary                                  
+                                 1/1 telemetry sources reachable                                 
+                                          • localhost ✔                                          
+                                                                                                 
+                     localhost | GPU 0 | NVIDIA GeForce RTX 5090 Laptop GPU                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━┓
+┃                         Metric ┃      avg ┃   min ┃    max ┃    p99 ┃    p90 ┃    p50 ┃   std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━┩
+│     NVIDIA GPU Power Usage (W) │    98.90 │ 16.21 │ 164.19 │ 121.49 │ 113.05 │  95.96 │ 11.49 │
+│ NVIDIA Energy Consumption (MJ) │    13.37 │   N/A │    N/A │    N/A │    N/A │    N/A │   N/A │
+│     NVIDIA GPU Utilization (%) │    99.90 │  0.00 │ 100.00 │ 100.00 │ 100.00 │ 100.00 │  2.41 │
+│  NVIDIA Memory Utilization (%) │    92.06 │  0.00 │  95.00 │  95.00 │  95.00 │  93.00 │  4.67 │
+│    NVIDIA GPU Memory Used (GB) │    20.82 │ 20.68 │  20.82 │  20.82 │  20.82 │  20.82 │  0.00 │
+│    NVIDIA GPU Temperature (°C) │    61.53 │ 42.00 │  67.00 │  66.00 │  65.00 │  62.00 │  3.61 │
+│      NVIDIA SM Utilization (%) │    98.26 │ 47.00 │  99.00 │  99.00 │  99.00 │  99.00 │  4.02 │
+│ NVIDIA Decoder Utilization (%) │     0.00 │  0.00 │   0.00 │   0.00 │   0.00 │   0.00 │  0.00 │
+│ NVIDIA Encoder Utilization (%) │     0.00 │  0.00 │   0.00 │   0.00 │   0.00 │   0.00 │  0.00 │
+│    NVIDIA JPEG Utilization (%) │     0.00 │  0.00 │   0.00 │   0.00 │   0.00 │   0.00 │  0.00 │
+│    NVIDIA Power Violation (us) │ 9.55e+07 │   N/A │    N/A │    N/A │    N/A │    N/A │   N/A │
+└────────────────────────────────┴──────────┴───────┴────────┴────────┴────────┴────────┴───────┘
+
+╭──────────────────────────────────── Token Count Discrepancy Warning ─────────────────────────────────────╮
+│  577 of 577 requests (100.0%) show a difference exceeding 10% between:                                   │
+│    - API-reported usage tokens (from 'usage' field)                                                      │
+│    - Client-computed token counts (from tokenization)                                                    │
+│                                                                                                          │
+│  Possible Causes:                                                                                        │
+│    - Different tokenization methods (API vs client)                                                      │
+│    - API special tokens or preprocessing                                                                 │
+│                                                                                                          │
+│  Investigation Steps:                                                                                    │
+│    1. Review profile_export.jsonl for per-request usage_*_diff_pct values                                │
+│    2. Verify client tokenizer matches the model's tokenizer                                              │
+│    3. Use server token counts: --use-server-token-count (disables client tokenization and diff metrics)  │
+│    4. Adjust threshold: AIPERF_METRICS_USAGE_PCT_DIFF_THRESHOLD=10                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────────── Output Sequence Length Mismatch Warning ───────────────────────────────╮
+│  534 of 577 requests (92.5%) have output length differing from requested by more than the threshold.  │
+│  Threshold (tokens): min(requested x 5%, 50)                                                          │
+│  Average mismatch: -45.2%                                                                             │
+│                                                                                                       │
+│  Why: Server hit EOS token before reaching requested output length.                                   │
+│                                                                                                       │
+│  Fix Options:                                                                                         │
+│    - --extra-inputs ignore_eos:true - Generate until max_tokens (vLLM, TensorRT-LLM)                  │
+│    - --extra-inputs min_tokens:<N> - Set minimum output length (vLLM, TensorRT-LLM, SGLang)           │
+│    - --use-server-token-count - Use server-reported token counts if tokenizer mismatch suspected      │
+│                                                                                                       │
+│  Diagnostics:                                                                                         │
+│    - Review profile_export.jsonl -> osl_mismatch_diff_pct for per-request values                      │
+│    - Adjust: AIPERF_METRICS_OSL_MISMATCH_PCT_THRESHOLD=5                                              │
+│    - Adjust: AIPERF_METRICS_OSL_MISMATCH_MAX_TOKEN_THRESHOLD=50                                       │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+CLI Command: aiperf profile --model 'meta-llama/Llama-3.1-8B-Instruct' --url 'http://127.0.0.1:8000'
+--artifact-dir 'runs/20261211T020644Z_e0_cpu_coupling_r1/aiperf' --random-seed 801 --ui-type 
+'simple' --gpu-telemetry 'pynvml' --endpoint-type 'chat' --streaming --concurrency 8 
+--synthetic-input-tokens-mean 128 --output-tokens-mean 512 --benchmark-duration 600 
+--benchmark-grace-period 'inf' --request-timeout-seconds 300 --export-level 'records'
+Benchmark Duration: 606.55 sec
+CSV Export: 
+/home/sayed/projects/Neuroserve/runs/20261211T020644Z_e0_cpu_coupling_r1/aiperf/profile_export_aiper
+f.csv
+JSON Export: 
+/home/sayed/projects/Neuroserve/runs/20261211T020644Z_e0_cpu_coupling_r1/aiperf/profile_export_aiper
+f.json
+Server Metrics CSV Export: 
+/home/sayed/projects/Neuroserve/runs/20261211T020644Z_e0_cpu_coupling_r1/aiperf/server_metrics_expor
+t.csv
+Server Metrics JSON Export: 
+/home/sayed/projects/Neuroserve/runs/20261211T020644Z_e0_cpu_coupling_r1/aiperf/server_metrics_expor
+t.json
+Log File: 
+/home/sayed/projects/Neuroserve/runs/20261211T020644Z_e0_cpu_coupling_r1/aiperf/logs/aiperf.log
+

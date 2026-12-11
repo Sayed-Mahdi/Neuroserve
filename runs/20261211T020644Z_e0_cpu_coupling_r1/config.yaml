@@ -1,0 +1,19 @@
+# E0-aux: does CPU load change GPU capacity? (LOG L019)
+# Constant serving work (decode, concurrency 8) for 10 min, and a CPU-only busy
+# load on all cores, ON for 60 s every 120 s from t = 60 s (no GPU work in the
+# disturbance). If the laptop shares a CPU/GPU power budget, the enforced GPU
+# limit, the memory-clock state and the step time should change with the CPU load.
+# Analyse: capdrift-e0 <run> --reference <calibration run>   (see disturbance_effect)
+name: e0_cpu_coupling
+conditions: {power_source: "ac", power_mode: "balanced", ambient_note: "desk ~22C"}
+model: {name: "meta-llama/Llama-3.1-8B-Instruct"}
+seed_base: 800
+vllm:
+  args: [--max-model-len, 8192, --gpu-memory-utilization, 0.80, --max-num-seqs, 128]
+telemetry: {interval_ms: 50}
+disturbance: {mode: periodic, kind: cpu, workers: 0, duration_s: 660, period_s: 120, on_s: 60, offset_s: 60}
+aiperf:
+  args: [--endpoint-type, chat, --streaming, --concurrency, 8,
+         --synthetic-input-tokens-mean, 128, --output-tokens-mean, 512,
+         --benchmark-duration, 600, --benchmark-grace-period, inf, --request-timeout-seconds, 300,
+         --export-level, records]

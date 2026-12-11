@@ -1,0 +1,250 @@
+{
+  "name": "e0_cpu_coupling",
+  "repeat": 1,
+  "config_path": "configs/e0/08_cpu_coupling.yaml",
+  "variables": {
+    "MODEL": "meta-llama/Llama-3.1-8B-Instruct",
+    "POWER_SOURCE": "ac",
+    "POWER_MODE": "balanced",
+    "AMBIENT": "desk ~22C"
+  },
+  "conditions": {
+    "power_source": "ac",
+    "power_mode": "balanced",
+    "ambient_note": "desk ~22C"
+  },
+  "env": {
+    "git_sha": "309b5f4cd50623cf5c436c986714310d95ccabbf",
+    "git_dirty": true,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "kernel": "Linux version 6.18.33.2-microsoft-standard-WSL2 (root@f1bbfb02316b) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "vllm_version": "0.35.0",
+    "torch_version": "2.14.0",
+    "pandas_version": "3.1.2",
+    "nvidia-ml-py_version": "13.615.71",
+    "vllm_bin": "/home/sayed/projects/Neuroserve/.venv/bin/vllm",
+    "aiperf_bin": "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+    "aiperf_version": "0.14.0"
+  },
+  "host_state": {
+    "snapshots": [
+      {
+        "available": true,
+        "t_wall": 1796954804.0717726,
+        "query_s": 0.78,
+        "power_line_status": "Online",
+        "battery_charge_status": "High",
+        "battery_percent": 100,
+        "overlay_ac": "00000000-0000-0000-0000-000000000000",
+        "overlay_dc": null,
+        "overlay_effective": "00000000-0000-0000-0000-000000000000",
+        "overlay_actual": "00000000-0000-0000-0000-000000000000",
+        "active_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+        "static": {
+          "manufacturer": "Alienware",
+          "model": "Alienware 18 Area-51 AA18250",
+          "video_controllers": [
+            "NVIDIA GeForce RTX 5090 Laptop GPU | driver 32.0.16.1088",
+            "Intel(R) Graphics | driver 32.0.101.8991"
+          ],
+          "services": [
+            "Alienware SupportAssist Remediation [Running]",
+            "Alienware Client Management Service [Running]",
+            "Dell Connected Service Delivery [Running]",
+            "Dell TechHub [Running]",
+            "NVIDIA FrameView SDK service [Stopped]",
+            "NVIDIA LocalSystem Container [Running]",
+            "NVIDIA Display Container LS [Running]",
+            "Performance Counter DLL Host [Stopped]",
+            "Performance Logs & Alerts [Stopped]",
+            "Dell SupportAssist [Running]",
+            "WMI Performance Adapter [Stopped]"
+          ],
+          "devices": [
+            "NVIDIA GeForce RTX 5090 Laptop GPU [OK]",
+            "NVIDIA Virtual Audio Device (Wave Extensible) (WDM) [OK]",
+            "NVIDIA Platform Controllers and Framework [OK]",
+            "NVIDIA High Definition Audio [OK]"
+          ]
+        },
+        "power_source": "ac",
+        "power_mode": "balanced",
+        "power_mode_from": "effective"
+      },
+      {
+        "available": true,
+        "t_wall": 1796955453.2505083,
+        "query_s": 0.82,
+        "power_line_status": "Online",
+        "battery_charge_status": "High",
+        "battery_percent": 100,
+        "overlay_ac": "00000000-0000-0000-0000-000000000000",
+        "overlay_dc": null,
+        "overlay_effective": "00000000-0000-0000-0000-000000000000",
+        "overlay_actual": "00000000-0000-0000-0000-000000000000",
+        "active_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+        "static": {
+          "manufacturer": "Alienware",
+          "model": "Alienware 18 Area-51 AA18250",
+          "video_controllers": [
+            "NVIDIA GeForce RTX 5090 Laptop GPU | driver 32.0.16.1088",
+            "Intel(R) Graphics | driver 32.0.101.8991"
+          ],
+          "services": [
+            "Alienware SupportAssist Remediation [Running]",
+            "Alienware Client Management Service [Running]",
+            "Dell Connected Service Delivery [Running]",
+            "Dell TechHub [Running]",
+            "NVIDIA FrameView SDK service [Stopped]",
+            "NVIDIA LocalSystem Container [Running]",
+            "NVIDIA Display Container LS [Running]",
+            "Performance Counter DLL Host [Stopped]",
+            "Performance Logs & Alerts [Stopped]",
+            "Dell SupportAssist [Running]",
+            "WMI Performance Adapter [Stopped]"
+          ],
+          "devices": [
+            "NVIDIA GeForce RTX 5090 Laptop GPU [OK]",
+            "NVIDIA Virtual Audio Device (Wave Extensible) (WDM) [OK]",
+            "NVIDIA Platform Controllers and Framework [OK]",
+            "NVIDIA High Definition Audio [OK]"
+          ]
+        },
+        "power_source": "ac",
+        "power_mode": "balanced",
+        "power_mode_from": "effective"
+      }
+    ],
+    "mismatches": [],
+    "mismatch_allowed": false,
+    "polling": true,
+    "poll_records": 129
+  },
+  "events": [
+    {
+      "event": "telemetry_started",
+      "t_wall": 1796954805.2454295
+    },
+    {
+      "event": "vllm_started",
+      "t_wall": 1796954805.245852
+    },
+    {
+      "event": "vllm_healthy",
+      "t_wall": 1796954839.281739
+    },
+    {
+      "event": "disturbance_started",
+      "t_wall": 1796954839.282022
+    },
+    {
+      "event": "load_start",
+      "t_wall": 1796954839.2820854,
+      "phase": 0
+    },
+    {
+      "event": "load_end",
+      "t_wall": 1796955452.5776114,
+      "phase": 0,
+      "returncode": 0
+    },
+    {
+      "event": "run_end",
+      "t_wall": 1796955454.0725815
+    }
+  ],
+  "commands": {
+    "vllm": [
+      "/home/sayed/projects/Neuroserve/.venv/bin/vllm",
+      "serve",
+      "meta-llama/Llama-3.1-8B-Instruct",
+      "--port",
+      "8000",
+      "--seed",
+      "801",
+      "--enable-logging-iteration-details",
+      "--max-model-len",
+      "8192",
+      "--gpu-memory-utilization",
+      "0.8",
+      "--max-num-seqs",
+      "128"
+    ],
+    "aiperf": [
+      [
+        "/home/sayed/projects/Neuroserve/.venv-aiperf/bin/aiperf",
+        "profile",
+        "--model",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "--url",
+        "http://127.0.0.1:8000",
+        "--artifact-dir",
+        "runs/20261211T020644Z_e0_cpu_coupling_r1/aiperf",
+        "--random-seed",
+        "801",
+        "--ui-type",
+        "simple",
+        "--gpu-telemetry",
+        "pynvml",
+        "--endpoint-type",
+        "chat",
+        "--streaming",
+        "--concurrency",
+        "8",
+        "--synthetic-input-tokens-mean",
+        "128",
+        "--output-tokens-mean",
+        "512",
+        "--benchmark-duration",
+        "600",
+        "--benchmark-grace-period",
+        "inf",
+        "--request-timeout-seconds",
+        "300",
+        "--export-level",
+        "records"
+      ]
+    ],
+    "telemetry": [
+      "/home/sayed/projects/Neuroserve/.venv/bin/python",
+      "-m",
+      "capdrift.telemetry",
+      "--out",
+      "runs/20261211T020644Z_e0_cpu_coupling_r1/telemetry.jsonl",
+      "--interval-ms",
+      "50"
+    ],
+    "cpu_affinity": {},
+    "disturbance": [
+      "/home/sayed/projects/Neuroserve/.venv/bin/python",
+      "-m",
+      "capdrift.disturb",
+      "--out",
+      "runs/20261211T020644Z_e0_cpu_coupling_r1/disturbance.jsonl",
+      "--seed",
+      "801",
+      "--mode",
+      "periodic",
+      "--kind",
+      "cpu",
+      "--workers",
+      "0",
+      "--duration-s",
+      "660",
+      "--period-s",
+      "120",
+      "--on-s",
+      "60",
+      "--offset-s",
+      "60"
+    ]
+  },
+  "exit": {
+    "disturbance": 0,
+    "vllm": 0,
+    "telemetry": 0
+  },
+  "status": "ok"
+}
