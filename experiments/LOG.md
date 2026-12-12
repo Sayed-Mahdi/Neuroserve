@@ -1730,7 +1730,9 @@ power, not to a per-request trigger.
 All of the following was chosen after seeing the criteria above.
 
 **1. Why C4 failed: the triggered slow episode is short.** C4's computation was checked: the
-windows and step filter are as pre-registered. The effect is over before C4's window starts.
+windows and step filter are as pre-registered. C4 takes the median decode step time over the
+10 s after the burst. The slow decode fills only the first 0.5–1 s of that window, too little to
+move its median.
 - Step times show it directly. The slow state adds ~19 % to a decode step: 24.1 → 28.7 ms at
   4 decode requests in this run. In the sweep: +18 to +19 % at 2–16 requests, +13 to +15 % at
   17–21. A step registers
@@ -1757,8 +1759,8 @@ windows and step filter are as pre-registered. The effect is over before C4's wi
   burst (b8k: IQR 0.64–1.39 s, n 13; paced8k: 1.1 s, n 22). Slow stretches lasted a median
   1.0 s (b2k), 1.5 s (b8k) and 3.0 s (paced8k).
 - The episode's decode cost is small. 0.5–1 s of decode at +19 % is about 0.1–0.15 s of extra
-  decode time per large prefill, measured on a light background. C4's 10 s window, starting at the burst's end,
-  could not see it.
+  decode time per large prefill, measured on a light background. A median over C4's 10 s window cannot
+  see it.
 
 **2. Why pacing failed: the clock does not come back between the paced requests.**
 - Each 1000-token request takes ~0.26 s, leaving ~0.24 s gaps. Those gaps are shorter than the
@@ -1831,7 +1833,7 @@ leave-one-run-out).**
 ### What this changes
 
 - **Track C.** Causality for the switch holds in repeat 1, with C5 pending. C4 failed because
-  its window assumed the triggered state lasts. A step-time version is added for repeat 2 only
+  its statistic, a median over 10 s, assumed the triggered state lasts. A step-time version is added for repeat 2 only
   (C4b, DECISION_CRITERIA.md §4).
 - **Track D.**
   - P1, the pacing route to D2, failed in the opposite direction.
