@@ -1,7 +1,7 @@
 # Decision criteria: continue, pivot or stop
 
 *Written 2026-12-11, before the data that will judge them (configs 10 and 11, E0c). Evidence
-behind the current status: LOG L023–L029. Once a run has been analysed, its criteria do not
+behind the current status: LOG L023–L031 (status updated 2026-12-12 after config 10, repeat 1). Once a run has been analysed, its criteria do not
 change. A later change is logged with its reason and applies to new data only. Both
 outcomes of every criterion are reported.*
 
@@ -9,11 +9,11 @@ outcomes of every criterion are reported.*
 
 | Track | Question | Evidence so far | Status |
 |---|---|---|---|
-| **A** | Original H1: does *forecasting* capacity beat the best reactive scheduler? | Sweep replay (one run): information-oracle gain **≈ 0** at the server SLO; **+0.03 to +0.05** mean (at most +0.11) at the interactive SLO; **≈ 0** once the TPOT target is 35 ms or looser. Telemetry adds nothing over an EMA at 1–30 s horizons (L023, sweep). | **Likely to fail.** The formal gate needs E0c repeats |
+| **A** | Original H1: does *forecasting* capacity beat the best reactive scheduler? | Sweep replay (one run): information-oracle gain **≈ 0** at the server SLO; **+0.03 to +0.05** mean (at most +0.11) at the interactive SLO; **≈ 0** once the TPOT target is 35 ms or looser. Telemetry adds nothing over an EMA at 1–30 s horizons (L023, sweep). The same holds with six runs, including the burst run, where the power limit moved between 89 and 120 W (L031). | **Likely to fail.** The formal gate needs E0c repeats |
 | **B** | H1b: do separate prefill and decode factors beat single-factor correction? | Better than one scalar factor. No better than a PackServe-style per-batch-size decode EMA with a calibrated prefill scale, in prediction error (5 runs) or in simulated scheduling. | **Fails as a contribution** (L026) |
-| **C** | Do scheduling decisions *cause* the GPU's switch to the slow memory clock? | Natural experiment on the sweep: an arrival into a quiet, fast GPU raises the risk of leaving the fast state within 1 s from 6 % to 33 % (RR 5.4, p = 2e-7). Prompt length (500–2000 tokens) has no effect. Not yet separated from request handling. | **Promising, not established.** Randomized test ready (config 10) |
-| **D** | Can scheduling *prevent* the slowdown, and is that worth more than predicting it? | Prevention oracle (memory clock held fast, nothing charged for it): at the interactive SLO, best-policy attainment **+0.17 to +0.19** mean (max +0.31), five times the information oracle. At TPOT 35 ms: +0.12 against 0.00; at 40 ms: +0.06 against 0.00; at 50 ms: +0.005. | **Large ceiling. Feasibility unknown** (L029) |
-| **E** | Does any of this happen off the laptop? | Not tested. | Open |
+| **C** | Do scheduling decisions *cause* the GPU's switch to the slow memory clock? | Randomised bursts, repeat 1 (L031): C1, C1b, C2, C3 pass. Risk of a switch within 5 s: sham 0, 512 tokens 0.12, 2000 tokens 0.39, 8000 tokens 0.65 (p 1e-6). From step times, 22 of 23 2000-token prefills were followed by slow decode. C4 fails because the episode ends 0.5–1 s after the prefill, before C4's window opens. | **Established in one run.** C5 (repeat 2) pending |
+| **D** | Can scheduling *prevent* the slowdown, and is that worth more than predicting it? | Prevention oracle (memory clock held fast, nothing charged for it): at the interactive SLO, best-policy attainment **+0.17 to +0.19** mean (max +0.31), five times the information oracle. At TPOT 35 ms: +0.12 against 0.00; at 40 ms: +0.06 against 0.00; at 50 ms: +0.005. Repeat 1 of config 10 (L031): pacing prefill *raises* the risk (0.96 vs 0.65), because the clock does not recover in short gaps. Most slow time in that run followed the platform power limit, which no schedule controls. Arithmetic: gathering prefill into blocks beats today's fast share only with blocks ≥ 1.5–1.9 s apart, beyond a 0.5 s TTFT. | **Large ceiling; the scheduling route is narrow** (L029, L031). Config 11, D1 and D3 decide it |
+| **E** | Does any of this happen off the laptop? | Not tested. On the laptop the slow state has two drivers: the shared CPU/GPU power budget (L021, L031) and prefill. | Open |
 
 ## 1. Rules that apply to every track
 
@@ -83,6 +83,7 @@ events with the fast state held for 1 s before it. The 2 s and 10 s windows are 
 | C3 | Temporal precedence | Median (switch delay − burst duration) ≤ 1 s |
 | C4 | Consequence | Background decode step time after b8k is ≥ 5 % above sham's |
 | C5 | Reproducibility | Risk difference (b8k vs sham) is positive in each repeat |
+| C4b | Consequence, from step times (added 2026-12-12 after repeat 1, L031; **judged on repeat 2 only**) | Among events that started fast, the share whose median decode-only step time in the 0.5 s after the burst's last completion is ≥ 1.10 × its median in the 5 s before t0: b2k minus sham ≥ 0.30 with Fisher p < 0.01. Computed with `capdrift-mechanism` (post-burst table, windows 0–0.5 s) |
 
 **Supporting evidence (done; it cannot pass C on its own).** The natural experiment on the
 sweep (L027). There, arrivals are exogenous (Poisson), but request handling, prefill and the
@@ -110,8 +111,8 @@ raises SLO goodput more than one that predicts or reacts to the slowdown.
 |---|---|---|---|
 | D0 | Ceiling | Prevention-oracle gain (memory held fast, no cost charged) for the best realisable policy is ≥ 0.05 mean over loads, for an SLO class with TPOT ≤ 40 ms, and ≥ 2 × the information-oracle gain. Repeated on E0c | **Passes on the sweep** (interactive +0.17 vs +0.03; TPOT 35 ms +0.12 vs 0.00; 40 ms +0.06 vs 0.00); E0c pending |
 | D1 | The clock-lock baseline | Measured first. Run config 10 with the memory clock locked (`nvidia-smi -lmc 11001,11001`, admin PowerShell; undo with `-rmc`). Record (a) whether the lock is accepted, (b) slow share under the lock, and (c) its cost: prefill factor, SM clock, power, temperature over 1 h | Refused inside WSL2 as a normal user (L030). Admin PowerShell attempt pending |
-| D2 | Scheduling can prevent it | On hardware: paced8k risk ≤ 0.5 × b8k risk with p < 0.05 (criterion P1 in `capdrift-causal`), or the 512-token budget (config 11) cuts b8k's risk by half with p < 0.05, or a policy cuts the slow-state share by ≥ 20 % (relative) at equal throughput (±2 %) | Not run |
-| D3 | Net value in simulation | A simulator whose memory state responds to the schedule, with hazards fitted from configs 10 and 11, predicts a net gain for the prevention policy (TTFT cost included) of ≥ 0.03 over the best realisable baseline at some E0c load, and ≥ 30 % of the D0 ceiling | Not built |
+| D2 | Scheduling can prevent it | On hardware: paced8k risk ≤ 0.5 × b8k risk with p < 0.05 (criterion P1 in `capdrift-causal`), or the 512-token budget (config 11) cuts b8k's risk by half with p < 0.05, or a policy cuts the slow-state share by ≥ 20 % (relative) at equal throughput (±2 %) | P1 route failed in reverse on repeat 1 (0.96 vs 0.65, p 0.017; L031). Config 11 and the policy route remain |
+| D3 | Net value in simulation | A simulator whose memory state responds to the schedule, with hazards fitted from configs 10 and 11, predicts a net gain for the prevention policy (TTFT cost included) of ≥ 0.03 over the best realisable baseline at some E0c load, and ≥ 30 % of the D0 ceiling | Not built. L031's arithmetic expects a small gain at best: a 0.5–1 s recovery after each prefill block, and power-limit-driven slow time that no schedule touches |
 | D4 | Hardware confirmation | The prevention policy, in vLLM, beats the best realisable baseline on hardware by more than the spread (≥ 3 repeats) at ≥ 1 E0c load, rejections counted, and is compared with the clock lock where the lock is available | Not built |
 
 **Outcomes.**
@@ -156,7 +157,7 @@ contribution.
 
 1. **Clock-lock check** (2 minutes): is `nvidia-smi -lmc` accepted? Undo it at once. It decides how
    D is scoped.
-2. **Config 10, repeat 1** (1 h): C1–C4 and P1.
+2. ~~**Config 10, repeat 1** (1 h): C1–C4 and P1.~~ Done 2026-12-11 (L031).
 3. **E0c, one repeat per load** (3 × 31 min): A1 and D0 on near-saturation runs, one realisation.
 4. **Config 10, repeat 2, and config 11** (2 h): C5 and D2.
 5. **E0c, repeats 2 and 3** (6 × 31 min, rotated order): the spread that A1 and D4 need.

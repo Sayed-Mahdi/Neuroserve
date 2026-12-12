@@ -39,6 +39,7 @@ capdrift-estimators = "capdrift.analysis.estimators:main"
 capdrift-bursts = "capdrift.bursts:main"
 capdrift-causal = "capdrift.analysis.causal:main"
 capdrift-e1-replay = "capdrift.sim.e1_replay:main"
+capdrift-mechanism = "capdrift.analysis.mechanism:main"
 
 [build-system]
 requires = ["hatchling"]

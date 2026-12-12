@@ -1669,3 +1669,188 @@ the 9 phases, maximum in brackets):
 - **Runner fix.** The disturbance and burst commands were built only after the dry run had
   exited, so a dry run did not show them. They are now built before it. A config with a
   `bursts:` section can be checked with `--dry-run` before a 1 h run.
+
+## L031 — 2026-12-12 — Randomised prefill bursts, repeat 1: prefill causes the switch to the slow memory clock, but the episode ends within about a second; pacing makes it worse; most slow time follows the platform power limit
+
+**Run:** `runs/20261211T222252Z_e2_prefill_bursts_r1` (config 10; code 95a0ea9, tree marked
+dirty in the manifest).
+- 1 h of background decode: concurrency 4, 128-token prompts, 3000-token outputs.
+- 240 events in randomised balanced blocks, 40 per arm. Arms: sham, tiny16, b512, b2k, b8k,
+  paced8k (8 × 1000 tokens, 0.5 s apart).
+- The run started without the 10 min idle period. The GPU was cool anyway: first sample 36 °C,
+  median 60 °C, max 67 °C.
+- Memory clock over the run: 11001 MHz 59.3 %, 9001 MHz 39.2 %, idle clocks 1.4 %, 14001 MHz
+  0.1 %.
+- Power limit while serving (1st/50th/99th percentiles): 89 / 114 / 120 W.
+
+**Analyses:**
+- Pre-registered: `capdrift-causal` → `experiments/analysis/causal_bursts_r1_L031/`.
+- Exploratory: `capdrift-mechanism` (new: `capdrift/analysis/mechanism.py`, 4 tests) on this
+  run and the sweep → `experiments/analysis/mechanism_L031/`.
+- Forecasting re-check: `capdrift-predict` on all six real runs →
+  `experiments/analysis/capacity_prediction_L031/`.
+
+**Integrity (all pass).**
+- 240 events, 480 burst requests, all HTTP 200.
+- `prompt_tokens` equal the tokens sent in every arm.
+- Median latency: 16 tokens 71 ms, 512 tokens 174 ms, 1000 tokens 265 ms, 2000 tokens 488 ms,
+  8000 tokens 2.0 s.
+- The first request follows its event record by 0.2–2.9 ms. Event spacing matches the schedule
+  within 46 ms.
+- Wall time drifts about 4 s per hour against monotonic time. All streams use wall time, so
+  this is harmless.
+- Events by memory state at t0: fast 20–25 per arm, slow 12–18, unstable 0–3.
+
+### Pre-registered criteria (DECISION_CRITERIA.md §4)
+
+Outcome: the GPU leaves the fast state, for ≥ 1 s, within 5 s. Events that started fast.
+
+| ID | Result | Value |
+|---|---|---|
+| C1 effect | **pass** | b8k 13/20 vs sham 0/25: RD +0.65, p 1.1e-6 |
+| C1b prefill, not request handling | **pass** | b8k 13/20 vs tiny16 2/23, p 0.00025 |
+| C2 dose–response | **pass** | risk 0, 0.12, 0.39, 0.65 (sham, 512, 2000, 8000 tokens). Logistic slope +0.95 ± 0.20 per log(1 + tokens), p 1.1e-6, odds ratio 1.93 per doubling. Temperature −0.60 per SD, p 0.012 |
+| C3 precedence | **pass** | median (switch delay − burst duration) −0.36 s |
+| C4 consequence | **fail** | decode-only step time in the 10 s after the burst vs before: −0.000 against sham |
+| P1 prevention by pacing | **fail, reversed** | paced8k 22/23 (0.96) vs b8k 13/20 (0.65): risk ratio 1.47, p 0.017 |
+| C5 reproducibility | pending | needs repeat 2 |
+
+Cumulative incidence of the switch:
+- b8k: 0.30 by 1 s, 0.55 by 2 s, 0.65 by 3 s.
+- b2k: 0.35 by 1 s, 0.39 by 2 s.
+- paced8k: 0.48 by 1 s, 0.74 by 2 s, 0.96 by 5 s.
+- sham: 0 until 5 s, 0.08 by 8 s.
+
+By the §4 outcome rule this is the "C1 and C3 pass, with C1b" branch, conditional on C5: the GPU
+work itself causes the switch, so the prefill schedule is a lever. C2's dose effect points to
+power, not to a per-request trigger.
+
+### Exploratory (not pre-registered)
+
+All of the following was chosen after seeing the criteria above.
+
+**1. Why C4 failed: the triggered slow episode is short.** C4's computation was checked: the
+windows and step filter are as pre-registered. The effect is over before C4's window starts.
+- Step times show it directly. The slow state adds ~19 % to a decode step: 24.1 → 28.7 ms at
+  4 decode requests in this run. In the sweep: +18 to +19 % at 2–16 requests, +13 to +15 % at
+  17–21. A step registers
+  a switch at once.
+- Events (started fast) whose decode-only steps were ≥ 10 % slower than before t0, by time after
+  the burst's last completion:
+
+  | arm | 0–0.25 s | 0.25–0.5 s | 0.5–1 s | 1–1.5 s | 2–3 s | 5–10 s |
+  |---|---|---|---|---|---|---|
+  | sham | 1/25 | 0/25 | 0/25 | 0/25 | 0/25 | 2/25 |
+  | tiny16 | 0/23 | 0/23 | 0/23 | 0/23 | 1/23 | 2/23 |
+  | b512 | 0/25 | 3/25 | 3/25 | 2/25 | 1/25 | 1/25 |
+  | b2k | 18/23 | **22/23** | 8/23 | 5/23 | 3/23 | 4/23 |
+  | b8k | 13/20 | 11/20 | 4/20 | 3/20 | 2/20 | 2/20 |
+  | paced8k | 17/23 | 17/23 | 12/23 | 10/23 | 8/23 | 8/23 |
+
+- Almost every 2000-token prefill was followed by slow decode. Usually it was back to normal
+  0.5–1 s after the prefill ended.
+- The pre-registered outcome counts only switches that NVML shows for ≥ 1 s (9 of 23 for b2k), so
+  it undercounts the effect.
+- NVML lags the step times. In an inspected b8k event, decode slowed at +2.12 s and NVML first
+  read 9001 MHz at +2.30 s. NVML also showed a slow blip of about 0.5 s during that prefill.
+- Episodes NVML does count (started fast, switched within 5 s) ended a median 1.1 s after the
+  burst (b8k: IQR 0.64–1.39 s, n 13; paced8k: 1.1 s, n 22). Slow stretches lasted a median
+  1.0 s (b2k), 1.5 s (b8k) and 3.0 s (paced8k).
+- The episode's decode cost is small. 0.5–1 s of decode at +19 % is about 0.1–0.15 s of extra
+  decode time per large prefill, measured on a light background. C4's 10 s window, starting at the burst's end,
+  could not see it.
+
+**2. Why pacing failed: the clock does not come back between the paced requests.**
+- Each 1000-token request takes ~0.26 s, leaving ~0.24 s gaps. Those gaps are shorter than the
+  ~0.5–1 s recovery.
+- The slow state therefore covers the whole 3.8 s train. Slow share 0.71–0.75 in 1–4 s after t0
+  (b8k 0.15–0.55). Mean decode ratio 1.14–1.16 (b8k 1.00–1.07).
+- After the train, slow decode lingers: 8/23 events at 2–10 s against sham's 0–2/25.
+- So spreading prefill work in time is the wrong direction. If timing helps at all, it is by
+  concentrating prefill and leaving decode-only gaps longer than the recovery.
+
+**3. Most slow time in this run was not caused by the bursts: it followed the platform power
+limit.**
+- 87 % of slow time was in stretches longer than 10 s.
+- The slow share per 5 min block ranged from 0.06 to 0.80. Over 10 s means it correlated −0.72
+  with the GPU power limit.
+- Slow share while serving, by power limit:
+
+  | limit (W) | ≤ 100 | 100–105 | 105–110 | 110–113 | 113–116 | 116–118 | 118–120 |
+  |---|---|---|---|---|---|---|---|
+  | slow share | 0.94 | 0.83 | 0.73 | 0.61 | 0.35 | 0.10 | 0.06 |
+
+- The limit is the laptop's shared CPU/GPU power budget, as L021 showed with a CPU load: 109.5 →
+  90 W within 0.3 s. Here it correlated −0.37 with the WSL VM's CPU utilisation (8–16 %);
+  Windows-side load is not visible to us.
+- The board drew its limit in every bin. In the low-limit bins the SM clock was higher (2.0–2.1
+  GHz at 100–113 W) than at the full limit (1.98 GHz).
+
+**4. At the full limit, the slow share rises with recent prefill, in both runs.** Samples at
+≥ 119 W while serving, by prefill tokens per second over the previous 2 s:
+
+| prefill tok/s | 0 | 0–250 | 250–500 | 500–1000 | 1000–2000 | 2000–4000 |
+|---|---|---|---|---|---|---|
+| burst run | 0.01 | 0.01 | 0.03 | 0.19 | 0.53 | 0.51 |
+| sweep | 0.22 | 0.14 | 0.39 | 0.50 | 0.65 | 0.61 |
+
+- In the sweep the limit sat at 120 W most of the time, and the slow share there is mostly this
+  prefill-driven part.
+- At E0c's loads (1.05–1.43 req/s × ~1060 prompt tokens ≈ 1100–1500 tok/s), large prefills
+  arrive every ~0.7–1 s. That is about the recovery time, so the post-prefill episodes chain into
+  long slow stretches.
+
+**5. One hypothesis covers 3 and 4; it is not tested.** The GPU sits at its power limit, and its
+firmware takes power from the memory when the limit binds harder:
+- because the platform lowers the limit (3); or
+- because compute-bound prefill wants more SM power (4).
+
+Consistent with this:
+- prefill time changes by −6 to +5 % in the slow state, with no consistent sign (compute-bound);
+- decode is 19 % slower (memory-bound);
+- the SM clock is higher in the slow state at equal power (L029: 2032 vs 1822 MHz).
+
+NVIDIA does not document this policy.
+
+**6. Unexplained.**
+- Events that started slow: b8k brought the fast state back within 5 s in 11/18 events vs sham
+  2/15 (p 0.011), with no change in the mean power limit (107 W). After 2 s, 0.52–0.54 of b8k's
+  samples are fast, against 0.13 for sham.
+- paced8k and b2k did not do this.
+- One run, a secondary outcome: no interpretation until repeat 2.
+
+**7. Forecasting, re-checked with this run held out (`capdrift-predict`, six runs,
+leave-one-run-out).**
+- On the burst run, telemetry predictors (which include the power limit and its recent drops)
+  are worse than persistence at 1–10 s: by 59–166 % (raw) and 79–260 % (structured). Pooled over the six runs they are worse at 1–10
+  s and do not beat the EMA at 30 s.
+- The power limit explains the state at the same moment, not ahead of it.
+- The state oracle would still cut the error by 38–89 %.
+- Track A's status does not change.
+
+### What this changes
+
+- **Track C.** Causality for the switch holds in repeat 1, with C5 pending. C4 failed because
+  its window assumed the triggered state lasts. A step-time version is added for repeat 2 only
+  (C4b, DECISION_CRITERIA.md §4).
+- **Track D.**
+  - P1, the pacing route to D2, failed in the opposite direction.
+  - Arithmetic for the remaining timing route. Assumptions:
+    - prefill throughput ≈ 4500 tok/s (from the burst latencies);
+    - prefill share of GPU time u ≈ 0.24–0.33 at E0c's loads;
+    - status-quo fast share ≈ 0.35 at the full limit (item 4);
+    - recovery L ≈ 0.6 s after a prefill block (step times; 1.1 s by NVML).
+
+    A policy that gathers all prefill into one block every c seconds keeps the memory fast for
+    about (1 − u) − L/c of the time. Beating 0.35 needs c > L/(0.65 − u): 1.5–1.9 s, or
+    2.7–3.4 s with L = 1.1 s. A request can wait up to c, so the interactive SLO (TTFT ≤ 0.5 s) is
+    out of reach. At TTFT ≤ 2 s, c = 2 s gives a fast share of 0.37–0.46 against 0.35, for +1 s
+    mean TTFT. The power-limit-driven slow time (item 3) is untouched by any schedule.
+  - Expectation: a small net gain at best. This is to be measured in simulation (D3) before any
+    vLLM work.
+  - Config 11 (512-token budget) is the remaining hardware route to D2.
+  - The clock lock (D1, administrator PowerShell) would remove the slowdown outright where it
+    is allowed.
+- **Track E.** On this laptop the slow state has two drivers: the shared CPU/GPU budget and
+  prefill. A desktop or datacenter GPU has no shared budget. E1 should report whether the
+  prefill-driven part exists there.

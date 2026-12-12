@@ -1,0 +1,4002 @@
+{
+  "runs": [
+    "20261211T011829Z_e0_calibration_r1",
+    "20261211T013031Z_e0_calibration_r2",
+    "20261211T014055Z_e0_calibration_r3",
+    "20261211T020644Z_e0_cpu_coupling_r1",
+    "20261211T203338Z_e0_saturation_sweep_r1",
+    "20261211T222252Z_e2_prefill_bursts_r1"
+  ],
+  "horizons": [
+    1,
+    5,
+    10,
+    30
+  ],
+  "per_run": {
+    "20261211T011829Z_e0_calibration_r1": {
+      "h1": {
+        "share_of_time": {
+          "phase_edge": 0.008,
+          "steady": 0.744,
+          "switch_future": 0.072,
+          "switch_now": 0.176
+        },
+        "mae_pct": {
+          "ema": 2.075,
+          "persistence": 2.075,
+          "state_nowcast": 3.071,
+          "state_oracle (not causal)": 1.497,
+          "state_share": 2.994,
+          "telemetry_raw": 2.924,
+          "telemetry_structured": 3.493
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 0.533,
+            "steady": 1.124,
+            "switch_future": 7.742,
+            "switch_now": 3.847
+          },
+          "persistence": {
+            "phase_edge": 0.533,
+            "steady": 1.124,
+            "switch_future": 7.742,
+            "switch_now": 3.847
+          },
+          "state_nowcast": {
+            "phase_edge": 0.533,
+            "steady": 1.617,
+            "switch_future": 14.885,
+            "switch_now": 4.5
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.533,
+            "steady": 1.177,
+            "switch_future": 1.864,
+            "switch_now": 2.742
+          },
+          "state_share": {
+            "phase_edge": 0.533,
+            "steady": 1.463,
+            "switch_future": 11.393,
+            "switch_now": 6.139
+          },
+          "telemetry_raw": {
+            "phase_edge": 4.192,
+            "steady": 1.84,
+            "switch_future": 8.963,
+            "switch_now": 4.976
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.803,
+            "steady": 2.559,
+            "switch_future": 11.241,
+            "switch_now": 4.393
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.002,
+            "steady": 0.403,
+            "switch_future": 0.269,
+            "switch_now": 0.326
+          },
+          "persistence": {
+            "phase_edge": 0.002,
+            "steady": 0.403,
+            "switch_future": 0.269,
+            "switch_now": 0.326
+          },
+          "state_nowcast": {
+            "phase_edge": 0.001,
+            "steady": 0.392,
+            "switch_future": 0.349,
+            "switch_now": 0.258
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.003,
+            "steady": 0.585,
+            "switch_future": 0.09,
+            "switch_now": 0.322
+          },
+          "state_share": {
+            "phase_edge": 0.001,
+            "steady": 0.364,
+            "switch_future": 0.274,
+            "switch_now": 0.361
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.011,
+            "steady": 0.468,
+            "switch_future": 0.221,
+            "switch_now": 0.3
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.002,
+            "steady": 0.545,
+            "switch_future": 0.232,
+            "switch_now": 0.221
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 0.0,
+          "persistence": 0.0,
+          "state_nowcast": -48.0,
+          "state_oracle (not causal)": 27.9,
+          "state_share": -44.3,
+          "telemetry_raw": -40.9,
+          "telemetry_structured": -68.3
+        }
+      },
+      "h5": {
+        "share_of_time": {
+          "phase_edge": 0.017,
+          "steady": 0.523,
+          "switch_future": 0.268,
+          "switch_now": 0.192
+        },
+        "mae_pct": {
+          "ema": 3.783,
+          "persistence": 4.051,
+          "state_nowcast": 4.503,
+          "state_oracle (not causal)": 1.461,
+          "state_share": 4.138,
+          "telemetry_raw": 3.913,
+          "telemetry_structured": 4.596
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 1.476,
+            "steady": 0.637,
+            "switch_future": 8.893,
+            "switch_now": 5.423
+          },
+          "persistence": {
+            "phase_edge": 1.256,
+            "steady": 0.589,
+            "switch_future": 9.778,
+            "switch_now": 5.733
+          },
+          "state_nowcast": {
+            "phase_edge": 1.271,
+            "steady": 1.251,
+            "switch_future": 9.738,
+            "switch_now": 6.336
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 1.271,
+            "steady": 0.732,
+            "switch_future": 2.363,
+            "switch_now": 2.204
+          },
+          "state_share": {
+            "phase_edge": 1.271,
+            "steady": 1.166,
+            "switch_future": 8.972,
+            "switch_now": 5.739
+          },
+          "telemetry_raw": {
+            "phase_edge": 10.476,
+            "steady": 2.152,
+            "switch_future": 6.698,
+            "switch_now": 4.25
+          },
+          "telemetry_structured": {
+            "phase_edge": 4.682,
+            "steady": 3.102,
+            "switch_future": 7.196,
+            "switch_now": 5.032
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.007,
+            "steady": 0.088,
+            "switch_future": 0.629,
+            "switch_now": 0.276
+          },
+          "persistence": {
+            "phase_edge": 0.005,
+            "steady": 0.076,
+            "switch_future": 0.646,
+            "switch_now": 0.272
+          },
+          "state_nowcast": {
+            "phase_edge": 0.005,
+            "steady": 0.145,
+            "switch_future": 0.579,
+            "switch_now": 0.271
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.015,
+            "steady": 0.262,
+            "switch_future": 0.433,
+            "switch_now": 0.29
+          },
+          "state_share": {
+            "phase_edge": 0.005,
+            "steady": 0.147,
+            "switch_future": 0.581,
+            "switch_now": 0.267
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.045,
+            "steady": 0.288,
+            "switch_future": 0.458,
+            "switch_now": 0.209
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.017,
+            "steady": 0.353,
+            "switch_future": 0.419,
+            "switch_now": 0.211
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 6.6,
+          "persistence": 0.0,
+          "state_nowcast": -11.2,
+          "state_oracle (not causal)": 63.9,
+          "state_share": -2.1,
+          "telemetry_raw": 3.4,
+          "telemetry_structured": -13.5
+        }
+      },
+      "h10": {
+        "share_of_time": {
+          "phase_edge": 0.049,
+          "steady": 0.318,
+          "switch_future": 0.447,
+          "switch_now": 0.186
+        },
+        "mae_pct": {
+          "ema": 4.286,
+          "persistence": 4.749,
+          "state_nowcast": 5.23,
+          "state_oracle (not causal)": 1.722,
+          "state_share": 4.51,
+          "telemetry_raw": 4.059,
+          "telemetry_structured": 4.687
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 1.314,
+            "steady": 1.193,
+            "switch_future": 6.362,
+            "switch_now": 5.375
+          },
+          "persistence": {
+            "phase_edge": 0.765,
+            "steady": 0.466,
+            "switch_future": 7.453,
+            "switch_now": 6.635
+          },
+          "state_nowcast": {
+            "phase_edge": 1.232,
+            "steady": 0.921,
+            "switch_future": 7.861,
+            "switch_now": 7.341
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 1.232,
+            "steady": 0.943,
+            "switch_future": 2.196,
+            "switch_now": 2.043
+          },
+          "state_share": {
+            "phase_edge": 1.233,
+            "steady": 0.908,
+            "switch_future": 6.979,
+            "switch_now": 5.607
+          },
+          "telemetry_raw": {
+            "phase_edge": 5.582,
+            "steady": 2.499,
+            "switch_future": 4.922,
+            "switch_now": 4.253
+          },
+          "telemetry_structured": {
+            "phase_edge": 4.034,
+            "steady": 3.868,
+            "switch_future": 5.132,
+            "switch_now": 5.191
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.015,
+            "steady": 0.089,
+            "switch_future": 0.664,
+            "switch_now": 0.233
+          },
+          "persistence": {
+            "phase_edge": 0.008,
+            "steady": 0.031,
+            "switch_future": 0.702,
+            "switch_now": 0.259
+          },
+          "state_nowcast": {
+            "phase_edge": 0.012,
+            "steady": 0.056,
+            "switch_future": 0.672,
+            "switch_now": 0.261
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.035,
+            "steady": 0.174,
+            "switch_future": 0.57,
+            "switch_now": 0.22
+          },
+          "state_share": {
+            "phase_edge": 0.013,
+            "steady": 0.064,
+            "switch_future": 0.692,
+            "switch_now": 0.231
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.068,
+            "steady": 0.196,
+            "switch_future": 0.542,
+            "switch_now": 0.194
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.042,
+            "steady": 0.263,
+            "switch_future": 0.489,
+            "switch_now": 0.206
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 9.7,
+          "persistence": 0.0,
+          "state_nowcast": -10.1,
+          "state_oracle (not causal)": 63.7,
+          "state_share": 5.0,
+          "telemetry_raw": 14.5,
+          "telemetry_structured": 1.3
+        }
+      },
+      "h30": {
+        "share_of_time": {
+          "phase_edge": 0.041,
+          "steady": 0.016,
+          "switch_future": 0.776,
+          "switch_now": 0.167
+        },
+        "mae_pct": {
+          "ema": 5.625,
+          "persistence": 6.318,
+          "state_nowcast": 6.802,
+          "state_oracle (not causal)": 1.755,
+          "state_share": 5.886,
+          "telemetry_raw": 4.663,
+          "telemetry_structured": 4.954
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 7.892,
+            "steady": 5.955,
+            "switch_future": 5.473,
+            "switch_now": 5.745
+          },
+          "persistence": {
+            "phase_edge": 0.682,
+            "steady": 0.242,
+            "switch_future": 6.721,
+            "switch_now": 6.405
+          },
+          "state_nowcast": {
+            "phase_edge": 0.704,
+            "steady": 0.955,
+            "switch_future": 7.153,
+            "switch_now": 7.223
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.704,
+            "steady": 0.878,
+            "switch_future": 1.746,
+            "switch_now": 2.141
+          },
+          "state_share": {
+            "phase_edge": 8.076,
+            "steady": 5.869,
+            "switch_future": 5.733,
+            "switch_now": 6.065
+          },
+          "telemetry_raw": {
+            "phase_edge": 3.468,
+            "steady": 3.075,
+            "switch_future": 4.682,
+            "switch_now": 5.023
+          },
+          "telemetry_structured": {
+            "phase_edge": 5.614,
+            "steady": 7.007,
+            "switch_future": 4.898,
+            "switch_now": 4.854
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.057,
+            "steady": 0.017,
+            "switch_future": 0.755,
+            "switch_now": 0.17
+          },
+          "persistence": {
+            "phase_edge": 0.004,
+            "steady": 0.001,
+            "switch_future": 0.826,
+            "switch_now": 0.169
+          },
+          "state_nowcast": {
+            "phase_edge": 0.004,
+            "steady": 0.002,
+            "switch_future": 0.817,
+            "switch_now": 0.177
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.016,
+            "steady": 0.008,
+            "switch_future": 0.772,
+            "switch_now": 0.203
+          },
+          "state_share": {
+            "phase_edge": 0.056,
+            "steady": 0.016,
+            "switch_future": 0.756,
+            "switch_now": 0.172
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.03,
+            "steady": 0.011,
+            "switch_future": 0.78,
+            "switch_now": 0.18
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.046,
+            "steady": 0.023,
+            "switch_future": 0.768,
+            "switch_now": 0.163
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 11.0,
+          "persistence": 0.0,
+          "state_nowcast": -7.7,
+          "state_oracle (not causal)": 72.2,
+          "state_share": 6.8,
+          "telemetry_raw": 26.2,
+          "telemetry_structured": 21.6
+        }
+      }
+    },
+    "20261211T013031Z_e0_calibration_r2": {
+      "h1": {
+        "share_of_time": {
+          "steady": 0.876,
+          "switch_future": 0.029,
+          "switch_now": 0.095
+        },
+        "mae_pct": {
+          "ema": 1.738,
+          "persistence": 1.738,
+          "state_nowcast": 2.051,
+          "state_oracle (not causal)": 1.3,
+          "state_share": 2.194,
+          "telemetry_raw": 2.3,
+          "telemetry_structured": 2.695
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "steady": 0.969,
+            "switch_future": 15.117,
+            "switch_now": 4.752
+          },
+          "persistence": {
+            "steady": 0.969,
+            "switch_future": 15.117,
+            "switch_now": 4.752
+          },
+          "state_nowcast": {
+            "steady": 1.119,
+            "switch_future": 16.092,
+            "switch_now": 6.366
+          },
+          "state_oracle (not causal)": {
+            "steady": 1.073,
+            "switch_future": 3.407,
+            "switch_now": 2.744
+          },
+          "state_share": {
+            "steady": 1.312,
+            "switch_future": 14.955,
+            "switch_now": 6.445
+          },
+          "telemetry_raw": {
+            "steady": 1.637,
+            "switch_future": 12.435,
+            "switch_now": 5.333
+          },
+          "telemetry_structured": {
+            "steady": 2.003,
+            "switch_future": 13.21,
+            "switch_now": 5.869
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "steady": 0.489,
+            "switch_future": 0.252,
+            "switch_now": 0.26
+          },
+          "persistence": {
+            "steady": 0.489,
+            "switch_future": 0.252,
+            "switch_now": 0.26
+          },
+          "state_nowcast": {
+            "steady": 0.478,
+            "switch_future": 0.227,
+            "switch_now": 0.295
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.724,
+            "switch_future": 0.076,
+            "switch_now": 0.201
+          },
+          "state_share": {
+            "steady": 0.524,
+            "switch_future": 0.197,
+            "switch_now": 0.279
+          },
+          "telemetry_raw": {
+            "steady": 0.623,
+            "switch_future": 0.156,
+            "switch_now": 0.22
+          },
+          "telemetry_structured": {
+            "steady": 0.651,
+            "switch_future": 0.142,
+            "switch_now": 0.207
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 0.0,
+          "persistence": 0.0,
+          "state_nowcast": -18.0,
+          "state_oracle (not causal)": 25.2,
+          "state_share": -26.2,
+          "telemetry_raw": -32.3,
+          "telemetry_structured": -55.1
+        }
+      },
+      "h5": {
+        "share_of_time": {
+          "steady": 0.774,
+          "switch_future": 0.133,
+          "switch_now": 0.093
+        },
+        "mae_pct": {
+          "ema": 2.614,
+          "persistence": 2.445,
+          "state_nowcast": 2.878,
+          "state_oracle (not causal)": 1.078,
+          "state_share": 2.716,
+          "telemetry_raw": 2.74,
+          "telemetry_structured": 3.532
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "steady": 1.033,
+            "switch_future": 10.079,
+            "switch_now": 5.119
+          },
+          "persistence": {
+            "steady": 0.835,
+            "switch_future": 10.589,
+            "switch_now": 4.227
+          },
+          "state_nowcast": {
+            "steady": 1.356,
+            "switch_future": 9.896,
+            "switch_now": 5.539
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.974,
+            "switch_future": 1.742,
+            "switch_now": 0.991
+          },
+          "state_share": {
+            "steady": 1.259,
+            "switch_future": 9.647,
+            "switch_now": 4.949
+          },
+          "telemetry_raw": {
+            "steady": 1.747,
+            "switch_future": 7.27,
+            "switch_now": 4.55
+          },
+          "telemetry_structured": {
+            "steady": 2.878,
+            "switch_future": 6.792,
+            "switch_now": 4.33
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "steady": 0.306,
+            "switch_future": 0.512,
+            "switch_now": 0.182
+          },
+          "persistence": {
+            "steady": 0.264,
+            "switch_future": 0.575,
+            "switch_now": 0.161
+          },
+          "state_nowcast": {
+            "steady": 0.365,
+            "switch_future": 0.456,
+            "switch_now": 0.179
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.7,
+            "switch_future": 0.215,
+            "switch_now": 0.085
+          },
+          "state_share": {
+            "steady": 0.359,
+            "switch_future": 0.472,
+            "switch_now": 0.169
+          },
+          "telemetry_raw": {
+            "steady": 0.494,
+            "switch_future": 0.352,
+            "switch_now": 0.154
+          },
+          "telemetry_structured": {
+            "steady": 0.631,
+            "switch_future": 0.255,
+            "switch_now": 0.114
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": -6.9,
+          "persistence": 0.0,
+          "state_nowcast": -17.7,
+          "state_oracle (not causal)": 55.9,
+          "state_share": -11.1,
+          "telemetry_raw": -12.1,
+          "telemetry_structured": -44.5
+        }
+      },
+      "h10": {
+        "share_of_time": {
+          "phase_edge": 0.012,
+          "steady": 0.646,
+          "switch_future": 0.26,
+          "switch_now": 0.083
+        },
+        "mae_pct": {
+          "ema": 3.521,
+          "persistence": 3.422,
+          "state_nowcast": 3.609,
+          "state_oracle (not causal)": 1.258,
+          "state_share": 3.287,
+          "telemetry_raw": 3.307,
+          "telemetry_structured": 4.085
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 1.133,
+            "steady": 1.275,
+            "switch_future": 8.45,
+            "switch_now": 5.912
+          },
+          "persistence": {
+            "phase_edge": 2.037,
+            "steady": 0.942,
+            "switch_future": 9.338,
+            "switch_now": 4.4
+          },
+          "state_nowcast": {
+            "phase_edge": 0.642,
+            "steady": 1.014,
+            "switch_future": 9.493,
+            "switch_now": 5.803
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.727,
+            "steady": 1.015,
+            "switch_future": 1.928,
+            "switch_now": 1.123
+          },
+          "state_share": {
+            "phase_edge": 3.317,
+            "steady": 1.021,
+            "switch_future": 8.677,
+            "switch_now": 4.041
+          },
+          "telemetry_raw": {
+            "phase_edge": 4.065,
+            "steady": 1.851,
+            "switch_future": 6.755,
+            "switch_now": 3.741
+          },
+          "telemetry_structured": {
+            "phase_edge": 5.288,
+            "steady": 3.197,
+            "switch_future": 6.324,
+            "switch_now": 3.815
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.004,
+            "steady": 0.234,
+            "switch_future": 0.624,
+            "switch_now": 0.139
+          },
+          "persistence": {
+            "phase_edge": 0.007,
+            "steady": 0.178,
+            "switch_future": 0.709,
+            "switch_now": 0.106
+          },
+          "state_nowcast": {
+            "phase_edge": 0.002,
+            "steady": 0.181,
+            "switch_future": 0.684,
+            "switch_now": 0.133
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.007,
+            "steady": 0.521,
+            "switch_future": 0.398,
+            "switch_now": 0.074
+          },
+          "state_share": {
+            "phase_edge": 0.012,
+            "steady": 0.201,
+            "switch_future": 0.686,
+            "switch_now": 0.102
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.015,
+            "steady": 0.361,
+            "switch_future": 0.531,
+            "switch_now": 0.094
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.015,
+            "steady": 0.505,
+            "switch_future": 0.402,
+            "switch_now": 0.077
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": -2.9,
+          "persistence": 0.0,
+          "state_nowcast": -5.5,
+          "state_oracle (not causal)": 63.2,
+          "state_share": 3.9,
+          "telemetry_raw": 3.4,
+          "telemetry_structured": -19.4
+        }
+      },
+      "h30": {
+        "share_of_time": {
+          "phase_edge": 0.016,
+          "steady": 0.253,
+          "switch_future": 0.645,
+          "switch_now": 0.086
+        },
+        "mae_pct": {
+          "ema": 5.602,
+          "persistence": 5.825,
+          "state_nowcast": 5.768,
+          "state_oracle (not causal)": 1.366,
+          "state_share": 5.559,
+          "telemetry_raw": 4.526,
+          "telemetry_structured": 4.592
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 1.463,
+            "steady": 4.268,
+            "switch_future": 6.179,
+            "switch_now": 5.986
+          },
+          "persistence": {
+            "phase_edge": 0.558,
+            "steady": 1.365,
+            "switch_future": 7.772,
+            "switch_now": 5.348
+          },
+          "state_nowcast": {
+            "phase_edge": 0.26,
+            "steady": 1.461,
+            "switch_future": 7.605,
+            "switch_now": 5.712
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 1.328,
+            "steady": 1.524,
+            "switch_future": 1.312,
+            "switch_now": 1.316
+          },
+          "state_share": {
+            "phase_edge": 2.41,
+            "steady": 6.351,
+            "switch_future": 5.31,
+            "switch_now": 5.691
+          },
+          "telemetry_raw": {
+            "phase_edge": 2.141,
+            "steady": 3.387,
+            "switch_future": 5.206,
+            "switch_now": 3.228
+          },
+          "telemetry_structured": {
+            "phase_edge": 5.914,
+            "steady": 5.753,
+            "switch_future": 4.188,
+            "switch_now": 3.952
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.004,
+            "steady": 0.193,
+            "switch_future": 0.711,
+            "switch_now": 0.092
+          },
+          "persistence": {
+            "phase_edge": 0.002,
+            "steady": 0.059,
+            "switch_future": 0.86,
+            "switch_now": 0.079
+          },
+          "state_nowcast": {
+            "phase_edge": 0.001,
+            "steady": 0.064,
+            "switch_future": 0.85,
+            "switch_now": 0.085
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.016,
+            "steady": 0.282,
+            "switch_future": 0.619,
+            "switch_now": 0.083
+          },
+          "state_share": {
+            "phase_edge": 0.007,
+            "steady": 0.289,
+            "switch_future": 0.616,
+            "switch_now": 0.088
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.008,
+            "steady": 0.189,
+            "switch_future": 0.742,
+            "switch_now": 0.061
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.021,
+            "steady": 0.317,
+            "switch_future": 0.588,
+            "switch_now": 0.074
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 3.8,
+          "persistence": 0.0,
+          "state_nowcast": 1.0,
+          "state_oracle (not causal)": 76.5,
+          "state_share": 4.6,
+          "telemetry_raw": 22.3,
+          "telemetry_structured": 21.2
+        }
+      }
+    },
+    "20261211T014055Z_e0_calibration_r3": {
+      "h1": {
+        "share_of_time": {
+          "phase_edge": 0.004,
+          "steady": 0.742,
+          "switch_future": 0.056,
+          "switch_now": 0.197
+        },
+        "mae_pct": {
+          "ema": 2.406,
+          "persistence": 2.406,
+          "state_nowcast": 2.597,
+          "state_oracle (not causal)": 1.546,
+          "state_share": 3.031,
+          "telemetry_raw": 3.024,
+          "telemetry_structured": 3.232
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 0.141,
+            "steady": 1.336,
+            "switch_future": 10.043,
+            "switch_now": 4.323
+          },
+          "persistence": {
+            "phase_edge": 0.141,
+            "steady": 1.336,
+            "switch_future": 10.043,
+            "switch_now": 4.323
+          },
+          "state_nowcast": {
+            "phase_edge": 0.141,
+            "steady": 1.254,
+            "switch_future": 15.008,
+            "switch_now": 4.194
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.141,
+            "steady": 1.155,
+            "switch_future": 3.997,
+            "switch_now": 2.358
+          },
+          "state_share": {
+            "phase_edge": 2.447,
+            "steady": 1.265,
+            "switch_future": 13.442,
+            "switch_now": 6.742
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.616,
+            "steady": 1.878,
+            "switch_future": 10.843,
+            "switch_now": 5.178
+          },
+          "telemetry_structured": {
+            "phase_edge": 1.25,
+            "steady": 2.198,
+            "switch_future": 12.219,
+            "switch_now": 4.625
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.0,
+            "steady": 0.412,
+            "switch_future": 0.233,
+            "switch_now": 0.355
+          },
+          "persistence": {
+            "phase_edge": 0.0,
+            "steady": 0.412,
+            "switch_future": 0.233,
+            "switch_now": 0.355
+          },
+          "state_nowcast": {
+            "phase_edge": 0.0,
+            "steady": 0.359,
+            "switch_future": 0.322,
+            "switch_now": 0.319
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.0,
+            "steady": 0.554,
+            "switch_future": 0.144,
+            "switch_now": 0.301
+          },
+          "state_share": {
+            "phase_edge": 0.003,
+            "steady": 0.31,
+            "switch_future": 0.247,
+            "switch_now": 0.439
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.001,
+            "steady": 0.461,
+            "switch_future": 0.2,
+            "switch_now": 0.338
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.002,
+            "steady": 0.505,
+            "switch_future": 0.211,
+            "switch_now": 0.282
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 0.0,
+          "persistence": 0.0,
+          "state_nowcast": -7.9,
+          "state_oracle (not causal)": 35.7,
+          "state_share": -26.0,
+          "telemetry_raw": -25.7,
+          "telemetry_structured": -34.3
+        }
+      },
+      "h5": {
+        "share_of_time": {
+          "phase_edge": 0.005,
+          "steady": 0.569,
+          "switch_future": 0.248,
+          "switch_now": 0.179
+        },
+        "mae_pct": {
+          "ema": 4.179,
+          "persistence": 4.139,
+          "state_nowcast": 3.889,
+          "state_oracle (not causal)": 1.453,
+          "state_share": 3.85,
+          "telemetry_raw": 3.841,
+          "telemetry_structured": 4.111
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 3.361,
+            "steady": 1.529,
+            "switch_future": 9.267,
+            "switch_now": 5.582
+          },
+          "persistence": {
+            "phase_edge": 0.61,
+            "steady": 1.321,
+            "switch_future": 10.057,
+            "switch_now": 4.996
+          },
+          "state_nowcast": {
+            "phase_edge": 0.798,
+            "steady": 1.064,
+            "switch_future": 10.055,
+            "switch_now": 4.412
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.798,
+            "steady": 0.866,
+            "switch_future": 2.365,
+            "switch_now": 2.074
+          },
+          "state_share": {
+            "phase_edge": 3.328,
+            "steady": 1.033,
+            "switch_future": 9.146,
+            "switch_now": 5.484
+          },
+          "telemetry_raw": {
+            "phase_edge": 5.464,
+            "steady": 2.103,
+            "switch_future": 7.099,
+            "switch_now": 4.816
+          },
+          "telemetry_structured": {
+            "phase_edge": 3.441,
+            "steady": 2.814,
+            "switch_future": 7.123,
+            "switch_now": 4.078
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.004,
+            "steady": 0.208,
+            "switch_future": 0.549,
+            "switch_now": 0.239
+          },
+          "persistence": {
+            "phase_edge": 0.001,
+            "steady": 0.181,
+            "switch_future": 0.602,
+            "switch_now": 0.216
+          },
+          "state_nowcast": {
+            "phase_edge": 0.001,
+            "steady": 0.156,
+            "switch_future": 0.64,
+            "switch_now": 0.203
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.003,
+            "steady": 0.339,
+            "switch_future": 0.403,
+            "switch_now": 0.255
+          },
+          "state_share": {
+            "phase_edge": 0.004,
+            "steady": 0.153,
+            "switch_future": 0.588,
+            "switch_now": 0.255
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.007,
+            "steady": 0.311,
+            "switch_future": 0.458,
+            "switch_now": 0.224
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.004,
+            "steady": 0.389,
+            "switch_future": 0.429,
+            "switch_now": 0.177
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": -1.0,
+          "persistence": 0.0,
+          "state_nowcast": 6.0,
+          "state_oracle (not causal)": 64.9,
+          "state_share": 7.0,
+          "telemetry_raw": 7.2,
+          "telemetry_structured": 0.7
+        }
+      },
+      "h10": {
+        "share_of_time": {
+          "phase_edge": 0.016,
+          "steady": 0.348,
+          "switch_future": 0.434,
+          "switch_now": 0.201
+        },
+        "mae_pct": {
+          "ema": 5.393,
+          "persistence": 5.592,
+          "state_nowcast": 5.283,
+          "state_oracle (not causal)": 1.744,
+          "state_share": 4.974,
+          "telemetry_raw": 4.738,
+          "telemetry_structured": 4.705
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 6.744,
+            "steady": 1.715,
+            "switch_future": 7.988,
+            "switch_now": 6.051
+          },
+          "persistence": {
+            "phase_edge": 2.3,
+            "steady": 1.282,
+            "switch_future": 8.889,
+            "switch_now": 6.205
+          },
+          "state_nowcast": {
+            "phase_edge": 2.336,
+            "steady": 0.881,
+            "switch_future": 9.097,
+            "switch_now": 4.912
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 2.336,
+            "steady": 0.696,
+            "switch_future": 2.55,
+            "switch_now": 1.771
+          },
+          "state_share": {
+            "phase_edge": 3.744,
+            "steady": 0.896,
+            "switch_future": 8.511,
+            "switch_now": 4.498
+          },
+          "telemetry_raw": {
+            "phase_edge": 4.915,
+            "steady": 2.713,
+            "switch_future": 6.554,
+            "switch_now": 4.306
+          },
+          "telemetry_structured": {
+            "phase_edge": 7.386,
+            "steady": 3.019,
+            "switch_future": 6.499,
+            "switch_now": 3.529
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.021,
+            "steady": 0.111,
+            "switch_future": 0.643,
+            "switch_now": 0.225
+          },
+          "persistence": {
+            "phase_edge": 0.007,
+            "steady": 0.08,
+            "switch_future": 0.691,
+            "switch_now": 0.223
+          },
+          "state_nowcast": {
+            "phase_edge": 0.007,
+            "steady": 0.058,
+            "switch_future": 0.748,
+            "switch_now": 0.187
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.022,
+            "steady": 0.139,
+            "switch_future": 0.635,
+            "switch_now": 0.204
+          },
+          "state_share": {
+            "phase_edge": 0.012,
+            "steady": 0.063,
+            "switch_future": 0.743,
+            "switch_now": 0.182
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.017,
+            "steady": 0.2,
+            "switch_future": 0.601,
+            "switch_now": 0.183
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.026,
+            "steady": 0.224,
+            "switch_future": 0.6,
+            "switch_now": 0.151
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 3.6,
+          "persistence": 0.0,
+          "state_nowcast": 5.5,
+          "state_oracle (not causal)": 68.8,
+          "state_share": 11.1,
+          "telemetry_raw": 15.3,
+          "telemetry_structured": 15.9
+        }
+      },
+      "h30": {
+        "share_of_time": {
+          "phase_edge": 0.004,
+          "steady": 0.124,
+          "switch_future": 0.674,
+          "switch_now": 0.197
+        },
+        "mae_pct": {
+          "ema": 5.346,
+          "persistence": 7.119,
+          "state_nowcast": 6.696,
+          "state_oracle (not causal)": 0.985,
+          "state_share": 5.295,
+          "telemetry_raw": 4.281,
+          "telemetry_structured": 3.829
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 9.339,
+            "steady": 2.981,
+            "switch_future": 5.7,
+            "switch_now": 5.54
+          },
+          "persistence": {
+            "phase_edge": 0.089,
+            "steady": 0.627,
+            "switch_future": 8.154,
+            "switch_now": 7.829
+          },
+          "state_nowcast": {
+            "phase_edge": 0.118,
+            "steady": 0.35,
+            "switch_future": 7.947,
+            "switch_now": 6.57
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.118,
+            "steady": 0.35,
+            "switch_future": 1.048,
+            "switch_now": 1.188
+          },
+          "state_share": {
+            "phase_edge": 9.356,
+            "steady": 2.107,
+            "switch_future": 6.166,
+            "switch_now": 4.242
+          },
+          "telemetry_raw": {
+            "phase_edge": 6.409,
+            "steady": 3.855,
+            "switch_future": 4.67,
+            "switch_now": 3.172
+          },
+          "telemetry_structured": {
+            "phase_edge": 6.072,
+            "steady": 4.299,
+            "switch_future": 3.966,
+            "switch_now": 3.02
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.007,
+            "steady": 0.069,
+            "switch_future": 0.719,
+            "switch_now": 0.205
+          },
+          "persistence": {
+            "phase_edge": 0.0,
+            "steady": 0.011,
+            "switch_future": 0.772,
+            "switch_now": 0.217
+          },
+          "state_nowcast": {
+            "phase_edge": 0.0,
+            "steady": 0.006,
+            "switch_future": 0.8,
+            "switch_now": 0.194
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.001,
+            "steady": 0.044,
+            "switch_future": 0.717,
+            "switch_now": 0.238
+          },
+          "state_share": {
+            "phase_edge": 0.008,
+            "steady": 0.05,
+            "switch_future": 0.785,
+            "switch_now": 0.158
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.006,
+            "steady": 0.112,
+            "switch_future": 0.735,
+            "switch_now": 0.146
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.007,
+            "steady": 0.14,
+            "switch_future": 0.698,
+            "switch_now": 0.156
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 24.9,
+          "persistence": 0.0,
+          "state_nowcast": 5.9,
+          "state_oracle (not causal)": 86.2,
+          "state_share": 25.6,
+          "telemetry_raw": 39.9,
+          "telemetry_structured": 46.2
+        }
+      }
+    },
+    "20261211T020644Z_e0_cpu_coupling_r1": {
+      "h1": {
+        "share_of_time": {
+          "edge_future": 0.017,
+          "steady": 0.973,
+          "switch_future": 0.003,
+          "switch_now": 0.007
+        },
+        "mae_pct": {
+          "ema": 0.336,
+          "persistence": 0.336,
+          "schedule_aware": 0.416,
+          "state_nowcast": 0.424,
+          "state_oracle (not causal)": 0.418,
+          "state_share": 0.413,
+          "telemetry_raw": 1.374,
+          "telemetry_structured": 2.471
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "edge_future": 0.174,
+            "steady": 0.311,
+            "switch_future": 8.228,
+            "switch_now": 0.363
+          },
+          "persistence": {
+            "edge_future": 0.174,
+            "steady": 0.311,
+            "switch_future": 8.228,
+            "switch_now": 0.363
+          },
+          "schedule_aware": {
+            "edge_future": 0.178,
+            "steady": 0.37,
+            "switch_future": 8.228,
+            "switch_now": 3.835
+          },
+          "state_nowcast": {
+            "edge_future": 0.174,
+            "steady": 0.378,
+            "switch_future": 8.228,
+            "switch_now": 3.835
+          },
+          "state_oracle (not causal)": {
+            "edge_future": 0.174,
+            "steady": 0.376,
+            "switch_future": 7.038,
+            "switch_now": 3.835
+          },
+          "state_share": {
+            "edge_future": 0.319,
+            "steady": 0.374,
+            "switch_future": 7.687,
+            "switch_now": 2.786
+          },
+          "telemetry_raw": {
+            "edge_future": 1.116,
+            "steady": 1.345,
+            "switch_future": 9.766,
+            "switch_now": 1.991
+          },
+          "telemetry_structured": {
+            "edge_future": 2.467,
+            "steady": 2.442,
+            "switch_future": 3.652,
+            "switch_now": 6.164
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "edge_future": 0.009,
+            "steady": 0.903,
+            "switch_future": 0.082,
+            "switch_now": 0.007
+          },
+          "persistence": {
+            "edge_future": 0.009,
+            "steady": 0.903,
+            "switch_future": 0.082,
+            "switch_now": 0.007
+          },
+          "schedule_aware": {
+            "edge_future": 0.007,
+            "steady": 0.866,
+            "switch_future": 0.066,
+            "switch_now": 0.061
+          },
+          "state_nowcast": {
+            "edge_future": 0.007,
+            "steady": 0.868,
+            "switch_future": 0.065,
+            "switch_now": 0.06
+          },
+          "state_oracle (not causal)": {
+            "edge_future": 0.007,
+            "steady": 0.876,
+            "switch_future": 0.056,
+            "switch_now": 0.061
+          },
+          "state_share": {
+            "edge_future": 0.013,
+            "steady": 0.88,
+            "switch_future": 0.062,
+            "switch_now": 0.045
+          },
+          "telemetry_raw": {
+            "edge_future": 0.014,
+            "steady": 0.953,
+            "switch_future": 0.024,
+            "switch_now": 0.01
+          },
+          "telemetry_structured": {
+            "edge_future": 0.017,
+            "steady": 0.962,
+            "switch_future": 0.005,
+            "switch_now": 0.017
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 0.0,
+          "persistence": 0.0,
+          "schedule_aware": -23.8,
+          "state_nowcast": -26.2,
+          "state_oracle (not causal)": -24.4,
+          "state_share": -22.9,
+          "telemetry_raw": -308.9,
+          "telemetry_structured": -635.4
+        }
+      },
+      "h5": {
+        "share_of_time": {
+          "edge_future": 0.079,
+          "steady": 0.901,
+          "switch_future": 0.017,
+          "switch_now": 0.003
+        },
+        "mae_pct": {
+          "ema": 0.629,
+          "persistence": 0.579,
+          "schedule_aware": 0.593,
+          "state_nowcast": 0.645,
+          "state_oracle (not causal)": 0.511,
+          "state_share": 0.614,
+          "telemetry_raw": 1.954,
+          "telemetry_structured": 2.795
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "edge_future": 0.775,
+            "steady": 0.363,
+            "switch_future": 13.301,
+            "switch_now": 5.411
+          },
+          "persistence": {
+            "edge_future": 0.821,
+            "steady": 0.349,
+            "switch_future": 11.939,
+            "switch_now": 0.038
+          },
+          "schedule_aware": {
+            "edge_future": 0.412,
+            "steady": 0.357,
+            "switch_future": 13.315,
+            "switch_now": 4.635
+          },
+          "state_nowcast": {
+            "edge_future": 0.789,
+            "steady": 0.382,
+            "switch_future": 13.315,
+            "switch_now": 4.635
+          },
+          "state_oracle (not causal)": {
+            "edge_future": 0.831,
+            "steady": 0.394,
+            "switch_future": 4.463,
+            "switch_now": 4.635
+          },
+          "state_share": {
+            "edge_future": 0.768,
+            "steady": 0.385,
+            "switch_future": 11.399,
+            "switch_now": 4.597
+          },
+          "telemetry_raw": {
+            "edge_future": 2.039,
+            "steady": 1.786,
+            "switch_future": 10.742,
+            "switch_now": 1.209
+          },
+          "telemetry_structured": {
+            "edge_future": 2.791,
+            "steady": 2.663,
+            "switch_future": 8.699,
+            "switch_now": 8.781
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "edge_future": 0.097,
+            "steady": 0.52,
+            "switch_future": 0.354,
+            "switch_now": 0.029
+          },
+          "persistence": {
+            "edge_future": 0.112,
+            "steady": 0.543,
+            "switch_future": 0.345,
+            "switch_now": 0.0
+          },
+          "schedule_aware": {
+            "edge_future": 0.055,
+            "steady": 0.543,
+            "switch_future": 0.376,
+            "switch_now": 0.026
+          },
+          "state_nowcast": {
+            "edge_future": 0.096,
+            "steady": 0.534,
+            "switch_future": 0.346,
+            "switch_now": 0.024
+          },
+          "state_oracle (not causal)": {
+            "edge_future": 0.128,
+            "steady": 0.695,
+            "switch_future": 0.146,
+            "switch_now": 0.03
+          },
+          "state_share": {
+            "edge_future": 0.098,
+            "steady": 0.566,
+            "switch_future": 0.311,
+            "switch_now": 0.025
+          },
+          "telemetry_raw": {
+            "edge_future": 0.082,
+            "steady": 0.824,
+            "switch_future": 0.092,
+            "switch_now": 0.002
+          },
+          "telemetry_structured": {
+            "edge_future": 0.079,
+            "steady": 0.859,
+            "switch_future": 0.052,
+            "switch_now": 0.011
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": -8.6,
+          "persistence": 0.0,
+          "schedule_aware": -2.4,
+          "state_nowcast": -11.4,
+          "state_oracle (not causal)": 11.7,
+          "state_share": -6.0,
+          "telemetry_raw": -237.5,
+          "telemetry_structured": -382.7
+        }
+      },
+      "h10": {
+        "share_of_time": {
+          "edge_future": 0.149,
+          "steady": 0.823,
+          "switch_future": 0.025,
+          "switch_now": 0.003
+        },
+        "mae_pct": {
+          "ema": 0.826,
+          "persistence": 0.733,
+          "schedule_aware": 0.653,
+          "state_nowcast": 0.777,
+          "state_oracle (not causal)": 0.564,
+          "state_share": 0.79,
+          "telemetry_raw": 1.954,
+          "telemetry_structured": 2.786
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "edge_future": 0.953,
+            "steady": 0.449,
+            "switch_future": 11.063,
+            "switch_now": 10.27
+          },
+          "persistence": {
+            "edge_future": 0.954,
+            "steady": 0.399,
+            "switch_future": 10.378,
+            "switch_now": 0.016
+          },
+          "schedule_aware": {
+            "edge_future": 0.361,
+            "steady": 0.418,
+            "switch_future": 9.893,
+            "switch_now": 1.359
+          },
+          "state_nowcast": {
+            "edge_future": 0.953,
+            "steady": 0.444,
+            "switch_future": 10.482,
+            "switch_now": 1.359
+          },
+          "state_oracle (not causal)": {
+            "edge_future": 0.949,
+            "steady": 0.441,
+            "switch_future": 2.165,
+            "switch_now": 1.359
+          },
+          "state_share": {
+            "edge_future": 0.953,
+            "steady": 0.451,
+            "switch_future": 9.846,
+            "switch_now": 8.455
+          },
+          "telemetry_raw": {
+            "edge_future": 2.017,
+            "steady": 1.712,
+            "switch_future": 9.429,
+            "switch_now": 2.099
+          },
+          "telemetry_structured": {
+            "edge_future": 3.012,
+            "steady": 2.618,
+            "switch_future": 6.754,
+            "switch_now": 3.803
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "edge_future": 0.172,
+            "steady": 0.447,
+            "switch_future": 0.339,
+            "switch_now": 0.042
+          },
+          "persistence": {
+            "edge_future": 0.193,
+            "steady": 0.448,
+            "switch_future": 0.359,
+            "switch_now": 0.0
+          },
+          "schedule_aware": {
+            "edge_future": 0.082,
+            "steady": 0.527,
+            "switch_future": 0.384,
+            "switch_now": 0.007
+          },
+          "state_nowcast": {
+            "edge_future": 0.182,
+            "steady": 0.47,
+            "switch_future": 0.342,
+            "switch_now": 0.006
+          },
+          "state_oracle (not causal)": {
+            "edge_future": 0.25,
+            "steady": 0.644,
+            "switch_future": 0.097,
+            "switch_now": 0.008
+          },
+          "state_share": {
+            "edge_future": 0.179,
+            "steady": 0.469,
+            "switch_future": 0.316,
+            "switch_now": 0.036
+          },
+          "telemetry_raw": {
+            "edge_future": 0.153,
+            "steady": 0.721,
+            "switch_future": 0.122,
+            "switch_now": 0.004
+          },
+          "telemetry_structured": {
+            "edge_future": 0.161,
+            "steady": 0.773,
+            "switch_future": 0.061,
+            "switch_now": 0.005
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": -12.7,
+          "persistence": 0.0,
+          "schedule_aware": 10.9,
+          "state_nowcast": -6.0,
+          "state_oracle (not causal)": 23.1,
+          "state_share": -7.8,
+          "telemetry_raw": -166.6,
+          "telemetry_structured": -280.1
+        }
+      },
+      "h30": {
+        "share_of_time": {
+          "edge_future": 0.434,
+          "steady": 0.502,
+          "switch_future": 0.061,
+          "switch_now": 0.003
+        },
+        "mae_pct": {
+          "ema": 1.687,
+          "persistence": 1.307,
+          "schedule_aware": 0.947,
+          "state_nowcast": 1.302,
+          "state_oracle (not causal)": 0.764,
+          "state_share": 2.261,
+          "telemetry_raw": 2.84,
+          "telemetry_structured": 4.075
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "edge_future": 0.963,
+            "steady": 1.2,
+            "switch_future": 9.955,
+            "switch_now": 16.707
+          },
+          "persistence": {
+            "edge_future": 1.04,
+            "steady": 0.496,
+            "switch_future": 9.896,
+            "switch_now": 0.38
+          },
+          "schedule_aware": {
+            "edge_future": 0.351,
+            "steady": 0.409,
+            "switch_future": 9.531,
+            "switch_now": 1.75
+          },
+          "state_nowcast": {
+            "edge_future": 1.105,
+            "steady": 0.454,
+            "switch_future": 9.619,
+            "switch_now": 1.75
+          },
+          "state_oracle (not causal)": {
+            "edge_future": 1.037,
+            "steady": 0.468,
+            "switch_future": 1.192,
+            "switch_now": 1.75
+          },
+          "state_share": {
+            "edge_future": 1.582,
+            "steady": 2.298,
+            "switch_future": 6.288,
+            "switch_now": 10.788
+          },
+          "telemetry_raw": {
+            "edge_future": 2.817,
+            "steady": 2.354,
+            "switch_future": 6.872,
+            "switch_now": 4.982
+          },
+          "telemetry_structured": {
+            "edge_future": 4.181,
+            "steady": 3.813,
+            "switch_future": 5.612,
+            "switch_now": 1.685
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "edge_future": 0.248,
+            "steady": 0.357,
+            "switch_future": 0.361,
+            "switch_now": 0.035
+          },
+          "persistence": {
+            "edge_future": 0.345,
+            "steady": 0.191,
+            "switch_future": 0.463,
+            "switch_now": 0.001
+          },
+          "schedule_aware": {
+            "edge_future": 0.161,
+            "steady": 0.217,
+            "switch_future": 0.616,
+            "switch_now": 0.006
+          },
+          "state_nowcast": {
+            "edge_future": 0.368,
+            "steady": 0.175,
+            "switch_future": 0.452,
+            "switch_now": 0.005
+          },
+          "state_oracle (not causal)": {
+            "edge_future": 0.589,
+            "steady": 0.308,
+            "switch_future": 0.096,
+            "switch_now": 0.008
+          },
+          "state_share": {
+            "edge_future": 0.303,
+            "steady": 0.51,
+            "switch_future": 0.17,
+            "switch_now": 0.017
+          },
+          "telemetry_raw": {
+            "edge_future": 0.43,
+            "steady": 0.416,
+            "switch_future": 0.148,
+            "switch_now": 0.006
+          },
+          "telemetry_structured": {
+            "edge_future": 0.445,
+            "steady": 0.469,
+            "switch_future": 0.084,
+            "switch_now": 0.001
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": -29.1,
+          "persistence": 0.0,
+          "schedule_aware": 27.5,
+          "state_nowcast": 0.4,
+          "state_oracle (not causal)": 41.5,
+          "state_share": -73.0,
+          "telemetry_raw": -117.3,
+          "telemetry_structured": -211.8
+        }
+      }
+    },
+    "20261211T203338Z_e0_saturation_sweep_r1": {
+      "h1": {
+        "share_of_time": {
+          "phase_edge": 0.003,
+          "steady": 0.519,
+          "switch_future": 0.117,
+          "switch_now": 0.36
+        },
+        "mae_pct": {
+          "ema": 5.431,
+          "persistence": 5.431,
+          "state_nowcast": 6.17,
+          "state_oracle (not causal)": 2.682,
+          "state_share": 6.039,
+          "telemetry_raw": 5.926,
+          "telemetry_structured": 6.55
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 6.169,
+            "steady": 3.657,
+            "switch_future": 11.832,
+            "switch_now": 5.897
+          },
+          "persistence": {
+            "phase_edge": 6.169,
+            "steady": 3.657,
+            "switch_future": 11.832,
+            "switch_now": 5.897
+          },
+          "state_nowcast": {
+            "phase_edge": 15.06,
+            "steady": 3.693,
+            "switch_future": 15.266,
+            "switch_now": 6.695
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 3.729,
+            "steady": 2.319,
+            "switch_future": 3.363,
+            "switch_now": 2.974
+          },
+          "state_share": {
+            "phase_edge": 7.342,
+            "steady": 3.438,
+            "switch_future": 12.789,
+            "switch_now": 7.58
+          },
+          "telemetry_raw": {
+            "phase_edge": 7.146,
+            "steady": 4.169,
+            "switch_future": 11.623,
+            "switch_now": 6.592
+          },
+          "telemetry_structured": {
+            "phase_edge": 11.479,
+            "steady": 4.809,
+            "switch_future": 13.158,
+            "switch_now": 6.86
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.004,
+            "steady": 0.35,
+            "switch_future": 0.255,
+            "switch_now": 0.391
+          },
+          "persistence": {
+            "phase_edge": 0.004,
+            "steady": 0.35,
+            "switch_future": 0.255,
+            "switch_now": 0.391
+          },
+          "state_nowcast": {
+            "phase_edge": 0.008,
+            "steady": 0.311,
+            "switch_future": 0.29,
+            "switch_now": 0.391
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.005,
+            "steady": 0.449,
+            "switch_future": 0.147,
+            "switch_now": 0.399
+          },
+          "state_share": {
+            "phase_edge": 0.004,
+            "steady": 0.295,
+            "switch_future": 0.248,
+            "switch_now": 0.452
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.004,
+            "steady": 0.365,
+            "switch_future": 0.23,
+            "switch_now": 0.401
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.006,
+            "steady": 0.381,
+            "switch_future": 0.235,
+            "switch_now": 0.377
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 0.0,
+          "persistence": 0.0,
+          "state_nowcast": -13.6,
+          "state_oracle (not causal)": 50.6,
+          "state_share": -11.2,
+          "telemetry_raw": -9.1,
+          "telemetry_structured": -20.6
+        }
+      },
+      "h5": {
+        "share_of_time": {
+          "phase_edge": 0.003,
+          "steady": 0.266,
+          "switch_future": 0.366,
+          "switch_now": 0.365
+        },
+        "mae_pct": {
+          "ema": 5.455,
+          "persistence": 6.488,
+          "state_nowcast": 6.862,
+          "state_oracle (not causal)": 1.571,
+          "state_share": 4.688,
+          "telemetry_raw": 5.138,
+          "telemetry_structured": 5.516
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 5.567,
+            "steady": 2.398,
+            "switch_future": 7.478,
+            "switch_now": 5.648
+          },
+          "persistence": {
+            "phase_edge": 5.975,
+            "steady": 2.598,
+            "switch_future": 8.53,
+            "switch_now": 7.273
+          },
+          "state_nowcast": {
+            "phase_edge": 9.31,
+            "steady": 2.527,
+            "switch_future": 8.945,
+            "switch_now": 7.909
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 3.804,
+            "steady": 1.213,
+            "switch_future": 1.749,
+            "switch_now": 1.638
+          },
+          "state_share": {
+            "phase_edge": 7.322,
+            "steady": 2.141,
+            "switch_future": 6.495,
+            "switch_now": 4.707
+          },
+          "telemetry_raw": {
+            "phase_edge": 10.824,
+            "steady": 3.595,
+            "switch_future": 5.61,
+            "switch_now": 5.745
+          },
+          "telemetry_structured": {
+            "phase_edge": 14.823,
+            "steady": 4.213,
+            "switch_future": 5.908,
+            "switch_now": 6.005
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.003,
+            "steady": 0.117,
+            "switch_future": 0.502,
+            "switch_now": 0.378
+          },
+          "persistence": {
+            "phase_edge": 0.002,
+            "steady": 0.106,
+            "switch_future": 0.482,
+            "switch_now": 0.41
+          },
+          "state_nowcast": {
+            "phase_edge": 0.003,
+            "steady": 0.098,
+            "switch_future": 0.478,
+            "switch_now": 0.421
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.006,
+            "steady": 0.205,
+            "switch_future": 0.408,
+            "switch_now": 0.381
+          },
+          "state_share": {
+            "phase_edge": 0.004,
+            "steady": 0.121,
+            "switch_future": 0.508,
+            "switch_now": 0.367
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.005,
+            "steady": 0.186,
+            "switch_future": 0.4,
+            "switch_now": 0.409
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.007,
+            "steady": 0.203,
+            "switch_future": 0.392,
+            "switch_now": 0.398
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 15.9,
+          "persistence": 0.0,
+          "state_nowcast": -5.8,
+          "state_oracle (not causal)": 75.8,
+          "state_share": 27.7,
+          "telemetry_raw": 20.8,
+          "telemetry_structured": 15.0
+        }
+      },
+      "h10": {
+        "share_of_time": {
+          "phase_edge": 0.008,
+          "steady": 0.13,
+          "switch_future": 0.49,
+          "switch_now": 0.373
+        },
+        "mae_pct": {
+          "ema": 5.422,
+          "persistence": 6.658,
+          "state_nowcast": 7.119,
+          "state_oracle (not causal)": 1.274,
+          "state_share": 4.386,
+          "telemetry_raw": 4.585,
+          "telemetry_structured": 4.994
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "phase_edge": 1.17,
+            "steady": 2.49,
+            "switch_future": 6.324,
+            "switch_now": 5.344
+          },
+          "persistence": {
+            "phase_edge": 0.925,
+            "steady": 2.814,
+            "switch_future": 7.252,
+            "switch_now": 7.333
+          },
+          "state_nowcast": {
+            "phase_edge": 0.648,
+            "steady": 2.305,
+            "switch_future": 7.639,
+            "switch_now": 8.243
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.362,
+            "steady": 1.08,
+            "switch_future": 1.265,
+            "switch_now": 1.372
+          },
+          "state_share": {
+            "phase_edge": 1.268,
+            "steady": 1.855,
+            "switch_future": 5.366,
+            "switch_now": 4.042
+          },
+          "telemetry_raw": {
+            "phase_edge": 6.669,
+            "steady": 4.209,
+            "switch_future": 4.33,
+            "switch_now": 5.007
+          },
+          "telemetry_structured": {
+            "phase_edge": 3.35,
+            "steady": 4.662,
+            "switch_future": 4.732,
+            "switch_now": 5.488
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "phase_edge": 0.002,
+            "steady": 0.06,
+            "switch_future": 0.571,
+            "switch_now": 0.368
+          },
+          "persistence": {
+            "phase_edge": 0.001,
+            "steady": 0.055,
+            "switch_future": 0.533,
+            "switch_now": 0.411
+          },
+          "state_nowcast": {
+            "phase_edge": 0.001,
+            "steady": 0.042,
+            "switch_future": 0.526,
+            "switch_now": 0.432
+          },
+          "state_oracle (not causal)": {
+            "phase_edge": 0.002,
+            "steady": 0.11,
+            "switch_future": 0.486,
+            "switch_now": 0.402
+          },
+          "state_share": {
+            "phase_edge": 0.002,
+            "steady": 0.055,
+            "switch_future": 0.599,
+            "switch_now": 0.344
+          },
+          "telemetry_raw": {
+            "phase_edge": 0.011,
+            "steady": 0.119,
+            "switch_future": 0.463,
+            "switch_now": 0.407
+          },
+          "telemetry_structured": {
+            "phase_edge": 0.005,
+            "steady": 0.121,
+            "switch_future": 0.464,
+            "switch_now": 0.41
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 18.6,
+          "persistence": 0.0,
+          "state_nowcast": -6.9,
+          "state_oracle (not causal)": 80.9,
+          "state_share": 34.1,
+          "telemetry_raw": 31.1,
+          "telemetry_structured": 25.0
+        }
+      },
+      "h30": {
+        "share_of_time": {
+          "steady": 0.004,
+          "switch_future": 0.638,
+          "switch_now": 0.358
+        },
+        "mae_pct": {
+          "ema": 3.375,
+          "persistence": 7.249,
+          "state_nowcast": 7.401,
+          "state_oracle (not causal)": 0.997,
+          "state_share": 3.61,
+          "telemetry_raw": 3.496,
+          "telemetry_structured": 4.19
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "steady": 4.116,
+            "switch_future": 3.514,
+            "switch_now": 3.119
+          },
+          "persistence": {
+            "steady": 2.868,
+            "switch_future": 6.967,
+            "switch_now": 7.804
+          },
+          "state_nowcast": {
+            "steady": 6.124,
+            "switch_future": 6.887,
+            "switch_now": 8.332
+          },
+          "state_oracle (not causal)": {
+            "steady": 1.731,
+            "switch_future": 0.996,
+            "switch_now": 0.991
+          },
+          "state_share": {
+            "steady": 2.635,
+            "switch_future": 3.938,
+            "switch_now": 3.038
+          },
+          "telemetry_raw": {
+            "steady": 1.657,
+            "switch_future": 3.421,
+            "switch_now": 3.652
+          },
+          "telemetry_structured": {
+            "steady": 1.835,
+            "switch_future": 4.009,
+            "switch_now": 4.54
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "steady": 0.005,
+            "switch_future": 0.664,
+            "switch_now": 0.33
+          },
+          "persistence": {
+            "steady": 0.002,
+            "switch_future": 0.613,
+            "switch_now": 0.385
+          },
+          "state_nowcast": {
+            "steady": 0.003,
+            "switch_future": 0.594,
+            "switch_now": 0.403
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.007,
+            "switch_future": 0.637,
+            "switch_now": 0.356
+          },
+          "state_share": {
+            "steady": 0.003,
+            "switch_future": 0.696,
+            "switch_now": 0.301
+          },
+          "telemetry_raw": {
+            "steady": 0.002,
+            "switch_future": 0.624,
+            "switch_now": 0.374
+          },
+          "telemetry_structured": {
+            "steady": 0.002,
+            "switch_future": 0.611,
+            "switch_now": 0.387
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 53.4,
+          "persistence": 0.0,
+          "state_nowcast": -2.1,
+          "state_oracle (not causal)": 86.2,
+          "state_share": 50.2,
+          "telemetry_raw": 51.8,
+          "telemetry_structured": 42.2
+        }
+      }
+    },
+    "20261211T222252Z_e2_prefill_bursts_r1": {
+      "h1": {
+        "share_of_time": {
+          "steady": 0.899,
+          "switch_future": 0.03,
+          "switch_now": 0.072
+        },
+        "mae_pct": {
+          "ema": 1.189,
+          "persistence": 1.189,
+          "state_nowcast": 1.345,
+          "state_oracle (not causal)": 0.735,
+          "state_share": 1.753,
+          "telemetry_raw": 3.16,
+          "telemetry_structured": 4.282
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "steady": 0.685,
+            "switch_future": 13.187,
+            "switch_now": 2.535
+          },
+          "persistence": {
+            "steady": 0.685,
+            "switch_future": 13.187,
+            "switch_now": 2.535
+          },
+          "state_nowcast": {
+            "steady": 0.748,
+            "switch_future": 16.266,
+            "switch_now": 2.642
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.602,
+            "switch_future": 3.463,
+            "switch_now": 1.271
+          },
+          "state_share": {
+            "steady": 0.846,
+            "switch_future": 15.522,
+            "switch_now": 7.429
+          },
+          "telemetry_raw": {
+            "steady": 2.63,
+            "switch_future": 12.258,
+            "switch_now": 6.036
+          },
+          "telemetry_structured": {
+            "steady": 3.963,
+            "switch_future": 11.675,
+            "switch_now": 5.22
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "steady": 0.518,
+            "switch_future": 0.329,
+            "switch_now": 0.153
+          },
+          "persistence": {
+            "steady": 0.518,
+            "switch_future": 0.329,
+            "switch_now": 0.153
+          },
+          "state_nowcast": {
+            "steady": 0.5,
+            "switch_future": 0.359,
+            "switch_now": 0.141
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.736,
+            "switch_future": 0.14,
+            "switch_now": 0.124
+          },
+          "state_share": {
+            "steady": 0.433,
+            "switch_future": 0.263,
+            "switch_now": 0.304
+          },
+          "telemetry_raw": {
+            "steady": 0.748,
+            "switch_future": 0.115,
+            "switch_now": 0.137
+          },
+          "telemetry_structured": {
+            "steady": 0.832,
+            "switch_future": 0.081,
+            "switch_now": 0.087
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 0.0,
+          "persistence": 0.0,
+          "state_nowcast": -13.1,
+          "state_oracle (not causal)": 38.2,
+          "state_share": -47.4,
+          "telemetry_raw": -165.8,
+          "telemetry_structured": -260.1
+        }
+      },
+      "h5": {
+        "share_of_time": {
+          "steady": 0.786,
+          "switch_future": 0.142,
+          "switch_now": 0.072
+        },
+        "mae_pct": {
+          "ema": 2.393,
+          "persistence": 2.188,
+          "state_nowcast": 2.331,
+          "state_oracle (not causal)": 0.707,
+          "state_share": 2.522,
+          "telemetry_raw": 4.242,
+          "telemetry_structured": 4.945
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "steady": 0.621,
+            "switch_future": 10.271,
+            "switch_now": 6.199
+          },
+          "persistence": {
+            "steady": 0.581,
+            "switch_future": 10.372,
+            "switch_now": 3.594
+          },
+          "state_nowcast": {
+            "steady": 0.632,
+            "switch_future": 10.898,
+            "switch_now": 3.974
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.48,
+            "switch_future": 1.841,
+            "switch_now": 0.943
+          },
+          "state_share": {
+            "steady": 0.737,
+            "switch_future": 10.187,
+            "switch_now": 6.891
+          },
+          "telemetry_raw": {
+            "steady": 3.578,
+            "switch_future": 6.725,
+            "switch_now": 6.598
+          },
+          "telemetry_structured": {
+            "steady": 4.61,
+            "switch_future": 6.399,
+            "switch_now": 5.734
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "steady": 0.204,
+            "switch_future": 0.609,
+            "switch_now": 0.187
+          },
+          "persistence": {
+            "steady": 0.209,
+            "switch_future": 0.673,
+            "switch_now": 0.118
+          },
+          "state_nowcast": {
+            "steady": 0.213,
+            "switch_future": 0.664,
+            "switch_now": 0.123
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.534,
+            "switch_future": 0.37,
+            "switch_now": 0.096
+          },
+          "state_share": {
+            "steady": 0.23,
+            "switch_future": 0.573,
+            "switch_now": 0.197
+          },
+          "telemetry_raw": {
+            "steady": 0.663,
+            "switch_future": 0.225,
+            "switch_now": 0.112
+          },
+          "telemetry_structured": {
+            "steady": 0.733,
+            "switch_future": 0.184,
+            "switch_now": 0.084
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": -9.4,
+          "persistence": 0.0,
+          "state_nowcast": -6.5,
+          "state_oracle (not causal)": 67.7,
+          "state_share": -15.3,
+          "telemetry_raw": -93.9,
+          "telemetry_structured": -126.0
+        }
+      },
+      "h10": {
+        "share_of_time": {
+          "steady": 0.672,
+          "switch_future": 0.256,
+          "switch_now": 0.072
+        },
+        "mae_pct": {
+          "ema": 3.233,
+          "persistence": 2.983,
+          "state_nowcast": 3.103,
+          "state_oracle (not causal)": 0.649,
+          "state_share": 3.158,
+          "telemetry_raw": 4.737,
+          "telemetry_structured": 5.33
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "steady": 0.863,
+            "switch_future": 8.34,
+            "switch_now": 7.192
+          },
+          "persistence": {
+            "steady": 0.569,
+            "switch_future": 8.883,
+            "switch_now": 4.534
+          },
+          "state_nowcast": {
+            "steady": 0.602,
+            "switch_future": 9.129,
+            "switch_now": 5.028
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.451,
+            "switch_future": 1.148,
+            "switch_now": 0.727
+          },
+          "state_share": {
+            "steady": 0.713,
+            "switch_future": 8.596,
+            "switch_now": 6.645
+          },
+          "telemetry_raw": {
+            "steady": 4.231,
+            "switch_future": 5.526,
+            "switch_now": 6.653
+          },
+          "telemetry_structured": {
+            "steady": 5.217,
+            "switch_future": 5.397,
+            "switch_now": 6.151
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "steady": 0.179,
+            "switch_future": 0.66,
+            "switch_now": 0.161
+          },
+          "persistence": {
+            "steady": 0.128,
+            "switch_future": 0.762,
+            "switch_now": 0.11
+          },
+          "state_nowcast": {
+            "steady": 0.13,
+            "switch_future": 0.753,
+            "switch_now": 0.117
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.467,
+            "switch_future": 0.453,
+            "switch_now": 0.081
+          },
+          "state_share": {
+            "steady": 0.152,
+            "switch_future": 0.696,
+            "switch_now": 0.152
+          },
+          "telemetry_raw": {
+            "steady": 0.6,
+            "switch_future": 0.299,
+            "switch_now": 0.101
+          },
+          "telemetry_structured": {
+            "steady": 0.658,
+            "switch_future": 0.259,
+            "switch_now": 0.083
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": -8.4,
+          "persistence": 0.0,
+          "state_nowcast": -4.0,
+          "state_oracle (not causal)": 78.2,
+          "state_share": -5.9,
+          "telemetry_raw": -58.8,
+          "telemetry_structured": -78.7
+        }
+      },
+      "h30": {
+        "share_of_time": {
+          "steady": 0.359,
+          "switch_future": 0.569,
+          "switch_now": 0.072
+        },
+        "mae_pct": {
+          "ema": 4.79,
+          "persistence": 4.874,
+          "state_nowcast": 4.976,
+          "state_oracle (not causal)": 0.523,
+          "state_share": 5.372,
+          "telemetry_raw": 5.472,
+          "telemetry_structured": 5.702
+        },
+        "mae_pct_by_regime": {
+          "ema": {
+            "steady": 2.001,
+            "switch_future": 6.278,
+            "switch_now": 6.943
+          },
+          "persistence": {
+            "steady": 0.515,
+            "switch_future": 7.475,
+            "switch_now": 6.071
+          },
+          "state_nowcast": {
+            "steady": 0.542,
+            "switch_future": 7.574,
+            "switch_now": 6.563
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.386,
+            "switch_future": 0.603,
+            "switch_now": 0.568
+          },
+          "state_share": {
+            "steady": 4.953,
+            "switch_future": 5.434,
+            "switch_now": 6.973
+          },
+          "telemetry_raw": {
+            "steady": 5.677,
+            "switch_future": 5.221,
+            "switch_now": 6.438
+          },
+          "telemetry_structured": {
+            "steady": 6.089,
+            "switch_future": 5.374,
+            "switch_now": 6.353
+          }
+        },
+        "share_of_error": {
+          "ema": {
+            "steady": 0.15,
+            "switch_future": 0.746,
+            "switch_now": 0.104
+          },
+          "persistence": {
+            "steady": 0.038,
+            "switch_future": 0.872,
+            "switch_now": 0.09
+          },
+          "state_nowcast": {
+            "steady": 0.039,
+            "switch_future": 0.866,
+            "switch_now": 0.095
+          },
+          "state_oracle (not causal)": {
+            "steady": 0.265,
+            "switch_future": 0.657,
+            "switch_now": 0.078
+          },
+          "state_share": {
+            "steady": 0.331,
+            "switch_future": 0.575,
+            "switch_now": 0.094
+          },
+          "telemetry_raw": {
+            "steady": 0.373,
+            "switch_future": 0.543,
+            "switch_now": 0.085
+          },
+          "telemetry_structured": {
+            "steady": 0.384,
+            "switch_future": 0.536,
+            "switch_now": 0.08
+          }
+        },
+        "skill_vs_persistence_pct": {
+          "ema": 1.7,
+          "persistence": 0.0,
+          "state_nowcast": -2.1,
+          "state_oracle (not causal)": 89.3,
+          "state_share": -10.2,
+          "telemetry_raw": -12.3,
+          "telemetry_structured": -17.0
+        }
+      }
+    }
+  },
+  "pooled": {
+    "h1": {
+      "share_of_time": {
+        "edge_future": 0.002,
+        "phase_edge": 0.001,
+        "steady": 0.82,
+        "switch_future": 0.046,
+        "switch_now": 0.13
+      },
+      "mae_pct": {
+        "ema": 2.017,
+        "persistence": 2.017,
+        "state_nowcast": 2.32,
+        "state_oracle (not causal)": 1.16,
+        "state_share": 2.555,
+        "telemetry_raw": 3.46,
+        "telemetry_structured": 4.398
+      },
+      "mae_pct_by_regime": {
+        "ema": {
+          "edge_future": 0.174,
+          "phase_edge": 3.698,
+          "steady": 1.05,
+          "switch_future": 12.054,
+          "switch_now": 4.537
+        },
+        "persistence": {
+          "edge_future": 0.174,
+          "phase_edge": 3.698,
+          "steady": 1.05,
+          "switch_future": 12.054,
+          "switch_now": 4.537
+        },
+        "state_nowcast": {
+          "edge_future": 0.174,
+          "phase_edge": 8.778,
+          "steady": 1.125,
+          "switch_future": 15.577,
+          "switch_now": 5.086
+        },
+        "state_oracle (not causal)": {
+          "edge_future": 0.174,
+          "phase_edge": 2.304,
+          "steady": 0.843,
+          "switch_future": 3.362,
+          "switch_now": 2.369
+        },
+        "state_share": {
+          "edge_future": 0.319,
+          "phase_edge": 4.697,
+          "steady": 1.16,
+          "switch_future": 13.778,
+          "switch_now": 7.344
+        },
+        "telemetry_raw": {
+          "edge_future": 1.116,
+          "phase_edge": 5.369,
+          "steady": 2.566,
+          "switch_future": 11.663,
+          "switch_now": 6.179
+        },
+        "telemetry_structured": {
+          "edge_future": 2.467,
+          "phase_edge": 6.967,
+          "steady": 3.688,
+          "switch_future": 12.366,
+          "switch_now": 6.027
+        }
+      },
+      "share_of_error": {
+        "ema": {
+          "edge_future": 0.0,
+          "phase_edge": 0.002,
+          "steady": 0.427,
+          "switch_future": 0.278,
+          "switch_now": 0.293
+        },
+        "persistence": {
+          "edge_future": 0.0,
+          "phase_edge": 0.002,
+          "steady": 0.427,
+          "switch_future": 0.278,
+          "switch_now": 0.293
+        },
+        "state_nowcast": {
+          "edge_future": 0.0,
+          "phase_edge": 0.004,
+          "steady": 0.398,
+          "switch_future": 0.312,
+          "switch_now": 0.286
+        },
+        "state_oracle (not causal)": {
+          "edge_future": 0.0,
+          "phase_edge": 0.002,
+          "steady": 0.597,
+          "switch_future": 0.135,
+          "switch_now": 0.266
+        },
+        "state_share": {
+          "edge_future": 0.0,
+          "phase_edge": 0.002,
+          "steady": 0.373,
+          "switch_future": 0.251,
+          "switch_now": 0.375
+        },
+        "telemetry_raw": {
+          "edge_future": 0.001,
+          "phase_edge": 0.002,
+          "steady": 0.608,
+          "switch_future": 0.157,
+          "switch_now": 0.233
+        },
+        "telemetry_structured": {
+          "edge_future": 0.001,
+          "phase_edge": 0.002,
+          "steady": 0.688,
+          "switch_future": 0.131,
+          "switch_now": 0.179
+        }
+      },
+      "skill_vs_persistence_pct": {
+        "ema": 0.0,
+        "persistence": 0.0,
+        "state_nowcast": -15.0,
+        "state_oracle (not causal)": 42.5,
+        "state_share": -26.7,
+        "telemetry_raw": -71.5,
+        "telemetry_structured": -118.0
+      },
+      "slowdown_detection": {
+        "ema": {
+          "slowdowns_ge_10pct": 291,
+          "recall": 0.0,
+          "precision_ge_5pct": null
+        },
+        "persistence": {
+          "slowdowns_ge_10pct": 291,
+          "recall": 0.0,
+          "precision_ge_5pct": null
+        },
+        "state_nowcast": {
+          "slowdowns_ge_10pct": 291,
+          "recall": 0.127,
+          "precision_ge_5pct": 0.269
+        },
+        "state_oracle (not causal)": {
+          "slowdowns_ge_10pct": 291,
+          "recall": 0.897,
+          "precision_ge_5pct": 0.738
+        },
+        "state_share": {
+          "slowdowns_ge_10pct": 291,
+          "recall": 0.371,
+          "precision_ge_5pct": 0.29
+        },
+        "telemetry_raw": {
+          "slowdowns_ge_10pct": 291,
+          "recall": 0.089,
+          "precision_ge_5pct": 0.128
+        },
+        "telemetry_structured": {
+          "slowdowns_ge_10pct": 291,
+          "recall": 0.278,
+          "precision_ge_5pct": 0.136
+        }
+      }
+    },
+    "h5": {
+      "share_of_time": {
+        "edge_future": 0.008,
+        "phase_edge": 0.001,
+        "steady": 0.678,
+        "switch_future": 0.181,
+        "switch_now": 0.131
+      },
+      "mae_pct": {
+        "ema": 2.937,
+        "persistence": 3.012,
+        "state_nowcast": 3.201,
+        "state_oracle (not causal)": 0.924,
+        "state_share": 2.871,
+        "telemetry_raw": 4.107,
+        "telemetry_structured": 4.748
+      },
+      "mae_pct_by_regime": {
+        "ema": {
+          "edge_future": 0.775,
+          "phase_edge": 3.246,
+          "steady": 0.767,
+          "switch_future": 9.076,
+          "switch_now": 5.798
+        },
+        "persistence": {
+          "edge_future": 0.821,
+          "phase_edge": 2.945,
+          "steady": 0.736,
+          "switch_future": 9.624,
+          "switch_now": 5.769
+        },
+        "state_nowcast": {
+          "edge_future": 0.789,
+          "phase_edge": 4.227,
+          "steady": 0.805,
+          "switch_future": 10.023,
+          "switch_now": 6.288
+        },
+        "state_oracle (not causal)": {
+          "edge_future": 0.831,
+          "phase_edge": 2.162,
+          "steady": 0.564,
+          "switch_future": 1.882,
+          "switch_now": 1.455
+        },
+        "state_share": {
+          "edge_future": 0.768,
+          "phase_edge": 3.797,
+          "steady": 0.841,
+          "switch_future": 8.623,
+          "switch_now": 5.526
+        },
+        "telemetry_raw": {
+          "edge_future": 2.039,
+          "phase_edge": 9.98,
+          "steady": 3.179,
+          "switch_future": 6.358,
+          "switch_now": 5.85
+        },
+        "telemetry_structured": {
+          "edge_future": 2.791,
+          "phase_edge": 8.33,
+          "steady": 4.152,
+          "switch_future": 6.321,
+          "switch_now": 5.729
+        }
+      },
+      "share_of_error": {
+        "ema": {
+          "edge_future": 0.002,
+          "phase_edge": 0.001,
+          "steady": 0.177,
+          "switch_future": 0.56,
+          "switch_now": 0.259
+        },
+        "persistence": {
+          "edge_future": 0.002,
+          "phase_edge": 0.001,
+          "steady": 0.166,
+          "switch_future": 0.579,
+          "switch_now": 0.251
+        },
+        "state_nowcast": {
+          "edge_future": 0.002,
+          "phase_edge": 0.002,
+          "steady": 0.171,
+          "switch_future": 0.568,
+          "switch_now": 0.258
+        },
+        "state_oracle (not causal)": {
+          "edge_future": 0.007,
+          "phase_edge": 0.003,
+          "steady": 0.414,
+          "switch_future": 0.369,
+          "switch_now": 0.207
+        },
+        "state_share": {
+          "edge_future": 0.002,
+          "phase_edge": 0.002,
+          "steady": 0.199,
+          "switch_future": 0.545,
+          "switch_now": 0.253
+        },
+        "telemetry_raw": {
+          "edge_future": 0.004,
+          "phase_edge": 0.003,
+          "steady": 0.525,
+          "switch_future": 0.281,
+          "switch_now": 0.187
+        },
+        "telemetry_structured": {
+          "edge_future": 0.005,
+          "phase_edge": 0.002,
+          "steady": 0.593,
+          "switch_future": 0.241,
+          "switch_now": 0.158
+        }
+      },
+      "skill_vs_persistence_pct": {
+        "ema": 2.5,
+        "persistence": 0.0,
+        "state_nowcast": -6.3,
+        "state_oracle (not causal)": 69.3,
+        "state_share": 4.7,
+        "telemetry_raw": -36.4,
+        "telemetry_structured": -57.6
+      },
+      "slowdown_detection": {
+        "ema": {
+          "slowdowns_ge_10pct": 337,
+          "recall": 0.098,
+          "precision_ge_5pct": 0.35
+        },
+        "persistence": {
+          "slowdowns_ge_10pct": 337,
+          "recall": 0.0,
+          "precision_ge_5pct": null
+        },
+        "state_nowcast": {
+          "slowdowns_ge_10pct": 337,
+          "recall": 0.071,
+          "precision_ge_5pct": 0.457
+        },
+        "state_oracle (not causal)": {
+          "slowdowns_ge_10pct": 337,
+          "recall": 0.997,
+          "precision_ge_5pct": 0.88
+        },
+        "state_share": {
+          "slowdowns_ge_10pct": 337,
+          "recall": 0.282,
+          "precision_ge_5pct": 0.473
+        },
+        "telemetry_raw": {
+          "slowdowns_ge_10pct": 337,
+          "recall": 0.344,
+          "precision_ge_5pct": 0.242
+        },
+        "telemetry_structured": {
+          "slowdowns_ge_10pct": 337,
+          "recall": 0.448,
+          "precision_ge_5pct": 0.164
+        }
+      }
+    },
+    "h10": {
+      "share_of_time": {
+        "edge_future": 0.014,
+        "phase_edge": 0.005,
+        "steady": 0.554,
+        "switch_future": 0.294,
+        "switch_now": 0.133
+      },
+      "mae_pct": {
+        "ema": 3.562,
+        "persistence": 3.665,
+        "state_nowcast": 3.844,
+        "state_oracle (not causal)": 0.875,
+        "state_share": 3.3,
+        "telemetry_raw": 4.352,
+        "telemetry_structured": 4.917
+      },
+      "mae_pct_by_regime": {
+        "ema": {
+          "edge_future": 0.953,
+          "phase_edge": 2.0,
+          "steady": 0.926,
+          "switch_future": 7.575,
+          "switch_now": 6.004
+        },
+        "persistence": {
+          "edge_future": 0.954,
+          "phase_edge": 1.158,
+          "steady": 0.678,
+          "switch_future": 8.3,
+          "switch_now": 6.238
+        },
+        "state_nowcast": {
+          "edge_future": 0.953,
+          "phase_edge": 1.142,
+          "steady": 0.69,
+          "switch_future": 8.595,
+          "switch_now": 6.886
+        },
+        "state_oracle (not causal)": {
+          "edge_future": 0.949,
+          "phase_edge": 1.062,
+          "steady": 0.523,
+          "switch_future": 1.373,
+          "switch_now": 1.224
+        },
+        "state_share": {
+          "edge_future": 0.953,
+          "phase_edge": 1.806,
+          "steady": 0.751,
+          "switch_future": 7.471,
+          "switch_now": 5.003
+        },
+        "telemetry_raw": {
+          "edge_future": 2.017,
+          "phase_edge": 5.671,
+          "steady": 3.674,
+          "switch_future": 5.244,
+          "switch_now": 5.405
+        },
+        "telemetry_structured": {
+          "edge_future": 3.012,
+          "phase_edge": 4.414,
+          "steady": 4.634,
+          "switch_future": 5.278,
+          "switch_now": 5.518
+        }
+      },
+      "share_of_error": {
+        "ema": {
+          "edge_future": 0.004,
+          "phase_edge": 0.003,
+          "steady": 0.144,
+          "switch_future": 0.625,
+          "switch_now": 0.225
+        },
+        "persistence": {
+          "edge_future": 0.004,
+          "phase_edge": 0.001,
+          "steady": 0.103,
+          "switch_future": 0.665,
+          "switch_now": 0.227
+        },
+        "state_nowcast": {
+          "edge_future": 0.004,
+          "phase_edge": 0.001,
+          "steady": 0.099,
+          "switch_future": 0.657,
+          "switch_now": 0.239
+        },
+        "state_oracle (not causal)": {
+          "edge_future": 0.016,
+          "phase_edge": 0.006,
+          "steady": 0.331,
+          "switch_future": 0.461,
+          "switch_now": 0.187
+        },
+        "state_share": {
+          "edge_future": 0.004,
+          "phase_edge": 0.003,
+          "steady": 0.126,
+          "switch_future": 0.665,
+          "switch_now": 0.202
+        },
+        "telemetry_raw": {
+          "edge_future": 0.007,
+          "phase_edge": 0.006,
+          "steady": 0.468,
+          "switch_future": 0.354,
+          "switch_now": 0.166
+        },
+        "telemetry_structured": {
+          "edge_future": 0.009,
+          "phase_edge": 0.004,
+          "steady": 0.522,
+          "switch_future": 0.315,
+          "switch_now": 0.15
+        }
+      },
+      "skill_vs_persistence_pct": {
+        "ema": 2.8,
+        "persistence": 0.0,
+        "state_nowcast": -4.9,
+        "state_oracle (not causal)": 76.1,
+        "state_share": 10.0,
+        "telemetry_raw": -18.7,
+        "telemetry_structured": -34.2
+      },
+      "slowdown_detection": {
+        "ema": {
+          "slowdowns_ge_10pct": 369,
+          "recall": 0.173,
+          "precision_ge_5pct": 0.386
+        },
+        "persistence": {
+          "slowdowns_ge_10pct": 369,
+          "recall": 0.0,
+          "precision_ge_5pct": null
+        },
+        "state_nowcast": {
+          "slowdowns_ge_10pct": 369,
+          "recall": 0.1,
+          "precision_ge_5pct": 0.517
+        },
+        "state_oracle (not causal)": {
+          "slowdowns_ge_10pct": 369,
+          "recall": 1.0,
+          "precision_ge_5pct": 0.91
+        },
+        "state_share": {
+          "slowdowns_ge_10pct": 369,
+          "recall": 0.279,
+          "precision_ge_5pct": 0.543
+        },
+        "telemetry_raw": {
+          "slowdowns_ge_10pct": 369,
+          "recall": 0.583,
+          "precision_ge_5pct": 0.262
+        },
+        "telemetry_structured": {
+          "slowdowns_ge_10pct": 369,
+          "recall": 0.604,
+          "precision_ge_5pct": 0.193
+        }
+      }
+    },
+    "h30": {
+      "share_of_time": {
+        "edge_future": 0.041,
+        "phase_edge": 0.002,
+        "steady": 0.275,
+        "switch_future": 0.55,
+        "switch_now": 0.131
+      },
+      "mae_pct": {
+        "ema": 4.306,
+        "persistence": 5.192,
+        "state_nowcast": 5.283,
+        "state_oracle (not causal)": 0.741,
+        "state_share": 4.757,
+        "telemetry_raw": 4.718,
+        "telemetry_structured": 5.103
+      },
+      "mae_pct_by_regime": {
+        "ema": {
+          "edge_future": 0.963,
+          "phase_edge": 6.274,
+          "steady": 1.98,
+          "switch_future": 5.604,
+          "switch_now": 4.738
+        },
+        "persistence": {
+          "edge_future": 1.04,
+          "phase_edge": 0.609,
+          "steady": 0.551,
+          "switch_future": 7.387,
+          "switch_now": 7.09
+        },
+        "state_nowcast": {
+          "edge_future": 1.105,
+          "phase_edge": 0.546,
+          "steady": 0.575,
+          "switch_future": 7.432,
+          "switch_now": 7.517
+        },
+        "state_oracle (not causal)": {
+          "edge_future": 1.037,
+          "phase_edge": 0.831,
+          "steady": 0.447,
+          "switch_future": 0.819,
+          "switch_now": 0.935
+        },
+        "state_share": {
+          "edge_future": 1.582,
+          "phase_edge": 6.65,
+          "steady": 4.497,
+          "switch_future": 5.145,
+          "switch_now": 4.623
+        },
+        "telemetry_raw": {
+          "edge_future": 2.817,
+          "phase_edge": 3.31,
+          "steady": 4.974,
+          "switch_future": 4.767,
+          "switch_now": 4.588
+        },
+        "telemetry_structured": {
+          "edge_future": 4.181,
+          "phase_edge": 5.725,
+          "steady": 5.646,
+          "switch_future": 4.915,
+          "switch_now": 5.032
+        }
+      },
+      "share_of_error": {
+        "ema": {
+          "edge_future": 0.009,
+          "phase_edge": 0.004,
+          "steady": 0.127,
+          "switch_future": 0.716,
+          "switch_now": 0.144
+        },
+        "persistence": {
+          "edge_future": 0.008,
+          "phase_edge": 0.0,
+          "steady": 0.029,
+          "switch_future": 0.783,
+          "switch_now": 0.179
+        },
+        "state_nowcast": {
+          "edge_future": 0.009,
+          "phase_edge": 0.0,
+          "steady": 0.03,
+          "switch_future": 0.774,
+          "switch_now": 0.187
+        },
+        "state_oracle (not causal)": {
+          "edge_future": 0.057,
+          "phase_edge": 0.003,
+          "steady": 0.166,
+          "switch_future": 0.609,
+          "switch_now": 0.166
+        },
+        "state_share": {
+          "edge_future": 0.014,
+          "phase_edge": 0.003,
+          "steady": 0.26,
+          "switch_future": 0.595,
+          "switch_now": 0.128
+        },
+        "telemetry_raw": {
+          "edge_future": 0.024,
+          "phase_edge": 0.002,
+          "steady": 0.29,
+          "switch_future": 0.556,
+          "switch_now": 0.128
+        },
+        "telemetry_structured": {
+          "edge_future": 0.033,
+          "phase_edge": 0.003,
+          "steady": 0.304,
+          "switch_future": 0.53,
+          "switch_now": 0.13
+        }
+      },
+      "skill_vs_persistence_pct": {
+        "ema": 17.1,
+        "persistence": 0.0,
+        "state_nowcast": -1.8,
+        "state_oracle (not causal)": 85.7,
+        "state_share": 8.4,
+        "telemetry_raw": 9.1,
+        "telemetry_structured": 1.7
+      },
+      "slowdown_detection": {
+        "ema": {
+          "slowdowns_ge_10pct": 626,
+          "recall": 0.387,
+          "precision_ge_5pct": 0.617
+        },
+        "persistence": {
+          "slowdowns_ge_10pct": 626,
+          "recall": 0.0,
+          "precision_ge_5pct": null
+        },
+        "state_nowcast": {
+          "slowdowns_ge_10pct": 626,
+          "recall": 0.072,
+          "precision_ge_5pct": 0.635
+        },
+        "state_oracle (not causal)": {
+          "slowdowns_ge_10pct": 626,
+          "recall": 1.0,
+          "precision_ge_5pct": 0.946
+        },
+        "state_share": {
+          "slowdowns_ge_10pct": 626,
+          "recall": 0.538,
+          "precision_ge_5pct": 0.472
+        },
+        "telemetry_raw": {
+          "slowdowns_ge_10pct": 626,
+          "recall": 0.869,
+          "precision_ge_5pct": 0.37
+        },
+        "telemetry_structured": {
+          "slowdowns_ge_10pct": 626,
+          "recall": 0.797,
+          "precision_ge_5pct": 0.349
+        }
+      }
+    }
+  },
+  "structured_coefficients": {
+    "h1": {
+      "20261211T011829Z_e0_calibration_r1": {
+        "drop_1s": 0.00084,
+        "drop_5s": 0.00015,
+        "headroom": 0.00197,
+        "log_sm": 0.04238,
+        "slow_end": -0.05708,
+        "log_prefill_now": 0.00182,
+        "log_prefill_prev": 0.00032
+      },
+      "20261211T013031Z_e0_calibration_r2": {
+        "drop_1s": 0.00085,
+        "drop_5s": 0.00015,
+        "headroom": 0.00201,
+        "log_sm": 0.04491,
+        "slow_end": -0.05842,
+        "log_prefill_now": 0.0018,
+        "log_prefill_prev": 0.00028
+      },
+      "20261211T014055Z_e0_calibration_r3": {
+        "drop_1s": 0.00084,
+        "drop_5s": 8e-05,
+        "headroom": 0.00208,
+        "log_sm": 0.0479,
+        "slow_end": -0.05904,
+        "log_prefill_now": 0.00188,
+        "log_prefill_prev": 0.00032
+      },
+      "20261211T020644Z_e0_cpu_coupling_r1": {
+        "drop_1s": 0.00074,
+        "drop_5s": 0.00017,
+        "headroom": 0.0024,
+        "log_sm": 0.03676,
+        "slow_end": -0.0615,
+        "log_prefill_now": 0.00205,
+        "log_prefill_prev": 0.00043
+      },
+      "20261211T203338Z_e0_saturation_sweep_r1": {
+        "drop_1s": 0.00118,
+        "drop_5s": 0.00023,
+        "headroom": 0.00158,
+        "log_sm": 0.02079,
+        "slow_end": -0.03972,
+        "log_prefill_now": 0.00083,
+        "log_prefill_prev": -0.00044
+      },
+      "20261211T222252Z_e2_prefill_bursts_r1": {
+        "drop_1s": 0.00138,
+        "drop_5s": 0.00013,
+        "headroom": 0.00202,
+        "log_sm": 0.04056,
+        "slow_end": -0.08913,
+        "log_prefill_now": 0.00246,
+        "log_prefill_prev": 0.00076
+      }
+    },
+    "h5": {
+      "20261211T011829Z_e0_calibration_r1": {
+        "drop_1s": 0.0015,
+        "drop_5s": 0.00014,
+        "headroom": 0.00198,
+        "log_sm": 0.01458,
+        "slow_end": -0.07254,
+        "log_prefill_now": 0.00127,
+        "log_prefill_prev": 0.00041
+      },
+      "20261211T013031Z_e0_calibration_r2": {
+        "drop_1s": 0.00143,
+        "drop_5s": 0.00015,
+        "headroom": 0.00204,
+        "log_sm": 0.01718,
+        "slow_end": -0.074,
+        "log_prefill_now": 0.0012,
+        "log_prefill_prev": 0.00026
+      },
+      "20261211T014055Z_e0_calibration_r3": {
+        "drop_1s": 0.00135,
+        "drop_5s": 8e-05,
+        "headroom": 0.00213,
+        "log_sm": 0.01966,
+        "slow_end": -0.07434,
+        "log_prefill_now": 0.00133,
+        "log_prefill_prev": 0.00045
+      },
+      "20261211T020644Z_e0_cpu_coupling_r1": {
+        "drop_1s": 0.00136,
+        "drop_5s": 0.0002,
+        "headroom": 0.00233,
+        "log_sm": 0.01149,
+        "slow_end": -0.07755,
+        "log_prefill_now": 0.00144,
+        "log_prefill_prev": 0.0005
+      },
+      "20261211T203338Z_e0_saturation_sweep_r1": {
+        "drop_1s": 0.00177,
+        "drop_5s": 0.00037,
+        "headroom": 0.00179,
+        "log_sm": -0.00855,
+        "slow_end": -0.05686,
+        "log_prefill_now": 0.00027,
+        "log_prefill_prev": -0.00042
+      },
+      "20261211T222252Z_e2_prefill_bursts_r1": {
+        "drop_1s": 0.00121,
+        "drop_5s": -0.0,
+        "headroom": 0.00183,
+        "log_sm": 0.01633,
+        "slow_end": -0.10213,
+        "log_prefill_now": 0.00148,
+        "log_prefill_prev": 0.00031
+      }
+    },
+    "h10": {
+      "20261211T011829Z_e0_calibration_r1": {
+        "drop_1s": 0.00116,
+        "drop_5s": -2e-05,
+        "headroom": 0.00203,
+        "log_sm": 0.00952,
+        "slow_end": -0.08511,
+        "log_prefill_now": 0.00118,
+        "log_prefill_prev": 0.00053
+      },
+      "20261211T013031Z_e0_calibration_r2": {
+        "drop_1s": 0.00107,
+        "drop_5s": -2e-05,
+        "headroom": 0.00209,
+        "log_sm": 0.01253,
+        "slow_end": -0.08661,
+        "log_prefill_now": 0.00111,
+        "log_prefill_prev": 0.00041
+      },
+      "20261211T014055Z_e0_calibration_r3": {
+        "drop_1s": 0.00081,
+        "drop_5s": -0.00014,
+        "headroom": 0.00212,
+        "log_sm": 0.01119,
+        "slow_end": -0.08491,
+        "log_prefill_now": 0.00121,
+        "log_prefill_prev": 0.0005
+      },
+      "20261211T020644Z_e0_cpu_coupling_r1": {
+        "drop_1s": 0.00093,
+        "drop_5s": 7e-05,
+        "headroom": 0.00223,
+        "log_sm": 0.00643,
+        "slow_end": -0.09016,
+        "log_prefill_now": 0.00132,
+        "log_prefill_prev": 0.00061
+      },
+      "20261211T203338Z_e0_saturation_sweep_r1": {
+        "drop_1s": 0.00169,
+        "drop_5s": 6e-05,
+        "headroom": 0.002,
+        "log_sm": -0.01279,
+        "slow_end": -0.07316,
+        "log_prefill_now": 0.00014,
+        "log_prefill_prev": -0.00034
+      },
+      "20261211T222252Z_e2_prefill_bursts_r1": {
+        "drop_1s": 0.00037,
+        "drop_5s": -0.00017,
+        "headroom": 0.00171,
+        "log_sm": 0.01204,
+        "slow_end": -0.11007,
+        "log_prefill_now": 0.00097,
+        "log_prefill_prev": 0.00018
+      }
+    },
+    "h30": {
+      "20261211T011829Z_e0_calibration_r1": {
+        "drop_1s": 0.00039,
+        "drop_5s": -0.0005,
+        "headroom": 0.00189,
+        "log_sm": -0.01274,
+        "slow_end": -0.10871,
+        "log_prefill_now": 0.00085,
+        "log_prefill_prev": 0.00053
+      },
+      "20261211T013031Z_e0_calibration_r2": {
+        "drop_1s": 0.00029,
+        "drop_5s": -0.0005,
+        "headroom": 0.00202,
+        "log_sm": -0.00795,
+        "slow_end": -0.11064,
+        "log_prefill_now": 0.00087,
+        "log_prefill_prev": 0.0005
+      },
+      "20261211T014055Z_e0_calibration_r3": {
+        "drop_1s": 0.00024,
+        "drop_5s": -0.00045,
+        "headroom": 0.00198,
+        "log_sm": -0.01045,
+        "slow_end": -0.10907,
+        "log_prefill_now": 0.00086,
+        "log_prefill_prev": 0.00051
+      },
+      "20261211T020644Z_e0_cpu_coupling_r1": {
+        "drop_1s": 0.0004,
+        "drop_5s": -0.00036,
+        "headroom": 0.00169,
+        "log_sm": -0.0135,
+        "slow_end": -0.1133,
+        "log_prefill_now": 0.00085,
+        "log_prefill_prev": 0.00051
+      },
+      "20261211T203338Z_e0_saturation_sweep_r1": {
+        "drop_1s": 0.00064,
+        "drop_5s": -0.0006,
+        "headroom": 0.00225,
+        "log_sm": -0.0227,
+        "slow_end": -0.1059,
+        "log_prefill_now": 3e-05,
+        "log_prefill_prev": -0.00018
+      },
+      "20261211T222252Z_e2_prefill_bursts_r1": {
+        "drop_1s": 0.00025,
+        "drop_5s": -0.00073,
+        "headroom": 0.00158,
+        "log_sm": -0.0012,
+        "slow_end": -0.12187,
+        "log_prefill_now": 7e-05,
+        "log_prefill_prev": -0.00048
+      }
+    }
+  },
+  "chosen_alpha": {
+    "h1": {
+      "20261211T011829Z_e0_calibration_r1": {
+        "ema": 1.0,
+        "state_nowcast": 1.0,
+        "state_share_beta": 0.5
+      },
+      "20261211T013031Z_e0_calibration_r2": {
+        "ema": 1.0,
+        "state_nowcast": 1.0,
+        "state_share_beta": 0.5
+      },
+      "20261211T014055Z_e0_calibration_r3": {
+        "ema": 1.0,
+        "state_nowcast": 1.0,
+        "state_share_beta": 0.5
+      },
+      "20261211T020644Z_e0_cpu_coupling_r1": {
+        "ema": 1.0,
+        "state_nowcast": 1.0,
+        "state_share_beta": 0.5
+      },
+      "20261211T203338Z_e0_saturation_sweep_r1": {
+        "ema": 1.0,
+        "state_nowcast": 1.0,
+        "state_share_beta": 0.5
+      },
+      "20261211T222252Z_e2_prefill_bursts_r1": {
+        "ema": 1.0,
+        "state_nowcast": 1.0,
+        "state_share_beta": 0.5
+      }
+    },
+    "h5": {
+      "20261211T011829Z_e0_calibration_r1": {
+        "ema": 0.5,
+        "state_nowcast": 0.7,
+        "state_share_beta": 0.5
+      },
+      "20261211T013031Z_e0_calibration_r2": {
+        "ema": 0.5,
+        "state_nowcast": 0.7,
+        "state_share_beta": 0.5
+      },
+      "20261211T014055Z_e0_calibration_r3": {
+        "ema": 0.5,
+        "state_nowcast": 0.7,
+        "state_share_beta": 0.5
+      },
+      "20261211T020644Z_e0_cpu_coupling_r1": {
+        "ema": 0.5,
+        "state_nowcast": 0.7,
+        "state_share_beta": 0.5
+      },
+      "20261211T203338Z_e0_saturation_sweep_r1": {
+        "ema": 0.7,
+        "state_nowcast": 0.7,
+        "state_share_beta": 0.5
+      },
+      "20261211T222252Z_e2_prefill_bursts_r1": {
+        "ema": 0.5,
+        "state_nowcast": 0.7,
+        "state_share_beta": 0.5
+      }
+    },
+    "h10": {
+      "20261211T011829Z_e0_calibration_r1": {
+        "ema": 0.3,
+        "state_nowcast": 0.3,
+        "state_share_beta": 0.5
+      },
+      "20261211T013031Z_e0_calibration_r2": {
+        "ema": 0.3,
+        "state_nowcast": 0.3,
+        "state_share_beta": 0.5
+      },
+      "20261211T014055Z_e0_calibration_r3": {
+        "ema": 0.3,
+        "state_nowcast": 0.7,
+        "state_share_beta": 0.5
+      },
+      "20261211T020644Z_e0_cpu_coupling_r1": {
+        "ema": 0.3,
+        "state_nowcast": 0.3,
+        "state_share_beta": 0.5
+      },
+      "20261211T203338Z_e0_saturation_sweep_r1": {
+        "ema": 0.7,
+        "state_nowcast": 0.3,
+        "state_share_beta": 0.5
+      },
+      "20261211T222252Z_e2_prefill_bursts_r1": {
+        "ema": 0.3,
+        "state_nowcast": 0.5,
+        "state_share_beta": 0.5
+      }
+    },
+    "h30": {
+      "20261211T011829Z_e0_calibration_r1": {
+        "ema": 0.1,
+        "state_nowcast": 0.3,
+        "state_share_beta": 0.05
+      },
+      "20261211T013031Z_e0_calibration_r2": {
+        "ema": 0.1,
+        "state_nowcast": 0.3,
+        "state_share_beta": 0.05
+      },
+      "20261211T014055Z_e0_calibration_r3": {
+        "ema": 0.1,
+        "state_nowcast": 0.3,
+        "state_share_beta": 0.2
+      },
+      "20261211T020644Z_e0_cpu_coupling_r1": {
+        "ema": 0.1,
+        "state_nowcast": 0.3,
+        "state_share_beta": 0.02
+      },
+      "20261211T203338Z_e0_saturation_sweep_r1": {
+        "ema": 0.1,
+        "state_nowcast": 0.3,
+        "state_share_beta": 0.2
+      },
+      "20261211T222252Z_e2_prefill_bursts_r1": {
+        "ema": 0.1,
+        "state_nowcast": 0.3,
+        "state_share_beta": 0.02
+      }
+    }
+  },
+  "pooled_predictors": [
+    "ema",
+    "persistence",
+    "state_nowcast",
+    "state_oracle (not causal)",
+    "state_share",
+    "telemetry_raw",
+    "telemetry_structured"
+  ],
+  "state_ratio_all": 1.1901,
+  "state_ratio_held_out": {
+    "20261211T011829Z_e0_calibration_r1": 1.1903,
+    "20261211T013031Z_e0_calibration_r2": 1.1902,
+    "20261211T014055Z_e0_calibration_r3": 1.1907,
+    "20261211T020644Z_e0_cpu_coupling_r1": 1.1897,
+    "20261211T203338Z_e0_saturation_sweep_r1": 1.193,
+    "20261211T222252Z_e2_prefill_bursts_r1": 1.1778
+  },
+  "precursors": {
+    "20261211T011829Z_e0_calibration_r1": {
+      "switches_to_slow": 18,
+      "switches_to_fast": 20,
+      "to_slow_after_limit_drop": {
+        "switches": 18,
+        "with_event_within_1s": 1,
+        "with_event_within_2s": 2,
+        "lead_s_median": 3.0749943256378174,
+        "events": 20,
+        "events_followed_within_2s": 2,
+        "precision": 0.1,
+        "base_rate_per_2s": 0.0984
+      },
+      "to_fast_after_limit_rise": {
+        "switches": 20,
+        "with_event_within_1s": 1,
+        "with_event_within_2s": 3,
+        "lead_s_median": 2.752537250518799,
+        "events": 23,
+        "events_followed_within_2s": 3,
+        "precision": 0.13,
+        "base_rate_per_2s": 0.1094
+      }
+    },
+    "20261211T013031Z_e0_calibration_r2": {
+      "switches_to_slow": 7,
+      "switches_to_fast": 11,
+      "to_slow_after_limit_drop": {
+        "switches": 7,
+        "with_event_within_1s": 2,
+        "with_event_within_2s": 2,
+        "lead_s_median": 3.0177927017211914,
+        "events": 45,
+        "events_followed_within_2s": 2,
+        "precision": 0.044,
+        "base_rate_per_2s": 0.0393
+      },
+      "to_fast_after_limit_rise": {
+        "switches": 11,
+        "with_event_within_1s": 2,
+        "with_event_within_2s": 4,
+        "lead_s_median": 2.7000139951705933,
+        "events": 44,
+        "events_followed_within_2s": 4,
+        "precision": 0.091,
+        "base_rate_per_2s": 0.0617
+      }
+    },
+    "20261211T014055Z_e0_calibration_r3": {
+      "switches_to_slow": 18,
+      "switches_to_fast": 21,
+      "to_slow_after_limit_drop": {
+        "switches": 18,
+        "with_event_within_1s": 1,
+        "with_event_within_2s": 3,
+        "lead_s_median": 3.0280601978302,
+        "events": 41,
+        "events_followed_within_2s": 3,
+        "precision": 0.073,
+        "base_rate_per_2s": 0.1018
+      },
+      "to_fast_after_limit_rise": {
+        "switches": 21,
+        "with_event_within_1s": 0,
+        "with_event_within_2s": 1,
+        "lead_s_median": 4.128055691719055,
+        "events": 37,
+        "events_followed_within_2s": 1,
+        "precision": 0.027,
+        "base_rate_per_2s": 0.1187
+      }
+    },
+    "20261211T020644Z_e0_cpu_coupling_r1": {
+      "switches_to_slow": 1,
+      "switches_to_fast": 2,
+      "to_slow_after_limit_drop": {
+        "switches": 1,
+        "with_event_within_1s": 0,
+        "with_event_within_2s": 1,
+        "lead_s_median": 1.699997901916504,
+        "events": 53,
+        "events_followed_within_2s": 1,
+        "precision": 0.019,
+        "base_rate_per_2s": 0.0033
+      },
+      "to_fast_after_limit_rise": {
+        "switches": 2,
+        "with_event_within_1s": 0,
+        "with_event_within_2s": 0,
+        "lead_s_median": 2.0499820709228516,
+        "events": 45,
+        "events_followed_within_2s": 0,
+        "precision": 0.0,
+        "base_rate_per_2s": 0.0066
+      }
+    },
+    "20261211T203338Z_e0_saturation_sweep_r1": {
+      "switches_to_slow": 115,
+      "switches_to_fast": 121,
+      "to_slow_after_limit_drop": {
+        "switches": 115,
+        "with_event_within_1s": 8,
+        "with_event_within_2s": 11,
+        "lead_s_median": 3.5000126361846924,
+        "events": 89,
+        "events_followed_within_2s": 12,
+        "precision": 0.135,
+        "base_rate_per_2s": 0.1816
+      },
+      "to_fast_after_limit_rise": {
+        "switches": 121,
+        "with_event_within_1s": 5,
+        "with_event_within_2s": 12,
+        "lead_s_median": 3.629256010055542,
+        "events": 75,
+        "events_followed_within_2s": 12,
+        "precision": 0.16,
+        "base_rate_per_2s": 0.1911
+      }
+    },
+    "20261211T222252Z_e2_prefill_bursts_r1": {
+      "switches_to_slow": 68,
+      "switches_to_fast": 69,
+      "to_slow_after_limit_drop": {
+        "switches": 68,
+        "with_event_within_1s": 7,
+        "with_event_within_2s": 22,
+        "lead_s_median": 1.6309998035430908,
+        "events": 306,
+        "events_followed_within_2s": 22,
+        "precision": 0.072,
+        "base_rate_per_2s": 0.0375
+      },
+      "to_fast_after_limit_rise": {
+        "switches": 69,
+        "with_event_within_1s": 4,
+        "with_event_within_2s": 14,
+        "lead_s_median": 3.0795973539352417,
+        "events": 289,
+        "events_followed_within_2s": 14,
+        "precision": 0.048,
+        "base_rate_per_2s": 0.038
+      }
+    }
+  },
+  "dwell_times": {
+    "20261211T011829Z_e0_calibration_r1": {
+      "fast": {
+        "n": 14,
+        "median_s": 5.5,
+        "p90_s": 11.200000000000006,
+        "share_le_3s": 0.357,
+        "max_s": 14.0
+      },
+      "slow": {
+        "n": 7,
+        "median_s": 2.0,
+        "p90_s": 23.000000000000007,
+        "share_le_3s": 0.714,
+        "max_s": 32.0
+      }
+    },
+    "20261211T013031Z_e0_calibration_r2": {
+      "fast": {
+        "n": 8,
+        "median_s": 3.5,
+        "p90_s": 12.599999999999998,
+        "share_le_3s": 0.5,
+        "max_s": 21.0
+      },
+      "slow": {
+        "n": 4,
+        "median_s": 19.0,
+        "p90_s": 43.0,
+        "share_le_3s": 0.5,
+        "max_s": 46.0
+      }
+    },
+    "20261211T014055Z_e0_calibration_r3": {
+      "fast": {
+        "n": 6,
+        "median_s": 1.5,
+        "p90_s": 12.5,
+        "share_le_3s": 0.667,
+        "max_s": 19.0
+      },
+      "slow": {
+        "n": 8,
+        "median_s": 8.0,
+        "p90_s": 46.0,
+        "share_le_3s": 0.375,
+        "max_s": 46.0
+      }
+    },
+    "20261211T020644Z_e0_cpu_coupling_r1": {
+      "fast": {
+        "n": 4,
+        "median_s": 11.0,
+        "p90_s": 22.1,
+        "share_le_3s": 0.0,
+        "max_s": 26.0
+      },
+      "slow": {
+        "n": 1,
+        "median_s": 543.0,
+        "p90_s": 543.0,
+        "share_le_3s": 0.0,
+        "max_s": 543.0
+      }
+    },
+    "20261211T203338Z_e0_saturation_sweep_r1": {
+      "fast": {
+        "n": 111,
+        "median_s": 1.0,
+        "p90_s": 5.0,
+        "share_le_3s": 0.829,
+        "max_s": 13.0
+      },
+      "slow": {
+        "n": 102,
+        "median_s": 2.0,
+        "p90_s": 8.0,
+        "share_le_3s": 0.706,
+        "max_s": 23.0
+      }
+    },
+    "20261211T222252Z_e2_prefill_bursts_r1": {
+      "fast": {
+        "n": 107,
+        "median_s": 9.0,
+        "p90_s": 37.400000000000006,
+        "share_le_3s": 0.243,
+        "max_s": 71.0
+      },
+      "slow": {
+        "n": 51,
+        "median_s": 7.0,
+        "p90_s": 49.0,
+        "share_le_3s": 0.392,
+        "max_s": 118.0
+      }
+    }
+  },
+  "reference": "runs/20261211T011829Z_e0_calibration_r1"
+}

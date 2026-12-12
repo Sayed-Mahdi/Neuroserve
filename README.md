@@ -18,13 +18,16 @@ were assisted by Claude (Anthropic), an AI assistant; see [Contributions](#contr
 | [TECHNICAL_PROGRESS_REPORT.md](TECHNICAL_PROGRESS_REPORT.md) | Progress report for independent review |
 | [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) | Original plan (partly superseded) |
 
-**Status (11 December 2026):** E0 is under way on the laptop. Done so far:
+**Status (12 December 2026):** E0 is under way on the laptop. Done so far:
 - calibration (3 runs), a CPU-coupling run and a saturation sweep;
 - the serving simulator, validated on those runs;
-- E1 analysis of the sweep.
+- E1 analysis of the sweep;
+- the first randomised prefill-burst run (LOG L031). Large prefills cause the GPU's switch to
+  its slower memory clock, but each episode ends within about a second. Most slow time
+  followed the laptop's shared CPU/GPU power limit.
 
-Next: a randomised prefill-burst experiment and the near-saturation runs. The current decision
-criteria are in [docs/DECISION_CRITERIA.md](docs/DECISION_CRITERIA.md).
+Next: the near-saturation runs, a second burst run and the 512-token chunk run. The current
+decision criteria and their status are in [docs/DECISION_CRITERIA.md](docs/DECISION_CRITERIA.md).
 
 ## Tooling (`capdrift`)
 
@@ -41,6 +44,7 @@ criteria are in [docs/DECISION_CRITERIA.md](docs/DECISION_CRITERIA.md).
 | `capdrift-e1-replay RUN …` | The same policies on a run's own arrivals and capacity; `--fast-memory` adds the prevention oracle |
 | `capdrift-estimators` | Online capacity estimators scored on real step logs |
 | `capdrift-causal RUN …` | Causal analysis of the burst runs (`--arrivals`: natural experiment on open-loop runs) |
+| `capdrift-mechanism RUN …` | Exploratory follow-up: how long burst-triggered slow episodes last, and slow share by power limit and recent prefill |
 
 Pinned: vLLM 0.35.0 (in `.venv`) and AIPerf 0.14.0 (in `.venv-aiperf`; their dependencies conflict, and AIPerf only talks to vLLM over HTTP). Step timing comes from vLLM's own CUDA-event
 iteration records through a stat-logger plugin; vLLM's scheduler is not modified.
